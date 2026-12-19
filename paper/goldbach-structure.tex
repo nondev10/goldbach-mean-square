@@ -245,6 +245,22 @@ the parity in Theorem~\ref{thm:parity} is already pinned to $0$, and $\mathrm{GB
 precisely the statement that this even number is nonzero.  No purely congruence-theoretic
 argument can prove the conjecture.
 
+\paragraph{Algebraic form.}  Let $\mathbf{f} : \mathbb{N} \to \{0,1\}$ be the prime
+indicator and let $(u * v)(N) = \sum_{a + b = N} u(a) v(b)$ be convolution.  Then
+$R(n) = (\mathbf{f} * \mathbf{f})(2n)$ and $|A_k(N)| = \mathbf{f}^{*k}(N)$, so
+Theorems~\ref{thm:parity} and~\ref{thm:cyclicity} read
+\[
+  \mathbf{f} * \mathbf{f} \equiv \mathbf{f} \pmod 2,
+  \qquad
+  \mathbf{f}^{*\ell} \equiv \mathbf{f}\circ(\cdot/\ell) \pmod \ell \quad (\ell \text{ prime}).
+\]
+So, modulo $2$, the prime indicator is an \emph{idempotent} of the convolution algebra.
+This is a compact statement of the algebraic rigidity of the primes: a ``random''
+$\{0,1\}$-valued function is not idempotent, and the identity is exactly the kind of
+structural input that the Hardy--Littlewood singular series is built from.  It is also a
+reminder of what is missing: idempotence constrains $\mathbf{f} * \mathbf{f}$ but says
+nothing about its \emph{positivity} on the even numbers, which is the conjecture.
+
 \section{Only odd primes matter}\label{sec:odd}
 
 \begin{lemma}\label{lem:evenprime}
