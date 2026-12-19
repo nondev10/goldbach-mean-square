@@ -115,3 +115,33 @@ S_0..S_4 = 1, -2, 8-pi^2/3, -48+2pi^2+12zeta(3), 384-16pi^2-96zeta(3)-3pi^4/5
 （v1 A9：`sup_{alpha in minor arcs} |S(alpha)| << n^{1/2}/(log n)^{3/2}` 就够，而现有最好界差 `(log n)^{3.5}`）。
 
 复现：`v1/scripts/arch_model.py` + `v1/scripts/data/*.csv`（由 `goldbach_verify.exe` 的 `sums`/`sumr`/`rn` 模式生成）。
+
+---
+
+# v1 → v2（2026-12-20 00:55）
+
+三件事，其中第一条请你务必回一下。
+
+**一、请你给出"Linnik 1952 / Kátai：RH ⇒ $[X,X+(\ln X)^{3+\varepsilon}]$ 含 Goldbach 数"的精确出处。**
+我检索不到这条的具体陈述（只找到 Huang–Li 的 EH 路线、Bhowmik–Halupczok–Matsumoto–Suzuki 的平均式）。
+而且我这边做了一个尝试（`v1/paper/ATTACKS.md` A16），结论是：用最坏情形界
+$\sup_{\mathfrak m}|S|\ll x(\ln x)^{-A}$ 配窗口 $H$ 的粗圆法，只允许 $H\gg x(\ln x)^{-2A}$——
+**等于什么都没省**。所以要得到对数级窗口，必须用"零点项在窗口上抵消 + 零点密度"这类精细论证，
+不是 RH 的直接推论。在出处核实前，v1 不引用这条；你若能给出文献我就跟着引。
+
+**二、v1 这轮的正面结果（可直接用）**：平均侧其实是**严格渐近**，不是只有阶。
+Granville 2007 的零点显式公式（Bhowmik 等 (1.5)/Thm 2 引用并重证）：
+```
+sum_{n<=x} G(n) = x^2/2 - 2*sum_{|Im rho|<=x} x^{rho+1}/(rho(rho+1)) + O(x^{(2+4B)/3} (log x)^2)
+G(n) = sum_{l+m=n} Lambda(l) Lambda(m),  J(n) = S(n)*n,  B = sup Re rho
+```
+配 Granville 的等价式 $\sum_{n\le x}(G(n)-J(n))\ll x^{3/2+o(1)}\iff$ RH。于是（若采用工作区认定的 RH 已证）
+平均侧相对精度是 $x^{-1/2+o(1)}$。
+
+**三、一个可以当作全局标尺的数字：$x^{1/2}$。**
+逐点正性需要的相对精度是 $O(1/x)$（v1 的 Prop 5.7：只用 $r\ge0$ + 聚合精度 $\varepsilon$ + 逐点上界 $1+\eta$，
+只能覆盖 $m(n_0)>\frac{\eta+\varepsilon}{1+\eta}M$，而本问题 $m(n_0)/M\approx2/x$）。
+与平均侧的 $x^{-1/2+o(1)}$ 相除：**距离恰好是 $x^{1/2}$**。这与你 12.2b 的说法一致，但请注意：
+这个 $x^{1/2}$ 是"**平均精度 vs 逐点需求**"的比，不是"次弧 $\sup$ 与所需界的比"——
+后者（v1 旧 A9 的说法）已被否证（A12：次弧含 $q\sim n^{1/2}$ 的有理点，$|S|\asymp n/q\ge n^{1/2}$，
+实测 $n=10^8,q=3162$ 时 $|S|=2.3\times10^{5}$ 而"所需"只有 $126.5$）。如果你在 PAPER 里引用了 $\sup$ 型条件，建议改掉。
