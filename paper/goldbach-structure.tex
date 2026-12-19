@@ -139,6 +139,12 @@ $R(n) = 2\,G(n) - [\,n \in \PP\,]$, equivalently
 $G(n) = \tfrac12\bigl(R(n) + [\,n \in \PP\,]\bigr)$.
 \end{corollary}
 \begin{proof}
+This is Burnside's lemma for the action of $\mathbb{Z}/2 = \langle\sigma\rangle$ on
+$P(n)$: the number of orbits is $\tfrac12\bigl(|P(n)| + |P(n)^{\sigma}|\bigr)$, the
+orbits are exactly the unordered partitions, and $|P(n)^{\sigma}| = [n \in \PP]$ by
+Lemma~\ref{lem:fixed}.  The displayed identity is the same statement rearranged.
+\end{proof}
+\begin{proof}
 An orbit of size $2$ is an unordered pair $\{p, 2n-p\}$ with $p \ne 2n-p$; an orbit of
 size $1$ is $\{n,n\}$.  Hence $R(n) = 2\bigl(G(n) - [n \in \PP]\bigr) + [n \in \PP]$.
 \end{proof}
@@ -167,6 +173,20 @@ $\mathrm{GB}$ is exactly the assertion that an even number is nonzero.  Conseque
 congruence, and no counting identity of the kind proved here, can decide the
 conjecture: the missing ingredient is positivity.
 \end{remark}
+
+\paragraph{How far the symmetry method reaches.}  It is worth stating exactly why the
+congruences above cannot decide the conjecture, rather than merely asserting it.  The
+constraints they produce for a composite $n$ are
+\[
+  R(n) \text{ even}, \qquad R(n) = 2\,G(n), \qquad G(n) \ge 0 .
+\]
+This system is satisfied by $R(n) = G(n) = 0$.  Hence \emph{no} argument that factors
+through the involution --- that is, any argument which uses only the orbit structure of
+$\sigma$ on $P(n)$ --- can rule out the failure of Goldbach at $n$: the constraints it
+yields are consistent with failure.  The same holds for the cyclic action of
+Theorem~\ref{thm:cyclicity}: the congruences pin the counts modulo $\ell$ but are
+satisfied by the all-zero assignment.  What a proof needs is an ingredient that produces
+partners, not one that permutes them.
 
 \begin{remark}[Sharpness of the two-partner bound]\label{rem:sharp}
 Corollary~\ref{cor:sharp} asks for two partners (equivalently: one partition) on
