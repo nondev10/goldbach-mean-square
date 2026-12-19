@@ -25,10 +25,10 @@ def sieve(n):
 
 
 def r2_all(nmax):
-    bs = sieve(nmax)
-    ind = bs.astype(np.float64)
+    bs = sieve(2 * nmax)          # primes up to 2*nmax are needed
+    ind = bs.astype(np.float64)   # length 2*nmax+1
     size = 1
-    while size < 2 * nmax + 2:
+    while size < 2 * len(ind):    # need >= 2*len-1 to avoid cyclic wrap-around
         size *= 2
     f = np.fft.rfft(ind, size)
     conv = np.fft.irfft(f * f, size)
