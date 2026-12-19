@@ -100,4 +100,31 @@ theorem goldbach_iff_partners_nonempty :
     obtain ⟨hle, hp, hq⟩ := mem_partners.mp hmem
     refine ⟨p, 2 * n - p, hp, hq, by omega, hle⟩
 
+/-- The involution is its own inverse on the partner set: `2n - (2n - p) = p`. -/
+theorem partner_involution_involutive {n p : Nat} (hp : p ∈ allPartners n) :
+    2 * n - (2 * n - p) = p := by
+  obtain ⟨hle, _, _⟩ := mem_allPartners.mp hp
+  omega
+
+/-- The only fixed point of the involution is the diagonal `p = n`. -/
+theorem partner_fixed_iff {n p : Nat} : 2 * n - p = p <-> p = n := by
+  constructor
+  · intro h
+    omega
+  · intro h
+    subst h
+    omega
+
+/-- Partner form of the conjecture, in the "nonempty list" idiom. -/
+theorem goldbach_iff_partners_ne_nil :
+    Goldbach <-> ∀ n, 2 ≤ n -> partners n ≠ [] := by
+  rw [goldbach_iff_partners_nonempty]
+  constructor
+  · intro h n hn hnil
+    obtain ⟨p, hp⟩ := h n hn
+    rw [hnil] at hp
+    exact List.not_mem_nil hp
+  · intro h n hn
+    exact List.exists_mem_of_ne_nil _ (h n hn)
+
 end Goldbach

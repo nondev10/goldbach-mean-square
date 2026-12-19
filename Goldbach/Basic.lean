@@ -54,6 +54,8 @@ theorem isPrime_three : IsPrime 3 := by
   refine ⟨by omega, ?_⟩
   intro m hm2 hmlt hdvd
   obtain ⟨k, hk⟩ := hdvd
+  have hm : m = 2 := by omega
+  subst hm
   omega
 
 theorem isPrime_ge_two {p : Nat} (hp : IsPrime p) : 2 ≤ p := hp.1
