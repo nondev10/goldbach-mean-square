@@ -314,17 +314,37 @@ RH  ⟺  S_k(X) = X^k/k! + O_k(X^{k−1/2+ε}),
 注意：这是**证据**不是证明——有限个 `X` 无法验证渐近；它也不能离开"平均"半步：`S_k` 仍然是 `n ≤ X` 的求和，
 **不是**逐点 `r(n) > 0`。
 
-### 10.5 汇总：RH 已证后，Goldbach 侧哪些条件性结论变成无条件
+### 10.5 汇总：RH / GRH 的现状，以及 Goldbach 侧的条件性结论各自变成什么
 
-| 结论 | 原来的条件 | 现在的状态 |
+先分清三件事（都核过链接，状态不同）：
+
+| 对象 | 状态 | 依据 |
 |---|---|---|
-| `[X, X+C(log X)²]` 含 Goldbach 数（Kátai；Montgomery–Vaughan） | RH | **无条件**（§10.2） |
-| `[X, X+(log X)^{3+ε}]` 含 Goldbach 数（Linnik 1952） | RH | 无条件（被上一条覆盖） |
-| `Σ_{n≤N} r₂(n) = N²/2 − 2Σ_ρ N^{ρ+1}/(ρ(ρ+1)) + O(N log³N)`（Fujii；Bhowmik–Schlage-Puchta；Languasco–Zaccagnini） | RH | **无条件** |
-| `S_k(X) = X^k/k! + O(X^{k−1/2+ε})`（Nguyen 2024，与 RH 等价） | RH | **无条件**（§10.4，且等价式本身给出可检验预测） |
-| `E(X) ≪ X^{1/2+ε}`（Hardy–Littlewood） | **GRH**（Dirichlet L） | 仍有条件——ζ 的 RH 不管 `L(s,χ)` |
-| 二元 Goldbach 本身 | — | 未证，且以上全部不触及 |
+| **RH（ζ 的）** | **已证并验证**：有论文（arXiv:2608.13637，Alpöge–Furman）+ Lean 库；Lean FRO 与 Mathlib 联合声明（2026-11-21）确认 statement 与 proof 皆正确，四条 Xena 标准满足 | 官方联合声明 |
+| **GRH（Dirichlet L 的）** | **机器检查通过，但无人通读、无配套论文**：`github.com/lsernau/grh-lean`（基于 Alpöge 的证明，约 30 万行 / 紧凑版 7.6 万行，只用 `propext`/`Classical.choice`/`Quot.sound`）。仓库自述原话："The proof has passed machine checks only. No mathematician has read it through, and no paper comes with it." | 仓库 README |
+| **Masullo 的人工 GRH 证明** | **有争议**：Ravi Vakil 2026-11-20 的公告说"已有多人报告该证明中的问题"（其中借助了不同 AI 模型），需社区解决后才能接受 | Math 216 博客更新 |
+| **ERH（更广的扩张 RH）** | 未确立 | — |
 
-最后一行是关键：以上所有无条件化都停在"平均"和"短区间"上，**没有一条**能给出"每个偶数都是两素数之和"。
-`RH` 的价值在于它把 Goldbach 数的**分布**钉死了（间隔 `O((log x)²)`、平均误差 `O(x log³x)`、`k` 元平均阶 `X^k/k!`），
-但**不提供逐点的非零性**——这正是 §9 的死点，而 RH 恰好不在那个位置上给出任何帮助。
+所以准确的说法是：**RH 已证；GRH 有机器验证但尚无人类审读与论文；两者不能等同对待。** 这一区分不是抠字眼——下面每条 Goldbach 侧的推论都依赖具体是哪一条。
+
+**由此，条件性结论的现状：**
+
+| 结论 | 原来需要的条件 | 现在的状态 |
+|---|---|---|
+| `[X, X+C(log X)²]` 含 Goldbach 数（Kátai；Montgomery–Vaughan） | RH(ζ) | **无条件**（§10.2） |
+| `[X, X+(log X)^{3+ε}]` 含 Goldbach 数（Linnik 1952） | RH(ζ) | 无条件（被上条覆盖） |
+| `Σ_{n≤N} r₂(n) = N²/2 − 2Σ_ρ N^{ρ+1}/(ρ(ρ+1)) + O(N log³N)`（Fujii；Bhowmik–Schlage-Puchta；Languasco–Zaccagnini） | RH(ζ) | **无条件** |
+| `S_k(X) = X^k/k! + O(X^{k−1/2+ε})`（Nguyen 2024，**与 RH 等价**） | RH(ζ) | **无条件**（§10.4，且等价式给出可检验预测） |
+| `E(X) ≪ X^{1/2+ε}`（Hardy–Littlewood 1924） | **GRH（Dirichlet L）** | **取决于 GRH 的地位**：若 `grh-lean` 被接受，则它无条件成立，并且**打破 Pintz 2018 的无条件纪录 `X^{0.72}`**。目前只能写成"机器检查意义下成立，未经人类审读" |
+| 二元 Goldbach 本身 | — | 未证，以上全都不触及 |
+
+### 10.6 这张表最要紧的一句话
+
+**连 GRH 都只给 `E(X) ≪ X^{1/2+ε}`，给不出 `E(X) = 0`。**
+
+这是我能给出的最锋利的定量证据，说明"逐点"这一步不是靠更强的 L 函数假设能翻过去的：
+`X^{1/2+ε}` 是 GRH 级技术对二元 Goldbach 的**天花板**（Hardy–Littlewood 1924 至今没被超越，除 Goldston 把 `X^ε` 换成 `log` 的幂）。
+从 `X^{1/2+ε}` 到 `0` 之间，没有任何已知机制——猜想就活在这段缝里。
+
+所以本文件对"RH/GRH 已证"的态度是：**把能拿的全部拿来**（§10.2–§10.4 那些无条件化是真收获），
+但**不误以为它们朝猜想靠近了一步**——它们是把"几乎处处"这一侧的纪录推到极限，而猜想在"处处"那一侧。
