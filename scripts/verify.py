@@ -99,7 +99,7 @@ def sieve_verify(limit: int) -> tuple[int, int, int, str]:
         total += trials
         if trials > worst[0]:
             worst = (trials, e)
-    return (limit, len(primes), total, worst[2], h.hexdigest()[:16])
+    return (limit, len(primes), total, worst[1], h.hexdigest()[:16])
 
 
 def main() -> None:

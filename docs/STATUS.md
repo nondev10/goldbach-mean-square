@@ -43,6 +43,17 @@ $ LEAN_PATH=$PWD/build/lib lean.exe scripts/audit.lean
 - `goldbach_up_to_20000` / `even_sum_of_two_primes` / `three_primes_up_to_40003` 会带 `Lean.ofReduceBool`（`native_decide` 的编译器信任）——**这是设计选择，不是事故**，必须在 PR/报告里显式说明；
 - 出现 `sorryAx` = 构建失败。
 
-## 独立证据（非定理）
+## 独立证据（非定理，但数字是真的）
+
+已跑出的结果（本机，2026-12-19）：
+
+| 命令 | 结果 |
+|---|---|
+| `python scripts/verify.py exact --limit 20000` | `ok=True` —— 复刻 Lean 定义（试除 + 半区间搜索）确认 4..40000 的每个偶数都是两素数之和 |
+| `python scripts/verify.py sieve --limit 100000000` | 通过：`primes up to limit: 5761455`，总搜索步数 `486023789`，最坏情形 `2n = 60119912`，见证表 sha256 前 16 位 `a4fb9e56419ec38a` |
+
+把 `exact` 那行和 `Goldbach/Verified.lean` 的 `N` 对齐，是为了让"Lean 里的判定器"和"Python 里的同一份定义"互相校对——两者若不是同一件事，比较无意义。
+
+## 独立证据说明
 
 `python scripts/verify.py exact --limit 20000` 用 Python 复刻 Lean 的定义（同样的试除、同样的见证搜索、同样的半区间），用于交叉核对 `goldbachCheck` 的语义；`python scripts/verify.py sieve --limit 100000000` 用埃氏筛把数值证据推到 10^8。这两条**不构成定理**，Lean 中没有任何结论依赖它们。
