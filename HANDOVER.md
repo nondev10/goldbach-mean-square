@@ -97,7 +97,7 @@ cdb4c03 Paper: general parity principle for k-fold prime tuples (Thm 4.1)
 
 **判断**：这条（初等/结构）路线已经到底。理由不是"想不出来"，而是 §7 的 no-go 命题：轨道方法的结论集与"失败"相容。
 
-**剩下的唯一硬活**是把这些定理的**计数形式**形式化（`(allPartners n).length % 2 = 1 ↔ IsPrime n`，约 150–250 行零依赖 Lean；目前只有集合/对合形式），以及（工程性的）用布尔筛替换试除以抬高形式化上界。
+**计数形式已于 18:15 形式化**（见 §9），所以剩下的只有工程性的一项：用布尔筛替换试除以抬高形式化上界（`docs/OBLIGATIONS.md`）。
 
 ## 8. 17:55 追加：构建转绿
 
@@ -107,5 +107,19 @@ cdb4c03 Paper: general parity principle for k-fold prime tuples (Thm 4.1)
 | `scripts/audit.lean` | 19 条 `#print axioms` 全部只有 `[propext, Classical.choice, Quot.sound]`（`goldbach_iff_all_up_to` 甚至零公理） |
 | `Verified.lean` | `goldbach_up_to_200`（内核 `decide`）、`even_sum_of_two_primes`（≤400）、`three_primes_up_to_403`、`partners_nonempty_200` |
 | 卫生检查 | `Goldbach/*.lean` 无 `sorry`/`admit`/自定义 `axiom`/`unsafe`/`native_decide` |
+
+## 9. 18:15 追加：奇偶性定理的计数形式已形式化
+
+`Goldbach/Counting.lean`（新模块，已进 `scripts/build.sh` 与根模块）现在包含：
+
+| 定理 | 内容 |
+|---|---|
+| `orbit_parity` | **通用轨道引理**：若 `σ` 是对合、`l` 无重且对 `σ` 封闭，则 `l.length % 2 = (l.filter (σ· == ·)).length % 2`。证明靠整条轨道删除（不动点单独删，非不动点连同 `σ` 像一起 `List.erase`），`termination_by l.length` |
+| `reflect`、`reflect_involutive` | `p ↦ 2n − p` 在 `[0, 2n]` 上定义、外面取恒等，于是是 `Nat` 上的全局对合 |
+| `mem_allPartners_reflect` | 伙伴集在反射下封闭 |
+| `reflect_fixed_iff`、`fix_length` | 伙伴集内的不动点恰为 `n`；不动点个数 `= if isPrimeB n then 1 else 0` |
+| `allPartners_length_parity` | **`(allPartners n).length % 2 = 1 ↔ IsPrime n`**（`n ≥ 2`） |
+
+`scripts/audit.lean` 已加四行 `#print axioms`，全部只含 `[propext, Classical.choice, Quot.sound]`。这就是论文 Theorem 3.3 / Corollary 3.5 的机检版本——**至此论文里所有初等/结构定理都有了 Lean 对应物**。
 
 **新增待办**：`docs/CLAIMS.md` 现在有 21 条 PROVED、9 条 NUMERICAL、7 条 CITED、2 条 HEURISTIC、4 条 OPEN——任何新结论都必须先进这张表再进论文。

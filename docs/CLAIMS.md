@@ -44,6 +44,7 @@
 
 | # | 陈述 | 状态 |
 |---|---|---|
+| A8 | `R(n) ≡ [n ∈ ℙ] (mod 2)`（计数形式） | LEAN 机器检验：`Goldbach.allPartners_length_parity`，经通用轨道引理 `orbit_parity`；已编译、已审计 |
 | B1 | `GB_{≤200}` | LEAN(kernel only, `by decide`)；已编译、已审计 |
 | B2 | `GB_{≤400}`（消费者形式 `even_sum_of_two_primes`）、`3P_{≤403}`、`partners_nonempty_200` | LEAN(kernel only)；已编译、已审计 |
 | B3 | 所有偶数 `≤ 2×10^8` 有表示 | NUMERICAL：`python scripts/verify.py sieve --limit 100000000`（素数 5,761,455；步数 486,023,789；sha256 `a4fb9e56…`） |

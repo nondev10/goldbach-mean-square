@@ -33,3 +33,7 @@ import Goldbach
 #print axioms Goldbach.three_primes_up_to_403
 #print axioms Goldbach.partners_nonempty_200
 #print axioms Goldbach.goldbachEvenUpTo_400
+#print axioms Goldbach.orbit_parity
+#print axioms Goldbach.reflect_involutive
+#print axioms Goldbach.fix_length
+#print axioms Goldbach.allPartners_length_parity

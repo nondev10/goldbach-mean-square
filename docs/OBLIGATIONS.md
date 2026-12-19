@@ -106,7 +106,7 @@ Chen 定理（1966/1973）：每个充分大的偶数 `= p + P₂`（一个素�
 | 局部⇒整体等价 | ✅ Lean 机器检验 |
 | 强⇒弱 | ✅ Lean 机器检验 |
 | 有限验证 `GoldbachUpTo 200` | ✅ Lean 机器检验（纯内核 `decide`，审计见 `docs/STATUS.md`） |
-| 奇偶性定理的**计数形式** `(allPartners n).length % 2 = 1 ↔ IsPrime n` | ❌ 开放（目前只有集合/对合形式）。**已探明的可行路线**：① 通用的轨道引理 —— `σ` 为对合、`l` 无重且对 `σ` 封闭 ⇒ `l.length % 2 = (l.filter (σ· == ·)).length % 2`（对 `l` 归纳：不动点直接删；非不动点连同 `σ` 像一起删，用 `List.erase` + `List.length_erase_of_mem`，closure 靠 `σ(σ x) = x` 与 `Nodup`）；② 实例化 `σ p = 2n − p`：封闭性来自 `p ≤ 2n`（`omega`），`Nodup` 来自 `List.nodup_range` + filter；③ 不动点集恰为 `{n}`，其非空性等价于 `IsPrime n`（`isPartnerB` 的两个分量）。**core 陷阱**：本版本没有 `List.Nodup.filter` / `List.Nodup.map` / `List.map_filter`；`List.Sublist.length_le`、`List.filter_filter`、`List.filter_map`、`List.Nodup.erase`、`List.length_erase_of_mem` 可用 |
+| 奇偶性定理的**计数形式** `(allPartners n).length % 2 = 1 ↔ IsPrime n` | ✅ **已形式化**（`Goldbach/Counting.lean`，`allPartners_length_parity`，纯内核、审计干净）。**已探明的可行路线**：① 通用的轨道引理 —— `σ` 为对合、`l` 无重且对 `σ` 封闭 ⇒ `l.length % 2 = (l.filter (σ· == ·)).length % 2`（对 `l` 归纳：不动点直接删；非不动点连同 `σ` 像一起删，用 `List.erase` + `List.length_erase_of_mem`，closure 靠 `σ(σ x) = x` 与 `Nodup`）；② 实例化 `σ p = 2n − p`：封闭性来自 `p ≤ 2n`（`omega`），`Nodup` 来自 `List.nodup_range` + filter；③ 不动点集恰为 `{n}`，其非空性等价于 `IsPrime n`（`isPartnerB` 的两个分量）。**core 陷阱**：本版本没有 `List.Nodup.filter` / `List.Nodup.map` / `List.map_filter`；`List.Sublist.length_le`、`List.filter_filter`、`List.filter_map`、`List.Nodup.erase`、`List.length_erase_of_mem` 可用 |
 | 把形式化上界从 200 提到 10^4 以上 | ❌ 开放**工程**义务：把试除换成布尔筛 + `Array` 查表，并证明 `sieve_get_iff`（估计 150–300 行）。实测 `native_decide` 在本判素器上不划算，见 `docs/STATUS.md` 计时表 |
 | 义务 A′（次弧） | ❌ 开放，原理性 |
 | 义务 B′（奇偶性） | ❌ 已证明的**不可能性**（对线性筛） |

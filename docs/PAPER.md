@@ -90,6 +90,8 @@ Goldbach ⟺ ∀ n ≥ 2, partners(n) ≠ ∅.
 
 **定理.** `GoldbachUpTo 200`（`goldbach_up_to_200`，由内核 `decide` 求值，不含 `Lean.ofReduceBool`）。
 
+奇偶性定理的**计数形式**也已形式化：`Goldbach/Counting.lean` 先证通用的轨道引理 `orbit_parity`（对合在无重封闭列表上的奇偶性 = 不动点奇偶性），再以 `σ(p) = 2n − p` 实例化，得到 `allPartners_length_parity : (allPartners n).length % 2 = 1 ↔ IsPrime n`。
+
 代价：`isPrimeB` 是 `O(n)` 的线性扫描，整体 `O(N²)`；内核 `decide` 实测 `N = 50` 用 2.8 s、`N = 200` 用 17.4 s、`N = 500` 超过 300 s。`native_decide` 在同一判素器上并不更快（瓶颈是 reduction 而非代码生成），所以形式化上界停在 200；更大的数值边界只作为数值证据报告（`docs/STATUS.md`）。
 
 > 这不是"证据"，这是**定理**——只不过它的内容是一个有限区间上的陈述。它与猜想的关系由 §4 精确刻画：不会有关系。

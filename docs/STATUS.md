@@ -31,12 +31,13 @@ Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61
 | `Goldbach/ThreePrimes.lean` | 强 ⇒ 弱（二元 ⇒ 三元） | ✅ |
 | `Goldbach/Compute.lean` | `isPrimeB` 及其反射引理、见证搜索、`goldbachCheck`、`goldbachUpTo_of_check` | ✅ |
 | `Goldbach/Partners.lean` | 伙伴集、对合、唯一不动点、与猜想的等价 | ✅ |
+| `Goldbach/Counting.lean` | **计数形式**：`orbit_parity`（对合在 Nodup 封闭列表上的奇偶性）→ `reflect` 对合 → `allPartners_length_parity`（`R(n)` 奇 ⇔ `n` 素） | ✅ |
 | `Goldbach/Verified.lean` | `GoldbachUpTo 200`（内核 `decide`）、`even_sum_of_two_primes`（≤ 400）、`three_primes_up_to_403`、`partners_nonempty_200` | ✅ |
 | 猜想本体 | — | ❌ |
 
 ## `#print axioms` 真实输出
 
-19 条主定理全部只依赖 Lean 的三条标准公理，**没有 `sorryAx`，没有 `Lean.ofReduceBool`，没有自定义 `axiom`，没有 `unsafe`**：
+23 条主定理全部只依赖 Lean 的三条标准公理，**没有 `sorryAx`，没有 `Lean.ofReduceBool`，没有自定义 `axiom`，没有 `unsafe`**：
 
 ```
 'Goldbach.statement_iff_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -58,6 +59,10 @@ Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61
 'Goldbach.three_primes_up_to_403' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Goldbach.partners_nonempty_200' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Goldbach.goldbachEvenUpTo_400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.orbit_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.reflect_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.fix_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.allPartners_length_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 复现：
@@ -92,4 +97,4 @@ LEAN_PATH="$(cygpath -w "$PWD/build/lib")" lean.exe scripts/audit.lean
 
 ## 一句话总结
 
-结构理论全部形式化并通过内核检查（19 条主定理，公理集干净）；猜想本身未证明；形式上界 200 是诚实的信任地板，更大的数值边界只以数值证据形式报告。
+结构理论全部形式化并通过内核检查（23 条主定理，公理集干净），**包括奇偶性定理的计数形式** `(allPartners n).length % 2 = 1 ↔ IsPrime n`（`Goldbach/Counting.lean`）；猜想本身未证明；形式上界 200 是诚实的信任地板，更大的数值边界只以数值证据形式报告。
