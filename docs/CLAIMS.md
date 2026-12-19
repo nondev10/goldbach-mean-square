@@ -1,0 +1,92 @@
+# CLAIMS — 逐条登记（PROVED / CITED / HEURISTIC / NUMERICAL / OPEN）
+
+本文件的作用：把本仓库**说过的每一句话**标上状态，杜绝"看起来像证明"的表述。状态定义：
+
+| 标记 | 含义 |
+|---|---|
+| **PROVED** | 有完整人工证明（论文里有 proof），且不依赖未陈述假设 |
+| **LEAN** | 已形式化；括号里写可信边界（`kernel` = 只用内核；`ofReduceBool` = 含编译器信任） |
+| **CITED** | 文献结果，**我没有独立验证**（写明作者/年份） |
+| **HEURISTIC** | 启发式/模型论证，**不是定理** |
+| **NUMERICAL** | 可复现的数值检查（命令 + 范围 + 结果） |
+| **OPEN** | 未解决（不论是谁未解决） |
+
+---
+
+## A. 结构定理（本文的主要产出）
+
+| # | 陈述 | 状态 | 位置 |
+|---|---|---|---|
+| A1 | `p + q = 2n ⇒ p ≤ n 或 q ≤ n` | PROVED | 论文 Lem 2.1 |
+| A2 | `GB ⟺ ∀n≥2, ∃ p ≤ n, p,2n−p ∈ ℙ` | PROVED + LEAN(kernel) | `goldbach_iff_half` |
+| A3 | `σ(p) = 2n − p` 是 `P(n)` 上的对合；`σ(P(n)) = P(n)`，`σ∘σ = id` | PROVED + LEAN(kernel) | `partner_involution` |
+| A4 | `σ(p) = p ⟺ p = n` | PROVED + LEAN(kernel) | `partner_fixed_iff` |
+| A5 | **奇偶性**：`R(n) ≡ [n ∈ ℙ] (mod 2)` | PROVED | 论文 Thm 3.3 |
+| A6 | **计数恒等式**：`R(n) = 2G(n) − [n ∈ ℙ]`（Burnside） | PROVED | 论文 Cor 3.4 |
+| A7 | **收紧形式**：`GB ⟺ ∀ 合数 n ≥ 2, R(n) ≥ 2` | PROVED | 论文 Cor 3.5 |
+| A8 | **局部奇偶性**：`R(n;a) = R(n;2n−a)`；`2a ≡ 2n (mod m)` 时 `R(n;a) ≡ [n∈ℙ ∧ n≡a] (mod 2)` | PROVED | 论文 Thm 3.6 |
+| A9 | **循环同余**：素数 `ℓ` 时 `\|A_ℓ(N)\| ≡ [N/ℓ ∈ ℙ] (mod ℓ)` | PROVED | 论文 Thm 4.2 |
+| A10 | **代数形式**：`f * f ≡ 1_{2ℙ} (mod 2)` | PROVED（= A5 的改写） | 论文 §4 |
+| A11 | **可满足性（no-go）**：全零赋值满足本文推出的全部约束 ⇒ 轨道方法无法证伪 | PROVED | 论文 Prop 9.2 |
+| A12 | `E(x) ≤ x/2 − π(x/2)` | PROVED | 论文 Prop 9.1 |
+| A13 | **渐近估计不能闭合缺口**：`E(x) = O(1)` 仍与"最终恒为非零常数"相容 | PROVED（逻辑论证） | 论文 §8 |
+| A14 | 最小反例必是四素数之和（回收引理） | PROVED | `docs/ATTACK-LOG.md` §12 |
+| A15 | 唯一偶素数 `p = 2`；故 `GB ⟺ 每个 2n ≥ 6 是两奇素数之和` | PROVED + LEAN(kernel) | `prime_of_even`、`goldbach_iff_odd_primes` |
+| A16 | 强 ⇒ 弱 | PROVED + LEAN(kernel) | `strong_implies_weak` |
+| A17 | `GB ⟺ ∀N, GB_{≤N}` | PROVED + LEAN(kernel) | `goldbach_iff_all_up_to` |
+
+## B. 有限实例
+
+| # | 陈述 | 状态 |
+|---|---|---|
+| B1 | `GB_{≤1000}` | LEAN(kernel only, `by decide`) |
+| B2 | `GB_{≤20000}` | LEAN(`native_decide` ⇒ 含 `Lean.ofReduceBool`)；**待编译确认** |
+| B3 | 所有偶数 `≤ 2×10^8` 有表示 | NUMERICAL：`python scripts/verify.py sieve --limit 100000000`（素数 5,761,455；步数 486,023,789；sha256 `a4fb9e56…`） |
+| B4 | 所有偶数 `≤ 10^10` 有表示 | CITED（本工作区 v1 的独立 C 实现，非我的结果） |
+| B5 | 所有偶数 `≤ 4×10^18` 有表示 | CITED（Oliveira e Silva–Herzog–Pardi 2014） |
+
+## C. 定理的数值确认（辅助，不是证明）
+
+| # | 陈述 | 状态 |
+|---|---|---|
+| C1 | A5 在 `1 ≤ n ≤ 2×10^6` 全量成立 | NUMERICAL：`scripts/parity_fft.py`（FFT 卷积，0 反例） |
+| C2 | A5 在 `2n ≤ 10^8` 随机 500 个成立 | NUMERICAL：`scripts/parity_check.py` |
+| C3 | A6 在 `n ≤ 20000` 全量成立 | NUMERICAL：见 `docs/STATUS.md` |
+| C4 | A8 在 `m ∈ {2,3,4,5,6,8,12}`、`n ≤ 2000` 全量成立 | NUMERICAL |
+| C5 | A9 在 `ℓ = 3,5,7`、`m ≤ 400` 全量成立（精确整数） | NUMERICAL |
+| C6 | A7 的紧缩性：合数半上 `min R = 2` 仅在 `n = 4,6` | NUMERICAL（`n ≤ 2×10^6`） |
+
+## D. 文献（我未独立验证）
+
+| # | 陈述 | 状态 |
+|---|---|---|
+| D1 | 三素数定理（全部奇数 `≥ 7`） | CITED（Helfgott 2013；小范围依赖 Platt 的 GRH 数值验证） |
+| D2 | `2n = p + P₂` 对充分大偶数 | CITED（Chen 1966/1973） |
+| D3 | 偶数是至多 6 个素数之和 | CITED（Ramaré 1995） |
+| D4 | 大于 1 的奇数是至多 5 个素数之和 | CITED（Tao 2012） |
+| D5 | `E(x) ≪ x^{1−δ}` | CITED（Montgomery–Vaughan 1975 起） |
+| D6 | 线性筛的奇偶性障碍 | CITED（Selberg–Bombieri 传统；"不可区分 Ω=1 与 Ω=2"是已被证明的不可能性） |
+| D7 | `calr3/ternary-goldbach`（三元定理的 Lean 形式化） | CITED（仓库存在，我核过 API；内部未审） |
+
+## E. 启发式
+
+| # | 陈述 | 状态 |
+|---|---|---|
+| E1 | `R(n) ≈ 2𝔖(2n)·2n/(log 2n)²` | HEURISTIC（Hardy–Littlewood；本文未形式化，只作为动机） |
+| E2 | 局部因子出现的原因与 A8 的对称同源 | HEURISTIC（解释性 remark，不是定理） |
+
+## F. 开放
+
+| # | 陈述 | 状态 |
+|---|---|---|
+| F1 | 二元哥德巴赫猜想本身 | **OPEN** |
+| F2 | "每个合数 `n` 有 `R(n) ≥ 2`" | OPEN（= F1，见 A7） |
+| F3 | 逐点（非平均）的素数对下界 | OPEN（今日无任何技术） |
+| F4 | 形式化 A5/A6 的**计数形式**（`length` 版） | 未完成（见 HANDOVER §2 第 4 条） |
+
+---
+
+## 一句话
+
+本仓库**证了的**是：结构与同余（A 全部）、有限实例（B1/B2 待编译）。
+**没证的**是：猜想（F1）。**C/D/E 三类不是证明**，标出来就是为了不被误读。
