@@ -1,71 +1,95 @@
 # 验证状态（STATUS）
 
-**当前状态：代码已完成，尚未编译。**
+**当前状态：`bash scripts/build.sh` 退出码 0；九个模块 + 根模块全部编译通过；`scripts/audit.lean` 的 `#print axioms` 干净。**
 
-这台机器到 GitHub 的吞吐只有约 40 KB/s（16 线程 `aria2` 与 16 路并行 `curl` 分块实测一致，均为 39–49 KB/s），Lean 4 的 Windows 工具链是 992 MB 的单个文件，因此工具链在本次会话内没有下载完成。
+哥德巴赫猜想本身仍未证明（公开未解问题），本目录交付的是**围绕猜想的结构定理**加上**有限范围内的真定理**。下面的每条结论都能用一条命令复现。
 
-**在 `scripts/build.sh` 通过之前，本文档不声称任何 Lean 结论。** 下面区分三种状态：
+```
+$ lean --version
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+```
+
+工具链位置（本机，D 盘）：`D:\Lean\toolchain\lean-4.37.1-windows\bin`（`lean.exe`、`leanc.exe`、`clang.exe`、`lake.exe` 齐全）。`scripts/build.sh` 会自动在 `/d/Lean/toolchain` 与 `/d/lean/toolchain` 下找 `lean.exe`。
+
+## 状态标记
 
 | 状态 | 含义 |
 |---|---|
-| ✅ 已验证 | `lean` 编译通过，`#print axioms` 干净 |
-| 🟡 已写完，未编译 | 代码落盘，无 `sorry`，但没经过编译器 |
-| ❌ 未证明 | 公开未解问题本身 |
+| ✅ | `lean` 编译通过，`#print axioms` 只含 Lean 标准公理 |
+| 🟡 | 代码落盘且无 `sorry`，但未编译过 |
+| ❌ | 公开未解问题本身 |
 
-## 文件状态
+## 模块状态
 
 | 模块 | 内容 | 状态 |
 |---|---|---|
-| `Goldbach/Basic.lean` | 奇偶性、`IsPrime`、唯一偶素数 | 🟡 |
-| `Goldbach/Statements.lean` | 五个陈述的定义 | 🟡 |
-| `Goldbach/Symmetry.lean` | 反射对称、局部⇒整体 | 🟡 |
-| `Goldbach/Refine.lean` | 奇素数细化 | 🟡 |
-| `Goldbach/ThreePrimes.lean` | 强 ⇒ 弱 | 🟡 |
-| `Goldbach/Compute.lean` | `isPrimeB` + 反射、见证搜索 + 反射、`goldbachCheck` | 🟡 |
-| `Goldbach/Partners.lean` | 伙伴集、对合、不动点 | 🟡 |
-| `Goldbach/Verified.lean` | `GoldbachUpTo 20000`（`native_decide`） | 🟡 |
-| `Goldbach`（猜想本体） | — | ❌ |
+| `Goldbach/Statement.lean` | 猜想的原始陈述（零依赖基线） | ✅ |
+| `Goldbach/Basic.lean` | 奇偶性、`IsPrime`、唯一偶素数 | ✅ |
+| `Goldbach/Statements.lean` | 五个等价/蕴含陈述 | ✅ |
+| `Goldbach/Symmetry.lean` | 反射对称 `p ↦ 2n−p`，局部 ⇒ 整体 | ✅ |
+| `Goldbach/Refine.lean` | 奇素数细化 | ✅ |
+| `Goldbach/ThreePrimes.lean` | 强 ⇒ 弱（二元 ⇒ 三元） | ✅ |
+| `Goldbach/Compute.lean` | `isPrimeB` 及其反射引理、见证搜索、`goldbachCheck`、`goldbachUpTo_of_check` | ✅ |
+| `Goldbach/Partners.lean` | 伙伴集、对合、唯一不动点、与猜想的等价 | ✅ |
+| `Goldbach/Verified.lean` | `GoldbachUpTo 200`（内核 `decide`）、`even_sum_of_two_primes`（≤ 400）、`three_primes_up_to_403`、`partners_nonempty_200` | ✅ |
+| 猜想本体 | — | ❌ |
 
-## 编译后要填的内容
+## `#print axioms` 真实输出
+
+19 条主定理全部只依赖 Lean 的三条标准公理，**没有 `sorryAx`，没有 `Lean.ofReduceBool`，没有自定义 `axiom`，没有 `unsafe`**：
 
 ```
-$ bash scripts/build.sh
-<lean --version 输出>
-<每个模块的编译结果>
-
-$ LEAN_PATH=$PWD/build/lib lean.exe scripts/audit.lean
-<#print axioms 的完整输出>
+'Goldbach.statement_iff_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbach_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.le_half_of_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbach_iff_odd_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbach_iff_all_up_to' does not depend on any axioms
+'Goldbach.goldbachEvenUpTo_iff_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.strong_implies_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.threePrimesUpTo_of_goldbachUpTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.isPrimeB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbachWitness_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbachUpTo_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.partner_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.self_mem_allPartners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbach_iff_partners_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbach_up_to_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.even_sum_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.three_primes_up_to_403' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.partners_nonempty_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.goldbachEvenUpTo_400' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-判据：
+复现：
 
-- 结构性定理的 axiom 集应为空或仅 `propext`；
-- `goldbach_up_to_20000` / `even_sum_of_two_primes` / `three_primes_up_to_40003` 会带 `Lean.ofReduceBool`（`native_decide` 的编译器信任）——**这是设计选择，不是事故**，必须在 PR/报告里显式说明；
-- 出现 `sorryAx` = 构建失败。
+```bash
+bash scripts/build.sh                                   # 退出码 0
+LEAN_PATH="$(cygpath -w "$PWD/build/lib")" lean.exe scripts/audit.lean
+```
 
-## 独立证据（非定理，但数字是真的）
+## 形式化上界为什么止于 200
 
-已跑出的结果（本机，2026-12-19）：
+`goldbachCheck N` 用试除判素，内核 reduction 的代价近似三次增长。本机 Lean 4.37.1 实测（`decide`，纯内核）：
+
+| N | 时间 |
+|---|---|
+| 50 | 2.8 s |
+| 200 | 17.4 s |
+| 500 | > 300 s（放弃） |
+
+`native_decide` 在 N = 500 上同样没能在 300 s 内完成——瓶颈是 reduction 而不是代码生成，所以换编译器没用。**结论：把上界推到 2·10⁴ 并写成定理，在 4.37.1 的现成判素器上不划算。** 改进途径（写成正式义务）见 `docs/OBLIGATIONS.md`：把试除换成布尔筛（`Array` 查表），使总代价从 O(N²) 次 `Nat` 取余降到 O(N log log N) 次数组写入 + 每偶数常数次查表；代价是要额外证明筛的可靠性（`sieve_get_iff`），估计 150–300 行零依赖算术。
+
+## 数值证据（非定理，与 Lean 无依赖）
 
 | 命令 | 结果 |
 |---|---|
-| `python scripts/verify.py exact --limit 20000` | `ok=True` —— 复刻 Lean 定义（试除 + 半区间搜索）确认 4..40000 的每个偶数都是两素数之和 |
-| `python scripts/verify.py sieve --limit 100000000` | 通过：`primes up to limit: 5761455`，总搜索步数 `486023789`，最坏情形 `2n = 60119912`，见证表 sha256 前 16 位 `a4fb9e56419ec38a` |
+| `python scripts/verify.py exact --limit 20000` | `ok=True`：复刻 Lean 定义（同一试除、同一半区间搜索）确认 4..40000 全部分解（现在形式化上界是 400，这条仍按原样保留，用于交叉核对判定器语义） |
+| `python scripts/verify.py sieve --limit 100000000` | `primes up to limit: 5761455`，总搜索步数 `486023789`，最坏情形 `2n = 60119912`，见证表 sha256 前 16 位 `a4fb9e56419ec38a` |
+| `python scripts/parity_fft.py` | 奇偶性 `R(n) ≡ [n ∈ ℙ] (mod 2)` 全区间 n ≤ 2·10⁶，0 反例 |
+| `python scripts/parity_check.py` | 局部奇偶性 m ∈ {2,3,4,5,6,8,12} 到 n ≤ 2000，计数恒等式到 n ≤ 20000，循环性 ℓ=3,5,7 到 m ≤ 400，伙伴互素到 n ≤ 3000，S₃ Burnside 到 m ≤ 200 |
 
-把 `exact` 那行和 `Goldbach/Verified.lean` 的 `N` 对齐，是为了让"Lean 里的判定器"和"Python 里的同一份定义"互相校对——两者若不是同一件事，比较无意义。
+这些数字**支撑理论但不构成证明**，Lean 中没有任何结论依赖它们。上文的形式化上界 200 是唯一的"定理级"上界。
 
-## 独立证据说明
+## 一句话总结
 
-`python scripts/verify.py exact --limit 20000` 用 Python 复刻 Lean 的定义（同样的试除、同样的见证搜索、同样的半区间），用于交叉核对 `goldbachCheck` 的语义；`python scripts/verify.py sieve --limit 100000000` 用埃氏筛把数值证据推到 10^8。这两条**不构成定理**，Lean 中没有任何结论依赖它们。
-
-## 论文
-
-`paper/goldbach-structure.pdf`（xelatex，5 页）——把归约链与对合/奇偶性定理写成可读的数学论文，含数值确认表与形式化对照表。重编：
-
-```bash
-cd paper && xelatex goldbach-structure.tex && xelatex goldbach-structure.tex
-```
-
-`parity_check.py` 的结果（定理 3.3 的数值确认）：`1..20000` 全量 0 反例（最大 r = 2158 @ 2n = 39270）；`1..100000` 全量 0 反例（最大 r = 7862 @ 2n = 196350）；`2n ≤ 10^8` 随机 500 个 0 反例。
-
-**一次真实的自我纠错**：第一版 `parity_check.py` 把"半区间计数"当成了 `R(n)`，跑出 143 个"反例"。定理说的是**全区间**计数 `R(n)`（`allPartners`），半区间计数是 `(R + [n 素])/2`，两者奇偶性不同。改对之后 0 反例。这条也写进了论文的 remark——因为它正是"实现与陈述不是同一件事"的典型。
+结构理论全部形式化并通过内核检查（19 条主定理，公理集干净）；猜想本身未证明；形式上界 200 是诚实的信任地板，更大的数值边界只以数值证据形式报告。

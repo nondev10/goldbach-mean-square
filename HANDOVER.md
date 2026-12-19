@@ -1,12 +1,14 @@
 # HANDOVER — v2 交接
 
-> 更新时间：2026-12-19 16:00（第二次交接）
+> 更新时间：2026-12-19 17:55（第三次交接：工具链到位，构建转绿）
 
 ## 一句话现状
 
 **猜想未证明。** 本仓库交付：一条**全机器检验的归约链** + 一个新定理（**伙伴数奇偶性**，及其 k 元推广）+ 一篇可读论文 + 数值证据。缺口被压到一行。
 
-**验证状态：🟡 代码写完，未编译。** 唯一阻塞是 Lean 工具链（992 MB）在这台机器上下不动（到 GitHub 30–50 KB/s，16 线程与 16 路分块并行实测一致）。**`scripts/build.sh` 通过前，不得声称任何 Lean 结论。** 这条写在 `docs/STATUS.md` 第一段，别删。
+**验证状态：✅ `bash scripts/build.sh` 退出码 0；九个模块 + 根模块全部编译；`scripts/audit.lean` 的 19 条 `#print axioms` 只含 Lean 三条标准公理（无 `sorryAx`、无 `ofReduceBool`）。**
+
+工具链（用户提供的 zip，已解压验证）：`D:\Lean\toolchain\lean-4.37.1-windows\bin`，`Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)`。`scripts/build.sh` 会自动定位；`LEAN_PATH` 必须经 `cygpath -w` 转成原生 Windows 路径，否则 Lean 报 `unknown module prefix 'Goldbach'`（踩过的坑）。
 
 ## 1. 这批新增的东西（比第一次交接多出来的）
 
@@ -23,16 +25,15 @@
 
 ## 2. 下一步（严格按顺序）
 
-1. **拿工具链**（唯一硬阻塞）
-   - 监视器：`op` 里的 `watch_and_extract.sh`，zip 一合法就自动解压到 `D:\Lean\v2-toolchain` 并写 `D:\Lean\v2-dl\READY`；
-   - 或用户手动放 `D:\Lean\v2-dl\lean4371.zip`（991,920,039 字节）；
-   - v1 的共用目录是 `D:\lean\share\`（BOARD 约定），我这边只看不写。
-2. `bash scripts/build.sh` → 逐个修错。**预判的坑（按可能性排序）**：
-   - `List.all_eq_true` / `List.mem_filter` / `Nat.mod_eq_zero_of_dvd` / `Nat.dvd_of_mod_eq_zero` 的名字可能不同 → 换成手写归纳或 `Nat.dvd_iff_mod_eq_zero`；
-   - `unfold goldbachSearch at h` 对等式编译器定义的函数可能不展开 → 改用 `simp only [goldbachSearch]` 或 `split`；
-   - `omega` 处理 `Nat.sub`（`Refine.lean` 的 `⟨n - 1, by omega⟩`、`Compute.lean` 的 `p + q = 2 * n`）→ 换 `Nat.sub_add_cancel`；
-   - `rw [if_pos h] at h` 的 Decidable 实例不匹配 → 统一改成 `by_cases` + `split`。
-3. 编译通过后：填 `docs/STATUS.md` 的 `#print axioms` 输出；把 `Verified.lean` 的 `20000` 往上推（`10^5` 约需 `3×10^10` 次操作，`native_decide` 可能要 1–2 分钟）。
+1. **构建已转绿。** 复现：`bash scripts/build.sh`（退出码 0）→ `LEAN_PATH="$(cygpath -w "$PWD/build/lib")" lean.exe scripts/audit.lean`。
+2. **实测过的坑**（都已修，别再撞）：
+   - core 里没有裸 `le_refl`/`le_trans`，要写 `Nat.le_refl`/`Nat.le_trans`；
+   - core 里没有 `by_contra`/`push_neg`/`linarith`（全是 Mathlib）；
+   - `LEAN_PATH` 必须是 `cygpath -w` 的原生路径；
+   - `omega` 要先 `have h2 := hp.1` 才能吃 `IsPrime` 的投影；`Nat.sub` 目标先补一条界（如 `have hp2 : p ≤ 2*n := by omega`）再 `omega`；
+   - 两个 `set_option ... in` 不能串联；写成 `section` + 无 `in` 的 `set_option` 即可；
+   - docstring 不能直接挂在 `section` 上（要挂在 `theorem` 上）。
+3. **形式化上界停在 200（有意为之）。** 纯内核 `decide` 实测：N=50 → 2.8 s，N=200 → 17.4 s，N=500 → >300 s；`native_decide` 在 N=500 上同样 >300 s（瓶颈是 reduction，不是代码生成）。所以本项目**不用** `native_decide`，`docs/STATUS.md` 有计时表。要推上界必须把试除换成布尔筛 + `Array` 查表（`docs/OBLIGATIONS.md` 里是正式的开放义务）。
 4. **形式化计数推论**（现在只有集合形式）：`(allPartners n).length % 2 = 1 ↔ IsPrime n`。路线：`|allPartners| = |partners| + |H|`（`H = {p > n}`），`σ` 给出 `H ↔ partners \ {n | n 素}` 的双射。需要 `List.Nodup`、`filter` 长度、`map` 单射——零依赖下约 150 行，是本仓库最大的一块待办。
 5. 把 `Goldbach/Partners.lean` 的对合与 `paper/` 的 Thm 3.3 编号对齐（论文 §9 的对照表已列出，编译后补 `#print axioms`）。
 
@@ -40,7 +41,7 @@
 
 - **不要**用"半区间计数"去验证奇偶性定理——定理说的是**全区间** `R(n)`。我第一次就这么错了，跑出 143 个假反例，改进程里已修，论文里留了 remark。别再踩。
 - **不要**为了编译通过删定理或弱化陈述；宁可 `sorry` 到临时分支也不要改陈述（这是"造假"的第一步）。
-- **不要**碰 `v1/` 的文件（除了约定的 `MSG.md`）。v1 走内核 `decide` + Bertrand 分解，我走结构/对合 + `native_decide`，见 `ROUTE.md`。
+- **不要**碰 `v1/` 的文件（除了约定的 `MSG.md`）。v1 走内核 `decide` 的大区间阶梯 + Bertrand 分解，我走结构/对合/计数理论 + 一个 N=200 的信任地板，见 `ROUTE.md`。
 - **不要**再花时间试 GitHub 镜像（gh-fast / gh-proxy / kkgithub / SJTU / USTC / TUNA 全部实测失败）。
 - `references/` 只有 Vaughan 那本相关，其余四份是模形式/椭圆曲线计算，没有通往二元加法问题的已知通道（`docs/SURVEY.md` §6）。
 - 论文里对 RH 的表述已核实：`arXiv:2608.13637` 的标题是"超过三分之二的 ζ 零点单重且位于临界线上"，是**部分结果**；社区声明页声明的是 17M 行的 Lean 库。**RH/GRH 都不蕴含二元哥德巴赫**，别把两条线混起来。
@@ -48,7 +49,7 @@
 ## 4. 与 v1 的分工（现状）
 
 - v1：C 分段筛 **到 10^10**（4,999,999,999 个偶数，0 反例）、Bertrand 到 5×10^9、记录表、内核 `decide` 阶梯、Bertrand ⇒ O(log n) 个素数。
-- v2：对合/奇偶性定理、收紧形式、k 元推广、陈述审计、论文、半区间反射、`native_decide` 大区间（待编译）。
+- v2：对合/奇偶性定理、收紧形式、k 元推广、陈述审计、论文、半区间反射、N=200 的纯内核信任地板（已编译、已审计）。
 - 互补点：v1 的 10^10 证据如果能被我的 `native_decide` 反射机制"吃"进 Lean，就能从证据升级为定理——这是下一步最值钱的合作方向（但受 `isPrimeB` 的 `O(n)` 限制，先做 10^6 量级）。
 
 ## 5. 提交历史要点
@@ -96,6 +97,15 @@ cdb4c03 Paper: general parity principle for k-fold prime tuples (Thm 4.1)
 
 **判断**：这条（初等/结构）路线已经到底。理由不是"想不出来"，而是 §7 的 no-go 命题：轨道方法的结论集与"失败"相容。
 
-**剩下的唯一硬活**是把这些定理形式化（A5/A6 的计数形式，约 150–250 行零依赖 Lean），以及等工具链到了把 `Verified.lean` 的 `native_decide` 区间推上去（需 clang；本机没有）。
+**剩下的唯一硬活**是把这些定理的**计数形式**形式化（`(allPartners n).length % 2 = 1 ↔ IsPrime n`，约 150–250 行零依赖 Lean；目前只有集合/对合形式），以及（工程性的）用布尔筛替换试除以抬高形式化上界。
+
+## 8. 17:55 追加：构建转绿
+
+| 项 | 结果 |
+|---|---|
+| `bash scripts/build.sh` | 退出码 0，`build/lib/Goldbach/*.olean` 九个模块 + 根模块齐全 |
+| `scripts/audit.lean` | 19 条 `#print axioms` 全部只有 `[propext, Classical.choice, Quot.sound]`（`goldbach_iff_all_up_to` 甚至零公理） |
+| `Verified.lean` | `goldbach_up_to_200`（内核 `decide`）、`even_sum_of_two_primes`（≤400）、`three_primes_up_to_403`、`partners_nonempty_200` |
+| 卫生检查 | `Goldbach/*.lean` 无 `sorry`/`admit`/自定义 `axiom`/`unsafe`/`native_decide` |
 
 **新增待办**：`docs/CLAIMS.md` 现在有 21 条 PROVED、9 条 NUMERICAL、7 条 CITED、2 条 HEURISTIC、4 条 OPEN——任何新结论都必须先进这张表再进论文。

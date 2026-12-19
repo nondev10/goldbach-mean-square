@@ -450,7 +450,7 @@ number of two-equal configurations (no mismatches).
 Separately, the truth of $\mathrm{GB}$ was verified for every even number up to
 $10^8$ (\texttt{scripts/verify.py}, $5\,761\,455$ primes, $486\,023\,789$ search steps,
 witness table digest \texttt{a4fb9e56419ec38a}), and the Lean checker of
-Section~\ref{sec:formal} proves $\mathrm{GB}_{\le 20000}$ inside the proof assistant.
+Section~\ref{sec:formal} proves $\mathrm{GB}_{\le 200}$ inside the proof assistant.
 Neither is a proof of the conjecture (Theorem~\ref{thm:compact}); the first run of the
 parity script reported $143$ ``violations'' because it counted the half-range quantity
 instead of $R(n)$, which is the mistake described in the second remark of
@@ -652,14 +652,16 @@ Theorem~\ref{thm:odd} & \texttt{goldbach\_iff\_odd\_primes} & \texttt{Refine.lea
 Theorem~\ref{thm:strongweak} & \texttt{strong\_implies\_weak} & \texttt{ThreePrimes.lean} \\
 Theorem~\ref{thm:compact} & \texttt{goldbach\_iff\_all\_up\_to} & \texttt{Symmetry.lean} \\
 checker soundness & \texttt{isPrimeB\_iff}, \texttt{goldbachUpTo\_of\_check} & \texttt{Compute.lean} \\
-$\mathrm{GB}_{\le 20000}$ & \texttt{goldbach\_up\_to\_20000} & \texttt{Verified.lean} \\
+$\mathrm{GB}_{\le 200}$ & \texttt{goldbach\_up\_to\_200} & \texttt{Verified.lean} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The last line is proved by evaluation (\texttt{native\_decide}), so its trust boundary
-includes the compiler via \texttt{Lean.ofReduceBool}; every other line is checked by the
-kernel alone.  The counting statement of Theorem~\ref{thm:parity} is currently
+Every line, the last one included, is closed by the kernel alone: the finite instance is
+reduced by \texttt{decide} rather than \texttt{native\_decide}, so the trust boundary
+nowhere includes the compiler.  The bound is small on purpose: kernel reduction of the
+trial division inside \texttt{isPrimeB} takes $2.8$\,s at $N=50$, $17.4$\,s at $N=200$ and
+more than $300$\,s at $N=500$, and \texttt{native\_decide} is no faster on this checker.  The counting statement of Theorem~\ref{thm:parity} is currently
 formalised in its set-theoretic form (the involution and its fixed points), the numerical
 form being left to Section~\ref{sec:num}.
 

@@ -60,9 +60,9 @@ theorem isPrime_three : IsPrime 3 := by
 
 theorem isPrime_ge_two {p : Nat} (hp : IsPrime p) : 2 ≤ p := hp.1
 
-theorem not_isPrime_zero : ¬ IsPrime 0 := fun h => by omega
+theorem not_isPrime_zero : ¬ IsPrime 0 := fun h => by have h2 := h.1; omega
 
-theorem not_isPrime_one : ¬ IsPrime 1 := fun h => by omega
+theorem not_isPrime_one : ¬ IsPrime 1 := fun h => by have h2 := h.1; omega
 
 /-- A prime has no divisor in the range `[2, p)`. -/
 theorem isPrime_no_dvd {p m : Nat} (hp : IsPrime p) (hm2 : 2 ≤ m) (hmlt : m < p) : ¬ m ∣ p :=
@@ -71,9 +71,11 @@ theorem isPrime_no_dvd {p m : Nat} (hp : IsPrime p) (hm2 : 2 ≤ m) (hmlt : m < 
 /-- `2` is the only even prime. This is the key step turning "prime and even" into "equal to 2". -/
 theorem prime_of_even {p : Nat} (hp : IsPrime p) (he : Even p) : p = 2 := by
   obtain ⟨k, hk⟩ := he
-  by_contra hne
-  have h2p : 2 < p := by omega
-  exact hp.2 2 (by omega) h2p ⟨k, hk⟩
+  have h2 : 2 ≤ p := hp.1
+  rcases Nat.lt_or_ge 2 p with h2p | hle
+  · have hdvd : 2 ∣ p := ⟨k, hk⟩
+    exact absurd hdvd (hp.2 2 (Nat.le_refl 2) h2p)
+  · omega
 
 /-- Every prime other than `2` is odd. -/
 theorem odd_of_ne_two {p : Nat} (hp : IsPrime p) (hne : p ≠ 2) : Odd p := by

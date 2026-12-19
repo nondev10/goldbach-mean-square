@@ -28,10 +28,11 @@ def isPrimeB (n : Nat) : Bool :=
   else false
 
 theorem isPrimeB_iff (n : Nat) : isPrimeB n = true ↔ IsPrime n := by
-  constructor
-  · intro h
-    by_cases h2 : 2 <= n
-    · rw [if_pos h2] at h
+  unfold isPrimeB
+  by_cases h2 : 2 <= n
+  · simp only [if_pos h2]
+    constructor
+    · intro h
       refine ⟨h2, ?_⟩
       intro m hm2 hmlt hdvd
       have hmem : m ∈ List.range n := by
@@ -42,22 +43,24 @@ theorem isPrimeB_iff (n : Nat) : isPrimeB n = true ↔ IsPrime n := by
       rw [if_neg hlt] at hm'
       have hmod : n % m ≠ 0 := by simpa using hm'
       exact hmod (Nat.mod_eq_zero_of_dvd hdvd)
-    · rw [if_neg h2] at h
+    · intro hp
+      apply List.all_eq_true.mpr
+      intro m hmem
+      have hmn : m < n := by
+        simpa only [List.mem_range] using hmem
+      by_cases hm2 : m < 2
+      · rw [if_pos hm2]
+      · rw [if_neg hm2]
+        have hm2' : 2 <= m := by omega
+        have hndvd : ¬ m ∣ n := hp.2 m hm2' hmn
+        have hmod : n % m ≠ 0 := fun hz => hndvd (Nat.dvd_of_mod_eq_zero hz)
+        simpa using hmod
+  · simp only [if_neg h2]
+    constructor
+    · intro h
       exact absurd h (by simp)
-  · intro hp
-    have h2 : 2 <= n := hp.1
-    rw [if_pos h2]
-    apply List.all_eq_true.mpr
-    intro m hmem
-    have hmn : m < n := by
-      simpa only [List.mem_range] using hmem
-    by_cases hm2 : m < 2
-    · rw [if_pos hm2]
-    · rw [if_neg hm2]
-      have hm2' : 2 <= m := by omega
-      have hndvd : ¬ m ∣ n := hp.2 m hm2' hmn
-      have hmod : n % m ≠ 0 := fun hz => hndvd (Nat.dvd_of_mod_eq_zero hz)
-      simpa using hmod
+    · intro hp
+      exact absurd hp.1 h2
 
 /-! ## The witness search -/
 
@@ -92,7 +95,7 @@ theorem goldbachSearch_spec (n : Nat) :
       · rw [if_pos hq] at h
         simp only [Option.some.injEq, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl⟩ := h
-        exact ⟨le_refl lo, by omega, (isPrimeB_iff lo).mp hp, (isPrimeB_iff (2 * n - lo)).mp hq, rfl⟩
+        exact ⟨Nat.le_refl lo, by omega, (isPrimeB_iff lo).mp hp, (isPrimeB_iff (2 * n - lo)).mp hq, rfl⟩
       · rw [if_neg hq] at h
         obtain ⟨h1, h2, h3, h4, h5⟩ := ih (lo + 1) p q h
         exact ⟨by omega, by omega, h3, h4, h5⟩
@@ -105,7 +108,7 @@ with the first summand in the half range. -/
 theorem goldbachWitness_spec {n p q : Nat} (h : goldbachWitness n = some (p, q)) :
     IsPrime p ∧ IsPrime q ∧ p + q = 2 * n ∧ p ≤ n := by
   unfold goldbachWitness at h
-  obtain ⟨-, hplt, hp, hq, hsub⟩ := goldbachSearch_spec n (n - 1) 2 p q h
+  obtain ⟨h1, hplt, hp, hq, hsub⟩ := goldbachSearch_spec n (n - 1) 2 p q h
   have hp2n : p ≤ 2 * n := by omega
   refine ⟨hp, hq, ?_, by omega⟩
   omega

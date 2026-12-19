@@ -40,10 +40,10 @@ theorem goldbach_iff_all_up_to : Goldbach ↔ ∀ N, GoldbachUpTo N := by
   · intro h N n hn _
     exact h n hn
   · intro h n hn
-    exact h n n hn (le_refl n)
+    exact h n n hn (Nat.le_refl n)
 
 theorem goldbachUpTo_mono {N M : Nat} (hNM : N ≤ M) (h : GoldbachUpTo M) : GoldbachUpTo N :=
-  fun n hn hnN => h n hn (le_trans hnN hNM)
+  fun n hn hnN => h n hn (Nat.le_trans hnN hNM)
 
 /-- The two bookkeeping forms of a bounded claim agree. -/
 theorem goldbachEvenUpTo_iff_upTo (N : Nat) : GoldbachEvenUpTo (2 * N) ↔ GoldbachUpTo N := by

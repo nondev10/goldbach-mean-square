@@ -30,7 +30,7 @@
 
    归约链的末端只剩一行：`∀ n ≥ 2, ∃ p ≤ n, p ∈ ℙ ∧ 2n − p ∈ ℙ`。**这一行就是猜想本身。**
 
-3. **一个编译器背书的有限验证**：`GoldbachUpTo 20000`（`native_decide`，审计见 `docs/STATUS.md`）。
+3. **一个纯内核背书的有限验证**：`GoldbachUpTo 200`（`decide`，无 `Lean.ofReduceBool`；审计与计时见 `docs/STATUS.md`）。
 
 4. **证明义务图**（`docs/OBLIGATIONS.md`）：圆法的次弧、筛法的奇偶性障碍、逐点 vs 平均——以及哪些"推进"其实是重述。
 

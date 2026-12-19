@@ -5,11 +5,11 @@
 1. **不许 `sorry` / `admit` / 自定义 `axiom` / `unsafe`。** 任何"证明"必须能被 `scripts/audit.lean` 打印的 `#print axioms` 解释干净。
 2. **不许把猜想写成定理。** `Goldbach` 永远只是一个 `Prop`（`Goldbach/Statements.lean`）。本目录**不包含**哥德巴赫猜想的证明，任何声称"已证"的文字都必须同时给出 `#print axioms` 输出。
 3. **不许伪造数据。** 文档里的每个数字都要能由 `scripts/` 下的命令重跑出来。
-4. **`native_decide` 只能用于"有限实例"，且必须在同一条定理的文档注释里标注它引入了 `Lean.ofReduceBool`（编译器信任）。** 结构性定理（归约、对称、对合）一律不得依赖它。
+4. **不要用 `native_decide`。** 实测在本项目的试除判素器上它并不比内核 `decide` 快（瓶颈是 reduction），仅供有限实例的信任地板使用内核 `decide`。若将来引入它，必须在同一条定理的文档注释里标注 `Lean.ofReduceBool`（编译器信任），结构性定理一律不得依赖它。
 
 ## 1. 与 v1 的边界
 
-见 `ROUTE.md`。一句话：**v1 做内核 `decide` 的小区间阶梯 + Bertrand 分解；v2 做结构/计数/对合理论 + 编译器 `native_decide` 的大区间。** 不复制对方的模块，需要时引用并注明。
+见 `ROUTE.md`。一句话：**v1 做内核 `decide` 的区间阶梯 + Bertrand 分解；v2 做结构/计数/对合理论 + 一个 N=200 的纯内核信任地板。** 不复制对方的模块，需要时引用并注明。
 
 ## 2. 工具链
 
@@ -17,8 +17,8 @@ Lean 4 只装在 D 盘，**不进系统 PATH**。
 
 | 用途 | 路径 |
 |---|---|
-| 下载/解压中转 | `D:\Lean\v2-dl\`（`lean4371.zip`，来自 `leanprover/lean4` v4.37.1） |
-| 工具链根 | `D:\Lean\v2-toolchain\lean-4.37.1-windows\` |
+| 工具链 zip（用户提供） | `D:\Lean\lean-4.37.1-windows.zip`（991,920,039 字节） |
+| 工具链根 | `D:\Lean\toolchain\lean-4.37.1-windows\`（`lean.exe`/`leanc.exe`/`clang.exe`/`lake.exe` 齐全，已验证） |
 | 二进制 | `...\bin\lean.exe`, `...\bin\lake.exe` |
 | elan（尝试过，下载失败） | `D:\Lean\v2-elan\`（空 toolchain，别用） |
 
@@ -31,7 +31,7 @@ Lean 4 只装在 D 盘，**不进系统 PATH**。
 bash scripts/build.sh
 
 # 公理审计：每条主定理的可信边界
-LEAN_PATH="$PWD/build/lib" "D:/Lean/v2-toolchain/lean-4.37.1-windows/bin/lean.exe" scripts/audit.lean
+LEAN_PATH="$(cygpath -w "$PWD/build/lib")" "D:/Lean/toolchain/lean-4.37.1-windows/bin/lean.exe" scripts/audit.lean
 
 # 独立交叉验证（Python，镜像 Lean 定义；不是定理）
 python scripts/verify.py exact --limit 20000

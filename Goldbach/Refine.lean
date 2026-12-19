@@ -36,8 +36,12 @@ theorem goldbach_iff_odd_primes :
       omega
     exact ⟨p, q, hp, hq, odd_of_ne_two hp hpne, odd_of_ne_two hq hqne, hsum⟩
   · intro h n hn
-    obtain ⟨p, q, hp, hq, _, _, hsum⟩ := h n (by omega)
-    exact ⟨p, q, hp, hq, hsum⟩
+    rcases Nat.lt_or_ge n 3 with h3 | h3
+    · have hn2 : n = 2 := by omega
+      subst hn2
+      exact ⟨2, 2, isPrime_two, isPrime_two, rfl⟩
+    · obtain ⟨p, q, hp, hq, _, _, hsum⟩ := h n h3
+      exact ⟨p, q, hp, hq, hsum⟩
 
 /-- Every even number `≥ 6` is a sum of two odd primes, assuming Goldbach. -/
 theorem even_sum_of_two_odd_primes (h : Goldbach) {n : Nat} (hn3 : 3 ≤ n) :

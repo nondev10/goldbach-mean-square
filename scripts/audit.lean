@@ -5,10 +5,10 @@
   the trust boundary of the development is *machine-readable*: no claim in
   `docs/STATUS.md` has to be taken on faith.
 
-  Expected output:
-    * structural theorems  ->  no axioms at all (or only `propext`)
-    * `native_decide` ones ->  includes `Lean.ofReduceBool` (compiler trust)
-  A `sorryAx` anywhere would show up as `sorryAx` in this listing, which is
+  Every theorem of this development is closed by the kernel alone, so the expected
+  output is Lean's three standard axioms at worst -- `propext`, `Classical.choice`,
+  `Quot.sound` -- and nothing else.  There is no `native_decide` in the tree, hence no
+  `Lean.ofReduceBool`, and a `sorryAx` anywhere would show up in this listing, which is
   exactly why this file exists.
 -/
 
@@ -28,6 +28,8 @@ import Goldbach
 #print axioms Goldbach.partner_involution
 #print axioms Goldbach.self_mem_allPartners
 #print axioms Goldbach.goldbach_iff_partners_nonempty
-#print axioms Goldbach.goldbach_up_to_20000
+#print axioms Goldbach.goldbach_up_to_200
 #print axioms Goldbach.even_sum_of_two_primes
-#print axioms Goldbach.three_primes_up_to_40003
+#print axioms Goldbach.three_primes_up_to_403
+#print axioms Goldbach.partners_nonempty_200
+#print axioms Goldbach.goldbachEvenUpTo_400

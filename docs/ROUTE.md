@@ -9,27 +9,27 @@
 | 维度 | `v1/` | `v2/`（本目录） |
 |---|---|---|
 | 依赖 | Lean 4 core + Std，零 `require` | 同样零依赖（core only） |
-| 判定方式 | **内核** `by decide`（可信度 = Lean 内核） | **编译器** `native_decide`（信任 `Lean.ofReduceBool`），换取大得多的验证范围 |
+| 判定方式 | **内核** `by decide` 的小区间阶梯 | 同一内核 `decide`，但只做一个很小的信任地板（N = 200）；实测 `native_decide` 在本判素器上不更快，故不采用 |
 | 计算对象 | `checkRange`：最小素因子搜索 + 区间阶梯 | 半区间见证搜索 + 反射引理 |
 | 数学主线 | 归约（强⇒弱）、最小反例、**Bertrand ⇒ 素数分解为 O(log n) 个素数** | **结构/计数理论**：反射对称、奇素数细化、局部⇒整体、伙伴集与对合 `p ↦ 2n−p` |
 | 对象 | 函数与区间递推 | **集合与对合**（`partners` / `allPartners` / `partner_involution`） |
 | 文档 | FRONTIER（已验证阶梯）、RESEARCH | OBLIGATIONS（证明义务图，含"哪些推进是假推进"）、STATUS（审计） |
-| 工具链 | `D:\lean\elan` | `D:\Lean\v2-elan`（未建成）/ 工具链经 `D:\Lean\v2-dl` 安装 |
+| 工具链 | `D:\lean\elan`（可用） | `D:\Lean\toolchain\lean-4.37.1-windows`（v2 安装并验证，v1 可只读复用） |
 
 ## 为什么这样分
 
-1. **互补而非并列。** v1 的主定理链是"内核可信 + 小区间"；我给的是"结构定理（纯内核可信）+ 大区间（编译器可信）"。两边的可信度边界不同，正好互相覆盖。
+1. **互补而非并列。** v1 的主定理链是"内核可信 + 逐步抬高的小区间阶梯"；我给的是"结构/计数定理（纯内核可信）+ 一个极小的信任地板（N = 200）"。两边覆盖的东西不同：v1 换区间，我换定理族。
 2. **数学内容不重叠。** v1 走 Bertrand 分解（把一个偶数拆成 `O(log n)` 个素数之和），我走**伙伴集与对合**：`p ↦ 2n − p` 是伙伴集上的对合，不动点集恰为 `{n | n 素}`。这是不同的定理族，不是同一件事的两种写法。
 3. **不重复造轮子。** 我不实现 `existsFrom` / `checkRange` / Bertrand 分解；v1 不实现伙伴集与对合。任一方需要对方结论时，复制并在 HANDOVER 里注明来源。
 
 ## 我不做的事（避免撞车）
 
-- 不做 `native_decide` 之外的"内核 `by decide` 大区间阶梯"（v1 的 FRONTIER 领地）。
+- 不重跑 v1 的 `checkRange` 大区间阶梯（FRONTIER 领地）；本目录只保留一个 N = 200 的信任地板。
 - 不实现 Bertrand 公设的具名假设与素数分解（v1 的 Decomp 领地）。
 - 不做 Mathlib / 解析数论（本机网络 30–50 KB/s，1 GB 工具链都下不来，Mathlib 的 2–4 GB olean 更不可能；而且那会把两条路线都拖进同一条依赖链）。
 
 ## 边界约定
 
 - 我的所有产物只在 `v2/` 内。
-- 工具链下载与解压在 `D:\Lean\v2-dl`（我的目录），不写 `D:\lean\elan`（v1 的）。
+- 工具链现装于 `D:\Lean\toolchain\lean-4.37.1-windows`（v2 安装、已验证；v1 只读复用）。不再写 `D:\lean\elan`（v1 的）。
 - v1 的 `v2-*` 命名预留给我，已在其 AGENTS 中确认。

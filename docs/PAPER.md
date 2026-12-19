@@ -47,7 +47,7 @@
 
 *证明.* (⇒) 截断。(⇐) 给定 `n ≥ 2`，取 `N = n`。∎
 
-> 这条是**类型层面**的分界：有限验证只能给出 `GoldbachUpTo N`，而 `∀ N` 是一个不可由有限个实例导出的陈述。它同时说明：**任何有限验证都不构成证明**，包括本仓库的 `goldbach_up_to_20000`。
+> 这条是**类型层面**的分界：有限验证只能给出 `GoldbachUpTo N`，而 `∀ N` 是一个不可由有限个实例导出的陈述。它同时说明：**任何有限验证都不构成证明**，包括本仓库的 `goldbach_up_to_200`。
 
 ## 5. 强 ⇒ 弱（`strong_implies_weak`）
 
@@ -84,12 +84,12 @@ Goldbach ⟺ ∀ n ≥ 2, partners(n) ≠ ∅.
 
 > 这个形式的用处：它把猜想变成**一个集合的非空性**，而对合 `σ` 是这个集合上的对称。任何证明都必须解释"为什么这个对称集不会空"——这正是圆法次弧估计失败的地方（平均意义下的非空性不够，需要逐点）。
 
-## 7. 有限验证（`goldbachCheck`、`goldbach_up_to_20000`）
+## 7. 有限验证（`goldbachCheck`、`goldbach_up_to_200`）
 
 `isPrimeB n` 试除 `[2, n)`；`isPrimeB_iff` 证明它恰好判定 `IsPrime`。`goldbachSearch` 从 `p = 2` 起在 `[2, n]` 内找第一个 `p` 使 `p` 与 `2n − p` 都素；`goldbachSearch_spec` 证明搜索成功时返回的确实是一个划分。`goldbachCheck N` 对所有 `n ≤ N` 跑一遍搜索；`goldbachUpTo_of_check` 把它反射成 `GoldbachUpTo N`。
 
-**定理.** `GoldbachUpTo 20000`（`goldbach_up_to_20000`，由 `native_decide` 求值）。
+**定理.** `GoldbachUpTo 200`（`goldbach_up_to_200`，由内核 `decide` 求值，不含 `Lean.ofReduceBool`）。
 
-代价：`isPrimeB` 是 `O(n)` 的线性扫描，整体 `O(N²)`；`N = 20000` 时约 `10^9` 次基本操作，编译器求值在秒级。往上推到 `10^5` 约需 `3×10^10` 次操作。
+代价：`isPrimeB` 是 `O(n)` 的线性扫描，整体 `O(N²)`；内核 `decide` 实测 `N = 50` 用 2.8 s、`N = 200` 用 17.4 s、`N = 500` 超过 300 s。`native_decide` 在同一判素器上并不更快（瓶颈是 reduction 而非代码生成），所以形式化上界停在 200；更大的数值边界只作为数值证据报告（`docs/STATUS.md`）。
 
 > 这不是"证据"，这是**定理**——只不过它的内容是一个有限区间上的陈述。它与猜想的关系由 §4 精确刻画：不会有关系。

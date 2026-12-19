@@ -23,7 +23,12 @@ else
 fi
 OUT="build/lib"
 mkdir -p "$OUT/Goldbach"
-export LEAN_PATH="$PWD/$OUT"
+# Lean is a Windows binary: LEAN_PATH must be a native path, not an MSYS one.
+if command -v cygpath >/dev/null 2>&1; then
+  export LEAN_PATH="$(cygpath -w "$PWD/$OUT")"
+else
+  export LEAN_PATH="$PWD/$OUT"
+fi
 
 if [ -z "$LEAN" ] || { [ ! -f "$LEAN" ] && [ ! -x "$LEAN" ]; }; then
   echo "lean binary not found (looked for /d/lean/toolchain/**/lean.exe)" >&2

@@ -44,8 +44,8 @@
 
 | # | 陈述 | 状态 |
 |---|---|---|
-| B1 | `GB_{≤1000}` | LEAN(kernel only, `by decide`) |
-| B2 | `GB_{≤20000}` | LEAN(`native_decide` ⇒ 含 `Lean.ofReduceBool`)；**待编译确认** |
+| B1 | `GB_{≤200}` | LEAN(kernel only, `by decide`)；已编译、已审计 |
+| B2 | `GB_{≤400}`（消费者形式 `even_sum_of_two_primes`）、`3P_{≤403}`、`partners_nonempty_200` | LEAN(kernel only)；已编译、已审计 |
 | B3 | 所有偶数 `≤ 2×10^8` 有表示 | NUMERICAL：`python scripts/verify.py sieve --limit 100000000`（素数 5,761,455；步数 486,023,789；sha256 `a4fb9e56…`） |
 | B4 | 所有偶数 `≤ 10^10` 有表示 | CITED（本工作区 v1 的独立 C 实现，非我的结果） |
 | B5 | 所有偶数 `≤ 4×10^18` 有表示 | CITED（Oliveira e Silva–Herzog–Pardi 2014） |
@@ -56,7 +56,7 @@
 |---|---|---|
 | C1 | A5 在 `1 ≤ n ≤ 2×10^6` 全量成立 | NUMERICAL：`scripts/parity_fft.py`（FFT 卷积，0 反例） |
 | C2 | A5 在 `2n ≤ 10^8` 随机 500 个成立 | NUMERICAL：`scripts/parity_check.py` |
-| C3 | A6 在 `n ≤ 20000` 全量成立 | NUMERICAL：见 `docs/STATUS.md` |
+| C3 | A6 在 `n ≤ 20000` 全量成立 | NUMERICAL：见 `docs/STATUS.md`（计数形式尚未形式化） |
 | C4 | A8 在 `m ∈ {2,3,4,5,6,8,12}`、`n ≤ 2000` 全量成立 | NUMERICAL |
 | C5 | A9 在 `ℓ = 3,5,7`、`m ≤ 400` 全量成立（精确整数） | NUMERICAL |
 | C6 | A7 的紧缩性：合数半上 `min R = 2` 仅在 `n = 4,6` | NUMERICAL（`n ≤ 2×10^6`） |
@@ -96,5 +96,5 @@
 
 ## 一句话
 
-本仓库**证了的**是：结构与同余（A 全部）、有限实例（B1/B2 待编译）。
+本仓库**证了的**是：结构与同余（A 全部）、有限实例（B1/B2，已编译并审计）。
 **没证的**是：猜想（F1）。**C/D/E 三类不是证明**，标出来就是为了不被误读。

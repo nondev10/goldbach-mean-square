@@ -105,7 +105,8 @@ Chen 定理（1966/1973）：每个充分大的偶数 `= p + P₂`（一个素�
 | 奇素数细化 | ✅ Lean 机器检验 |
 | 局部⇒整体等价 | ✅ Lean 机器检验 |
 | 强⇒弱 | ✅ Lean 机器检验 |
-| 有限验证 `GoldbachUpTo N` | ✅ Lean 机器检验（`native_decide`，审计见 `docs/STATUS.md`） |
+| 有限验证 `GoldbachUpTo 200` | ✅ Lean 机器检验（纯内核 `decide`，审计见 `docs/STATUS.md`） |
+| 把形式化上界从 200 提到 10^4 以上 | ❌ 开放**工程**义务：把试除换成布尔筛 + `Array` 查表，并证明 `sieve_get_iff`（估计 150–300 行）。实测 `native_decide` 在本判素器上不划算，见 `docs/STATUS.md` 计时表 |
 | 义务 A′（次弧） | ❌ 开放，原理性 |
 | 义务 B′（奇偶性） | ❌ 已证明的**不可能性**（对线性筛） |
 | 义务 C′（逐点下界） | ❌ 开放 |
