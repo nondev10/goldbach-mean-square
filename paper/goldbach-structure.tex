@@ -200,11 +200,44 @@ three primes is decided by the configurations with two equal summands:
 \[
   |A_3(m)| \;\equiv\; \#\{\, p \in \PP \;:\; p \le \tfrac m2,\ m - 2p \in \PP \,\} \pmod 2 .
 \]
-The same argument applies to any symmetric group action: the parity of an ordered
-representation count is decided by the tuples with repeated coordinates.  In particular
-no purely parity-theoretic argument can prove $\mathrm{GB}$: for composite $n$ the
-parity of $R(n)$ is already determined (it is even), and the conjecture is precisely the
-statement that the even number $R(n)$ is nonzero.
+
+A second symmetry gives congruences modulo $\ell$ rather than modulo $2$.  For prime
+$\ell$, the cyclic group $\mathbb{Z}/\ell$ acts on $A_\ell(N)$ by rotating the
+coordinates.
+
+\begin{theorem}[Cyclicity]\label{thm:cyclicity}
+Let $\ell$ be prime and $N \ge 2$.  Then
+\[
+  |A_\ell(N)| \;\equiv\; \bigl[\, N/\ell \in \PP \,\bigr] \pmod{\ell} .
+\]
+\end{theorem}
+\begin{proof}
+Every orbit of the rotation has size $1$ or $\ell$, since $\ell$ is prime and an orbit
+size divides $\ell$.  An orbit is a singleton exactly when the tuple is fixed by a
+rotation, i.e.\ when all coordinates are equal: $(p,\dots,p)$ with $\ell p = N$.  There
+is one such tuple when $N/\ell$ is prime and none otherwise.
+\end{proof}
+
+For $\ell = 2$ this coincides with Theorem~\ref{thm:parity} --- rotating a pair is the
+same as swapping it --- so the parity theorem is the first case of a single principle:
+\emph{an ordered count of prime decompositions is congruent, modulo the order of the
+symmetry group, to the number of decompositions fixed by that symmetry.}  Two instances:
+
+\begin{itemize}
+\item $\ell = 2$: $R(n) \equiv [n \in \PP] \pmod 2$ --- the partner parity of
+  Theorem~\ref{thm:parity}.
+\item $\ell = 3$: the number of ordered decompositions of $m$ into three primes is
+  $\equiv 1 \pmod 3$ exactly when $m = 3p$ for a prime $p$, and $\equiv 0 \pmod 3$
+  otherwise.
+\end{itemize}
+
+Theorem~\ref{thm:cyclicity} was checked numerically for $\ell = 3,5,7$ and all admissible
+$m \le 120$ (no mismatches), and the transposition form for $k = 3$ and all odd
+$m \le 299$.  The congruences are a genuine constraint on the shape of the
+representation set, but they are \emph{not} progress on positivity: for composite $n$
+the parity in Theorem~\ref{thm:parity} is already pinned to $0$, and $\mathrm{GB}$ is
+precisely the statement that this even number is nonzero.  No purely congruence-theoretic
+argument can prove the conjecture.
 
 \section{Only odd primes matter}\label{sec:odd}
 
