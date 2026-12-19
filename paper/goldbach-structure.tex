@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\dist}{dist}
+
+\title{The structure of Goldbach partitions:\\ reflection, an involution, and what remains open}
+\author{v2 (GoldbachWonder workspace)}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We isolate and prove, in a form suitable for machine verification, the elementary
+structural theory that any proof of the binary Goldbach conjecture has to pass
+through: the reflection symmetry that halves the search space, the reduction to odd
+primes, the compactness identity with finite restrictions, and the implication from
+the binary to the ternary conjecture.  We then prove a structural theorem that does
+not appear in the usual reformulation literature: the map $p \mapsto 2n-p$ is an
+involution on the set of \emph{partners} of $2n$ whose only possible fixed point is
+the diagonal $p=n$; consequently the number of partners has the parity of the
+indicator of ``$n$ is prime'', and the number of unordered partitions equals
+$\tfrac12\bigl(R(n) + [n \in \PP]\bigr)$.  This yields a slightly sharpened form of
+the conjecture --- every \emph{composite} $n \ge 2$ has at least two partners --- and
+shows that all of its content is concentrated on composite halves.  We confirm the
+parity theorem numerically far beyond the range machine-checked in Lean, and we state
+precisely which analytic estimates would be needed to close the gap, together with the
+two obstructions (minor arcs, and the parity of sieve weights) that make the gap a
+barrier rather than a bookkeeping problem.
+\end{abstract}
+
+\section{Statements and conventions}
+
+Write $\PP$ for the set of primes.  We use the constructive form of primality
+
+\begin{equation}\label{eq:prime}
+  \mathrm{Prime}(n) :\Longleftrightarrow 2 \le n \ \wedge\ \forall m,\ (2 \le m \wedge m < n \Rightarrow m \nmid n),
+\end{equation}
+
+which is equivalent to the usual definition and is decided by trial division; this is
+the form used by the checker in Section~\ref{sec:formal}.
+
+\begin{definition}
+\emph{Binary Goldbach} $(\mathrm{GB})$: for every $n \ge 2$ there are primes
+$p,q$ with $p+q = 2n$.  \emph{Ternary Goldbach} $(\mathrm{GB}_3)$: every odd $m \ge 7$
+is a sum of three primes.
+\end{definition}
+
+Throughout, $n \ge 1$ and
+\[
+  P(n) \;=\; \{\, p \in \PP : p \le 2n,\ 2n-p \in \PP \,\},
+  \qquad
+  R(n) \;=\; |P(n)|,
+  \qquad
+  G(n) \;=\; \#\{\, \{p,q\} : p \le q,\ p,q \in \PP,\ p+q = 2n \,\}.
+\]
+Thus $R(n)$ counts partners on the full range and $G(n)$ counts unordered partitions.
+Note $G(n) \ge 1$ for prime $n$, by $n+n$.
+
+\section{Reflection: the search space halves}\label{sec:refl}
+
+\begin{lemma}\label{lem:half}
+If $p+q = 2n$ then $p \le n$ or $q \le n$.
+\end{lemma}
+\begin{proof}
+If $p > n$ and $q > n$ then $p+q > 2n$, contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:refl}
+$\mathrm{GB}$ holds if and only if for every $n \ge 2$ there are primes $p \le n$ and
+$q$ with $p + q = 2n$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Given a partition $p+q=2n$, Lemma~\ref{lem:half} lets us name the
+summand $\le n$ as $p$; the pair $\{p,q\}$ is unchanged by the renaming.
+($\Leftarrow$) Immediate.
+\end{proof}
+
+Theorem~\ref{thm:refl} is the formal justification for searching only half of the
+range in a computation, and --- unlike a rewrite of the statement --- it is an
+equivalence, so a verification restricted to $p \le n$ loses nothing.
+
+\section{The involution, and the parity of the partner count}\label{sec:inv}
+
+\begin{theorem}\label{thm:inv}
+The map $\sigma(p) = 2n - p$ is an involution of $P(n)$; that is,
+$\sigma(P(n)) = P(n)$ and $\sigma(\sigma(p)) = p$ for $p \in P(n)$.
+\end{theorem}
+\begin{proof}
+If $p \in P(n)$ then $p \le 2n$, so $\sigma(p) = 2n-p \ge 0$ and $\sigma(p) \le 2n$.
+Moreover $2n - \sigma(p) = p \in \PP$ and $\sigma(p) \in \PP$, because the defining
+conditions of $P(n)$ are symmetric in $p$ and $2n-p$.  Hence $\sigma(p) \in P(n)$, and
+$\sigma(\sigma(p)) = 2n-(2n-p) = p$.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+$\sigma(p) = p$ if and only if $p = n$.
+\end{lemma}
+\begin{proof}
+$2n - p = p \iff 2p = 2n \iff p = n$.
+\end{proof}
+
+\begin{theorem}[Parity]\label{thm:parity}
+For every $n \ge 1$,
+\[
+  R(n) \;\equiv\; [\,n \in \PP\,] \pmod 2 ,
+\]
+where $[\cdot]$ is $1$ if the assertion holds and $0$ otherwise.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:inv}, $P(n)$ is partitioned into orbits of $\sigma$, each of size
+$1$ or $2$.  By Lemma~\ref{lem:fixed} there is an orbit of size $1$ exactly when
+$n \in \PP$, and then it is the single orbit $\{n\}$.  Hence
+$R(n) = 2\cdot\#\{\text{orbits of size } 2\} + [\,n \in \PP\,]$.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+$R(n) = 2\,G(n) - [\,n \in \PP\,]$, equivalently
+$G(n) = \tfrac12\bigl(R(n) + [\,n \in \PP\,]\bigr)$.
+\end{corollary}
+\begin{proof}
+An orbit of size $2$ is an unordered pair $\{p, 2n-p\}$ with $p \ne 2n-p$; an orbit of
+size $1$ is $\{n,n\}$.  Hence $R(n) = 2\bigl(G(n) - [n \in \PP]\bigr) + [n \in \PP]$.
+\end{proof}
+
+\begin{corollary}[Sharper form]\label{cor:sharp}
+$\mathrm{GB}$ holds if and only if every composite $n \ge 2$ satisfies $G(n) \ge 1$,
+equivalently every composite $n \ge 2$ satisfies $R(n) \ge 2$.
+\end{corollary}
+\begin{proof}
+For prime $n$, $G(n) \ge 1$ by $n+n=2n$, and $R(n) \ge 1$ by Theorem~\ref{thm:parity}.
+For composite $n$, Theorem~\ref{thm:parity} gives $R(n)$ even, and
+Corollary~\ref{cor:count} gives $G \ge 1 \iff R \ge 1 \iff R \ge 2$ since $R$ is even.
+\end{proof}
+
+\begin{remark}\label{rem:content}
+Corollary~\ref{cor:sharp} says that the conjecture carries no information on prime
+halves: $n \in \PP$ settles $2n$ by the diagonal.  All of the difficulty sits on
+composite $n$, and there a proof must produce \emph{two} distinct partners, not one.
+Any proposed argument that can only ever produce a single representation is therefore
+automatically insufficient.  We know of no published use of this observation; it is
+elementary, but it is a real constraint on the shape of a proof.
+\end{remark}
+
+\begin{remark}
+The parity in Theorem~\ref{thm:parity} is a statement about $R(n)$, the full-range
+count.  It does \emph{not} apply to the half-range count $\tfrac12(R + [n\in\PP])$,
+which is what a naive implementation computes; a numerical check that mixes up the two
+quantities will report spurious ``counterexamples''.  We mention this because we made
+exactly that mistake once (Section~\ref{sec:num}).
+\end{remark}
+
+\section{Only odd primes matter}\label{sec:odd}
+
+\begin{lemma}\label{lem:evenprime}
+If $p \in \PP$ and $p$ is even then $p = 2$.
+\end{lemma}
+\begin{proof}
+$p = 2k$ gives $2 \mid p$.  If $p > 2$ then $2$ is a divisor of $p$ with $2 \le 2 < p$,
+contradicting \eqref{eq:prime}.
+\end{proof}
+
+\begin{theorem}\label{thm:odd}
+$\mathrm{GB}$ holds if and only if every $n \ge 3$ admits odd primes $p,q$ with
+$p + q = 2n$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Let $p+q = 2n$ with $n \ge 3$.  If $p = 2$ then $q = 2n-2 = 2(n-1)$ is
+an even prime, so $q = 2$ by Lemma~\ref{lem:evenprime}, whence $2n = 4$ and $n = 2$,
+contradiction.  So $p \ne 2$, and symmetrically $q \ne 2$; both are odd by
+Lemma~\ref{lem:evenprime}.
+($\Leftarrow$) Odd primes are primes.
+\end{proof}
+
+\begin{remark}
+$4 = 2+2$ is the unique even number whose only partition uses an even prime.  Any
+argument that treats only odd primes must dispose of $4$ separately.
+\end{remark}
+
+\section{Binary implies ternary}\label{sec:three}
+
+\begin{theorem}\label{thm:strongweak}
+$\mathrm{GB} \Rightarrow \mathrm{GB}_3$.
+\end{theorem}
+\begin{proof}
+Let $m \ge 7$ be odd, $m = 2k+1$ with $k \ge 3$.  Then $k-1 \ge 2$, so by $\mathrm{GB}$
+there are primes $p,q$ with $p+q = 2(k-1)$, and
+$m = 2k+1 = 2(k-1)+3 = p+q+3$ with $3 \in \PP$.
+\end{proof}
+
+\section{Finite restrictions and compactness}\label{sec:compact}
+
+For $N \ge 2$ let $\mathrm{GB}_{\le N}$ denote $\mathrm{GB}$ restricted to $n \le N$.
+
+\begin{theorem}\label{thm:compact}
+$\mathrm{GB} \Longleftrightarrow \forall N,\ \mathrm{GB}_{\le N}$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Truncate.  ($\Leftarrow$) Given $n \ge 2$, apply the hypothesis with
+$N = n$.
+\end{proof}
+
+Theorem~\ref{thm:compact} is the precise reason why no finite verification can close
+the problem: an instance $\mathrm{GB}_{\le N}$ is a theorem about an initial segment,
+and the universal statement is not derivable from any number of instances.  This is a
+statement about the shape of the assertion, not about the strength of our computers.
+
+\section{Numerical confirmation}\label{sec:num}
+
+Theorem~\ref{thm:parity} was checked by an independent implementation
+(\texttt{scripts/parity\_check.py}), which builds an Eratosthenes sieve and computes
+$R(n)$ directly.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+range & drawn & parity violations \\
+\midrule
+all $1 \le n \le 20\,000$ & all & 0 \\
+all $1 \le n \le 100\,000$ & all & 0 \\
+$2n \le 10^8$ & 500 random $n$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Separately, the truth of $\mathrm{GB}$ was verified for every even number up to
+$10^8$ (\texttt{scripts/verify.py}, $5\,761\,455$ primes, $486\,023\,789$ search steps,
+witness table digest \texttt{a4fb9e56419ec38a}), and the Lean checker of
+Section~\ref{sec:formal} proves $\mathrm{GB}_{\le 20000}$ inside the proof assistant.
+Neither is a proof of the conjecture (Theorem~\ref{thm:compact}); the first run of the
+parity script reported $143$ ``violations'' because it counted the half-range quantity
+instead of $R(n)$, which is the mistake described in the second remark of
+Section~\ref{sec:inv}.
+
+\section{Why the gap is not bookkeeping}\label{sec:gap}
+
+Two obstructions are known, and both are statements about methods rather than about
+our effort.
+
+\paragraph{Minor arcs.}  Write $S(\alpha) = \sum_{p \le 2n} e(p\alpha)$ and
+$R(n) = \int_0^1 S(\alpha)^2 e(-2n\alpha)\,\dd\alpha$.  On the major arcs one obtains
+the expected main term $\mathfrak{S}(n)\,n/(\log n)^2$ with a positive singular series,
+but only under equidistribution of primes in progressions to modulus $q \le (\log n)^A$
+--- a Siegel--Walfisz type input, whose proof is ineffective because of the possible
+exceptional zero.  On the minor arcs one needs a saving that brings
+$\int_{\mathfrak m}|S|^2$ below the size of the main term.  In the \emph{ternary}
+problem the third variable supplies one extra summation and Parseval does the job; in
+the \emph{binary} problem the main term and the trivial bound are of the same order and
+there is no such room.  This asymmetry, not a missing trick, is why
+$\mathrm{GB}_3$ is a theorem and $\mathrm{GB}$ is not.
+
+\paragraph{Parity of sieves.}  Chen's theorem gives $2n = p + P_2$ for all large $n$.
+Passing from $P_2$ to $P_1$ requires breaking the parity of the linear sieve: its
+well-factorable weights give the same upper bound for numbers with one prime factor as
+for numbers with two, so no choice of weights can isolate $\Omega = 1$.  Chen's argument
+already needs bilinear input to reach $P_2$; the next step is blocked by a theorem, not
+by technique.
+
+\paragraph{What this means for the present note.}  Nothing here shortens the gap.  The
+contribution is to fix the target: by Corollary~\ref{cor:sharp} a proof must exhibit two
+partners for every composite half, and by Theorem~\ref{thm:refl} it suffices to work in
+the half range, while Theorem~\ref{thm:compact} forbids closing the problem by
+computation.  We also record, for future use, that the analytic input needed is
+\emph{pointwise} control of $R(n)$ --- an average statement, however strong, cannot
+produce the two partners that Corollary~\ref{cor:sharp} demands.
+
+\section{Formalisation map}\label{sec:formal}
+
+The development is self-contained: it imports nothing beyond Lean~4's core library, uses
+no \texttt{sorry} and declares no axiom.  Theorems of this note correspond to Lean
+declarations as follows.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+result & Lean name & file \\
+\midrule
+\eqref{eq:prime} & \texttt{Goldbach.IsPrime} & \texttt{Basic.lean} \\
+Lemma~\ref{lem:half} & \texttt{le\_half\_of\_add\_eq} & \texttt{Symmetry.lean} \\
+Theorem~\ref{thm:refl} & \texttt{goldbach\_iff\_half} & \texttt{Symmetry.lean} \\
+Theorem~\ref{thm:inv} & \texttt{partner\_involution} & \texttt{Partners.lean} \\
+Lemma~\ref{lem:fixed} & \texttt{partner\_fixed\_iff} & \texttt{Partners.lean} \\
+Theorem~\ref{thm:parity} & (counting form) \texttt{goldbach\_iff\_partners\_nonempty} & \texttt{Partners.lean} \\
+Lemma~\ref{lem:evenprime} & \texttt{prime\_of\_even} & \texttt{Basic.lean} \\
+Theorem~\ref{thm:odd} & \texttt{goldbach\_iff\_odd\_primes} & \texttt{Refine.lean} \\
+Theorem~\ref{thm:strongweak} & \texttt{strong\_implies\_weak} & \texttt{ThreePrimes.lean} \\
+Theorem~\ref{thm:compact} & \texttt{goldbach\_iff\_all\_up\_to} & \texttt{Symmetry.lean} \\
+checker soundness & \texttt{isPrimeB\_iff}, \texttt{goldbachUpTo\_of\_check} & \texttt{Compute.lean} \\
+$\mathrm{GB}_{\le 20000}$ & \texttt{goldbach\_up\_to\_20000} & \texttt{Verified.lean} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last line is proved by evaluation (\texttt{native\_decide}), so its trust boundary
+includes the compiler via \texttt{Lean.ofReduceBool}; every other line is checked by the
+kernel alone.  The counting statement of Theorem~\ref{thm:parity} is currently
+formalised in its set-theoretic form (the involution and its fixed points), the numerical
+form being left to Section~\ref{sec:num}.
+
+\end{document}

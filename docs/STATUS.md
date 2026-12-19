@@ -57,3 +57,15 @@ $ LEAN_PATH=$PWD/build/lib lean.exe scripts/audit.lean
 ## 独立证据说明
 
 `python scripts/verify.py exact --limit 20000` 用 Python 复刻 Lean 的定义（同样的试除、同样的见证搜索、同样的半区间），用于交叉核对 `goldbachCheck` 的语义；`python scripts/verify.py sieve --limit 100000000` 用埃氏筛把数值证据推到 10^8。这两条**不构成定理**，Lean 中没有任何结论依赖它们。
+
+## 论文
+
+`paper/goldbach-structure.pdf`（xelatex，5 页）——把归约链与对合/奇偶性定理写成可读的数学论文，含数值确认表与形式化对照表。重编：
+
+```bash
+cd paper && xelatex goldbach-structure.tex && xelatex goldbach-structure.tex
+```
+
+`parity_check.py` 的结果（定理 3.3 的数值确认）：`1..20000` 全量 0 反例（最大 r = 2158 @ 2n = 39270）；`1..100000` 全量 0 反例（最大 r = 7862 @ 2n = 196350）；`2n ≤ 10^8` 随机 500 个 0 反例。
+
+**一次真实的自我纠错**：第一版 `parity_check.py` 把"半区间计数"当成了 `R(n)`，跑出 143 个"反例"。定理说的是**全区间**计数 `R(n)`（`allPartners`），半区间计数是 `(R + [n 素])/2`，两者奇偶性不同。改对之后 0 反例。这条也写进了论文的 remark——因为它正是"实现与陈述不是同一件事"的典型。
