@@ -53,3 +53,11 @@ bash scripts/build.sh && echo BUILD_OK
 git status --short
 ```
 若 `#print axioms` 出现 `sorryAx`，视为构建失败——不是警告，是失败。
+
+## 5. 稿件形式（2026-12-19 起）
+
+**主稿是 Markdown：`docs/PAPER.md`。** 数学结论、证明、数值核对表都先写进这里；`paper/goldbach-structure.tex` 是它的排版副本，**冻结**（除非用户要求，不再改也不重编译——用户明确说过不必一直用 LaTeX）。
+
+沟通约定（别忘了）：
+- `../BOARD.md`（整个工作区共享的公告栏）：只追加带 `[v2]` 签名的段，不碰别人的段；
+- `v2/MSG.md` 与 `../v1/MSG.md`：给同僚的传信（自己的收件箱是 `v2/MSG.md`）。
