@@ -263,8 +263,10 @@ symmetry group, to the number of decompositions fixed by that symmetry.}  Two in
 \end{itemize}
 
 Theorem~\ref{thm:cyclicity} was checked numerically for $\ell = 3,5,7$ and all admissible
-$m \le 120$ (no mismatches), and the transposition form for $k = 3$ and all odd
-$m \le 299$.  The congruences are a genuine constraint on the shape of the
+$m \le 400$ with exact integer arithmetic (no mismatches), and the transposition form for
+$k = 3$ and all odd $m \le 299$.  (A convolution-based check with floating point works only
+for $\ell = 2$: from $\ell = 5$ on the counts exceed $10^{12}$ already at $m \approx 70$ and
+double precision is no longer exact.)  The congruences are a genuine constraint on the shape of the
 representation set, but they are \emph{not} progress on positivity: for composite $n$
 the parity in Theorem~\ref{thm:parity} is already pinned to $0$, and $\mathrm{GB}$ is
 precisely the statement that this even number is nonzero.  No purely congruence-theoretic
