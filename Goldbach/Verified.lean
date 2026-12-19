@@ -18,6 +18,11 @@ import Goldbach.ThreePrimes
 
 namespace Goldbach
 
+/-- A small instance checked by the **kernel** alone (`decide`, no compiler): every even
+number up to `2 * 1000` is a sum of two primes.  This is the trust floor: it holds even
+if `native_decide` is unavailable on the machine. -/
+theorem goldbach_up_to_1000 : GoldbachUpTo 1000 := goldbachUpTo_of_check (by decide)
+
 /-- Every even number up to `2 * 20000` is a sum of two primes, checked by evaluation. -/
 theorem goldbach_up_to_20000 : GoldbachUpTo 20000 := goldbachUpTo_of_check (by native_decide)
 

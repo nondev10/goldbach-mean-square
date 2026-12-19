@@ -10,13 +10,23 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-LEAN="${1:-${LEAN:-D:/Lean/v2-toolchain/lean-4.37.1-windows/bin/lean.exe}}"
+if [ -n "${1:-}" ]; then
+  LEAN="$1"
+elif [ -n "${LEAN:-}" ]; then
+  LEAN="$LEAN"
+else
+  # auto-detect: shared install first, then the private one
+  LEAN="$(find /d/lean/toolchain -name lean.exe -type f 2>/dev/null | head -1)"
+  if [ -z "$LEAN" ]; then
+    LEAN="$(find /d/Lean -maxdepth 4 -name lean.exe -type f 2>/dev/null | head -1)"
+  fi
+fi
 OUT="build/lib"
 mkdir -p "$OUT/Goldbach"
 export LEAN_PATH="$PWD/$OUT"
 
-if [ ! -x "$LEAN" ] && [ ! -f "$LEAN" ]; then
-  echo "lean binary not found at: $LEAN" >&2
+if [ -z "$LEAN" ] || { [ ! -f "$LEAN" ] && [ ! -x "$LEAN" ]; }; then
+  echo "lean binary not found (looked for /d/lean/toolchain/**/lean.exe)" >&2
   echo "pass the path as the first argument, or set LEAN" >&2
   exit 1
 fi
