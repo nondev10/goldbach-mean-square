@@ -17,13 +17,13 @@ def Even (n : Nat) : Prop := ∃ k, n = 2 * k
 /-- `Odd n` means `n = 2 * k + 1` for some `k`. -/
 def Odd (n : Nat) : Prop := ∃ k, n = 2 * k + 1
 
-theorem even_or_odd : ∀ n : Nat, Even n ∨ Odd n
-  | 0 => Or.inl ⟨0, rfl⟩
-  | 1 => Or.inr ⟨0, rfl⟩
-  | n + 2 => by
-    rcases even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
-    · exact Or.inl ⟨k + 1, by omega⟩
-    · exact Or.inr ⟨k + 1, by omega⟩
+theorem even_or_odd (n : Nat) : Even n ∨ Odd n := by
+  induction n with
+  | zero => exact Or.inl ⟨0, rfl⟩
+  | succ k ih =>
+    rcases ih with ⟨j, hj⟩ | ⟨j, hj⟩
+    · exact Or.inr ⟨j, by omega⟩
+    · exact Or.inl ⟨j + 1, by omega⟩
 
 theorem even_two_mul (k : Nat) : Even (2 * k) := ⟨k, rfl⟩
 
