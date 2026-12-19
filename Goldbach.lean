@@ -8,6 +8,7 @@
   contained in `{propext, Classical.choice, Quot.sound, Lean.ofReduceBool}`.
 -/
 
+import Goldbach.Statement
 import Goldbach.Basic
 import Goldbach.Statements
 import Goldbach.Symmetry

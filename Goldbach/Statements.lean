@@ -7,6 +7,7 @@
 -/
 
 import Goldbach.Basic
+import Goldbach.Statement
 
 namespace Goldbach
 
@@ -35,5 +36,32 @@ def WeakGoldbach : Prop :=
 /-- Ternary Goldbach with an explicit bound, for use with verified computation. -/
 def ThreePrimesUpTo (M : Nat) : Prop :=
   ∀ m, 7 ≤ m → m ≤ M → Odd m → ∃ p q r, IsPrime p ∧ IsPrime q ∧ IsPrime r ∧ p + q + r = m
+
+/-- The self-contained statement of `Goldbach/Statement.lean` and the statement used
+throughout this development are the same proposition. -/
+theorem isPrime_iff_statementPrime (n : Nat) : IsPrime n ↔ Statement.Prime n := by
+  unfold IsPrime Statement.Prime
+  constructor
+  · rintro ⟨h2, h⟩
+    refine ⟨h2, ?_⟩
+    intro m hm hm'
+    exact h m (by omega) hm'
+  · rintro ⟨h2, h⟩
+    refine ⟨h2, ?_⟩
+    intro m hm hm'
+    exact h m (by omega) hm'
+
+/-- **Statement audit.**  A proof of either formulation is a proof of the other. -/
+theorem statement_iff_goldbach : Statement.Goldbach ↔ Goldbach := by
+  unfold Statement.Goldbach Goldbach
+  constructor
+  · intro h n hn
+    obtain ⟨p, q, hp, hq, hsum⟩ := h n hn
+    exact ⟨p, q, (isPrime_iff_statementPrime p).mpr hp,
+      (isPrime_iff_statementPrime q).mpr hq, hsum⟩
+  · intro h n hn
+    obtain ⟨p, q, hp, hq, hsum⟩ := h n hn
+    exact ⟨p, q, (isPrime_iff_statementPrime p).mp hp,
+      (isPrime_iff_statementPrime q).mp hq, hsum⟩
 
 end Goldbach

@@ -24,7 +24,7 @@ fi
 echo "lean: $LEAN"
 "$LEAN" --version
 
-MODULES="Goldbach/Basic Goldbach/Statements Goldbach/Symmetry Goldbach/Refine Goldbach/ThreePrimes Goldbach/Compute Goldbach/Partners Goldbach/Verified"
+MODULES="Goldbach/Statement Goldbach/Basic Goldbach/Statements Goldbach/Symmetry Goldbach/Refine Goldbach/ThreePrimes Goldbach/Compute Goldbach/Partners Goldbach/Verified"
 
 for m in $MODULES; do
   echo "== compiling $m"

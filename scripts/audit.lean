@@ -14,6 +14,7 @@
 
 import Goldbach
 
+#print axioms Goldbach.statement_iff_goldbach
 #print axioms Goldbach.goldbach_iff_half
 #print axioms Goldbach.le_half_of_add_eq
 #print axioms Goldbach.goldbach_iff_odd_primes
