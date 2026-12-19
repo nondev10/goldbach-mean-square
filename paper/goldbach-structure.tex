@@ -571,6 +571,21 @@ for numbers with two, so no choice of weights can isolate $\Omega = 1$.  Chen's 
 already needs bilinear input to reach $P_2$; the next step is blocked by a theorem, not
 by technique.
 
+\paragraph{Symmetric prime pairs, and why this is not the twin-prime problem.}  A partition
+$2n = p + q$ with $p \le n$ is the same thing as a pair of primes \emph{symmetric about} $n$:
+with $d = n - p \in [0, n/2]$ one has $p = n - d$ and $q = n + d$, and $\mathrm{GB}$ reads
+\[
+  \forall n \ge 2 \ \ \exists\, d \in [0, \tfrac n2] \quad n - d \in \PP \ \text{ and }\ n + d \in \PP .
+\]
+So the conjecture asserts that the primes admit a symmetric pair about \emph{every} centre.
+This puts it next to the $k$-tuple conjectures (twin primes are the case of a fixed gap
+$2d$), but the logical relation is one of incomparability: a fixed gap statement produces
+pairs about centres that grow linearly, nowhere near an arbitrary prescribed $n$, and
+$\mathrm{GB}$ says nothing about fixed gaps.  The contrast explains the relative plausibility
+of $\mathrm{GB}$: the pair is allowed to depend on $n$, which is a great deal of freedom ---
+and the price is that the freedom must hold \emph{uniformly} in $n$, which no known
+averaging argument delivers.
+
 \paragraph{Why no asymptotic estimate can close the gap.}  The exceptional-set route
 deserves a precise remark, because it is the one place where it is tempting to think that
 ``more analysis'' suffices.  Let $E(x)$ count the exceptional even numbers $\le x$; by
