@@ -148,16 +148,22 @@ Corollary~\ref{cor:count} gives $G \ge 1 \iff R \ge 1 \iff R \ge 2$ since $R$ is
 
 \begin{remark}\label{rem:content}
 Corollary~\ref{cor:sharp} says that the conjecture carries no information on prime
-halves: $n \in \PP$ settles $2n$ by the diagonal.  All of the difficulty sits on
-composite $n$, and there a proof must produce \emph{two} distinct partners, not one.
-Any proposed argument that can only ever produce a single representation is therefore
-automatically insufficient.  We know of no published use of this observation; it is
-elementary, but it is a real constraint on the shape of a proof.
+halves: $n \in \PP$ settles $2n$ by the diagonal $n+n$.  All of the difficulty therefore
+sits on composite $n$, and a proof is free to ignore prime halves entirely.
+
+It is important \emph{not} to read more into the factor $2$.  The two partners of an
+unordered partition $\{p,q\}$ are interchanged by $\sigma$, so ``one partition'' and
+``two partners'' are the same requirement; the content of the corollary is the removal of
+the diagonal, not a strengthening of the target.  What the parity theorem does give is a
+sharp statement of the gap: for composite $n$, $R(n)$ is even, so
+$\mathrm{GB}$ is exactly the assertion that an even number is nonzero.  Consequently no
+congruence, and no counting identity of the kind proved here, can decide the
+conjecture: the missing ingredient is positivity.
 \end{remark}
 
 \begin{remark}[Sharpness of the two-partner bound]\label{rem:sharp}
-Corollary~\ref{cor:sharp} asks for two partners on composite halves, and two is
-attained: $R(4)=2$ (from $8 = 3+5$) and $R(6)=2$ (from $12 = 5+7$).  Already for
+Corollary~\ref{cor:sharp} asks for two partners (equivalently: one partition) on
+composite halves, and two is attained: $R(4)=2$ (from $8 = 3+5$) and $R(6)=2$ (from $12 = 5+7$).  Already for
 $n \ge 8$ composite the count is at least $4$ throughout the verified range (attained at
 $n = 8,9,10,14$).  So the sharpened form is not vacuous, but it is also not the binding
 constraint: the margin grows.
