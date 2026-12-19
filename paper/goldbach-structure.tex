@@ -147,6 +147,44 @@ $p \ne 2n-p$, and an orbit of size $1$ is $\{n,n\}$.  The displayed identity is 
 statement rearranged.
 \end{proof}
 
+\begin{theorem}[Local parity]\label{thm:local}
+Fix $m \ge 1$ and a residue $a$, and let
+\[
+  R(n;a) \;=\; \#\{\, p \in P(n) \;:\; p \equiv a \pmod m \,\},
+\]
+so that $R(n) = \sum_{a \bmod m} R(n;a)$.
+\begin{enumerate}
+\item[(i)] $R(n;a) = R(n;\,2n-a)$ for every $a$.
+\item[(ii)] If $2a \equiv 2n \pmod m$, then
+  \[
+    R(n;a) \;\equiv\; \bigl[\, n \in \PP \ \text{and}\ n \equiv a \pmod m \,\bigr] \pmod 2 .
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\sigma$ maps $P(n;a)$ bijectively onto $P(n;2n-a)$, since $p \equiv a \iff 2n-p \equiv 2n-a$;
+this is (i).  When $2a \equiv 2n$ the class is stable, so $\sigma$ acts on $P(n;a)$ as an
+involution, and by Lemma~\ref{lem:fixed} its only possible fixed point is $p = n$; that
+point lies in the class exactly when $n \in \PP$ and $n \equiv a$.  Counting orbits of size
+$2$ gives (ii).
+\end{proof}
+
+\begin{corollary}\label{cor:local4}
+Let $n$ be even and composite.  For $m = 4$ the self-paired classes are those with
+$a \equiv n \pmod 2$, so $R(n;0)$ and $R(n;2)$ are both even: the number of partners that
+are $0 \bmod 4$ and the number that are $2 \bmod 4$ are each even.  Taking $m = 1$ in
+Theorem~\ref{thm:local} recovers Theorem~\ref{thm:parity}.
+\end{corollary}
+
+\begin{remark}
+Theorem~\ref{thm:local} is the local counterpart of the counting identity: the singular
+series $\mathfrak{S}$ of the Hardy--Littlewood theory is a product of local factors, and the
+theorem says the local \emph{counts} obey exactly the same symmetry that produces those
+factors.  It was checked numerically (symmetry (i) and parity (ii)) for
+$m \in \{2,3,4,5,6,8,12\}$ and all $n \le 2000$, with no exceptions.  As with every
+congruence here, it constrains the counts without producing any.
+\end{remark}
+
 \begin{corollary}[Sharper form]\label{cor:sharp}
 $\mathrm{GB}$ holds if and only if every composite $n \ge 2$ satisfies $G(n) \ge 1$,
 equivalently every composite $n \ge 2$ satisfies $R(n) \ge 2$.
