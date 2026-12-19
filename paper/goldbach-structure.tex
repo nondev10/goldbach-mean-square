@@ -630,6 +630,79 @@ are recorded because the structural theory of this paper makes them well posed.
 Question 1 and 2 are, of course, weaker than Goldbach; a positive answer to either would be a
 genuine theorem, and the structure above is the natural place to look for one.
 
+
+\section{Moments and how far they reach}\label{sec:moments}
+
+Write $A(y)=\#\{(p,q)\in\mathbb{P}^2 : p+q\le y\}$.
+
+\begin{theorem}[First moment]\label{thm:m1}
+For every $x\ge 1$,
+\[
+  \sum_{n\le x} R(n) \;=\; A(2x)-2\bigl(\pi(2x-2)-1\bigr).
+\]
+\end{theorem}
+\begin{proof}
+The left side counts the ordered pairs of primes with even sum at most $2x$,
+counted once for each summand.  $A(2x)$ counts all such pairs with sum at most
+$2x$; the pairs of odd sum are exactly those containing the prime $2$ together
+with an odd prime, and there are $2(\pi(2x-2)-1)$ of them.
+\end{proof}
+
+\begin{theorem}[Second moment]\label{thm:m2}
+For every $x\ge 1$,
+\[
+  \sum_{n\le x} R(n)^2 \;=\; \#\{(p,q,p',q')\in\mathbb{P}^4 : p+q=p'+q'\le 2x\}.
+\]
+\end{theorem}
+\begin{proof}
+$R(n)^2$ is the number of ordered pairs of representations of $2n$; sum over $n\le x$.
+\end{proof}
+
+With $d=p-p'$ the quadruples are parametrised by $(n,p,p',d)$ with
+$p,\ p-d,\ 2n-p,\ 2n-p+d$ all prime, so the second moment is a count of
+\emph{four-element prime configurations} --- the object of the Hardy--Littlewood
+four-tuple singular series.
+
+\begin{theorem}[Unconditional mean bound]\label{thm:mean}
+For $x\ge 2$,
+\[
+  \sum_{n\le x} R(n)\;\ge\;\pi(x)^2-2\bigl(\pi(x)-1\bigr),
+\]
+with equality at $x=3$.  Hence the mean of $R$ over $[1,x]$ is
+$\gg x/\log^2 x$ by the prime number theorem.
+\end{theorem}
+\begin{proof}
+Among the $\pi(x)^2$ ordered pairs of primes $p,q\le x$, exactly
+$2(\pi(x)-1)$ have odd sum, namely those pairing $2$ with an odd prime; the
+remaining $\pi(x)^2-2\pi(x)+2$ have even sum at most $2x$ and are counted by
+Theorem~\ref{thm:m1}.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+$G(x)=\#\{n\le x : R(n)\ge 1\}$ satisfies
+\[
+  G(x)\;\ge\;\frac{\bigl(\sum_{n\le x}R(n)\bigr)^2}{\sum_{n\le x}R(n)^2}
+        \;\ge\;\frac{\sum_{n\le x}R(n)}{\pi(2x)}
+        \;\gg\;\frac{x}{\log x}.
+\]
+\end{corollary}
+\begin{proof}
+$R(n)\le\pi(2n)\le\pi(2x)$, so the second moment is at most $\pi(2x)$ times the
+first; Cauchy--Schwarz and Theorem~\ref{thm:mean} finish.
+\end{proof}
+
+\begin{remark}[What would close the gap]\label{rem:variance}
+By Cauchy--Schwarz again, upgrading ``large on average'' to ``never zero''
+requires a variance bound
+\[
+  \sum_{n\le x} R(n)^2 \;\le\; c\,x\sum_{n\le x} R(n),
+\]
+i.e.\ control of quadruples with equal sums at the density predicted by the
+Hardy--Littlewood singular series.  The parity theorem gives the congruences
+for free, the moments give the average for free, and neither gives the support;
+Proposition~\ref{prop:nogo} explains why the orbit structure alone cannot.
+\end{remark}
+
 \section{Formalisation map}\label{sec:formal}
 
 The development is self-contained: it imports nothing beyond Lean~4's core library, uses
