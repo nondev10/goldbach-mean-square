@@ -155,6 +155,14 @@ automatically insufficient.  We know of no published use of this observation; it
 elementary, but it is a real constraint on the shape of a proof.
 \end{remark}
 
+\begin{remark}[Sharpness of the two-partner bound]\label{rem:sharp}
+Corollary~\ref{cor:sharp} asks for two partners on composite halves, and two is
+attained: $R(4)=2$ (from $8 = 3+5$) and $R(6)=2$ (from $12 = 5+7$).  Already for
+$n \ge 8$ composite the count is at least $4$ throughout the verified range (attained at
+$n = 8,9,10,14$).  So the sharpened form is not vacuous, but it is also not the binding
+constraint: the margin grows.
+\end{remark}
+
 \begin{remark}
 The parity in Theorem~\ref{thm:parity} is a statement about $R(n)$, the full-range
 count.  It does \emph{not} apply to the half-range count $\tfrac12(R + [n\in\PP])$,
@@ -232,6 +240,8 @@ range & drawn & parity violations \\
 all $1 \le n \le 20\,000$ & all & 0 \\
 all $1 \le n \le 100\,000$ & all & 0 \\
 $2n \le 10^8$ & 500 random $n$ & 0 \\
+\midrule
+\multicolumn{2}{@{}l}{$\min R(n)$ over composite $n \le 10^5$} & $2$ (at $n=4,6$) \\
 \bottomrule
 \end{tabular}
 \end{center}

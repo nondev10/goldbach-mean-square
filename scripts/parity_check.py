@@ -53,6 +53,9 @@ def main() -> None:
         if r > rmax[0]:
             rmax = (r, n)
     print(f"full range 1..{args.full}: parity violations = {len(bad)}")
+    comp_min = min(((r_of_n(s_full, primes_full, n), n) for n in range(4, args.full + 1)
+                    if not s_full[n]), default=(0, 0))
+    print(f"  min R(n) over composite n: {comp_min[0]} at n = {comp_min[1]} (2n = {2 * comp_min[1]})")
     if bad:
         print("  first violations:", bad[:5])
     print(f"  max r(n) = {rmax[0]} at n = {rmax[1]} (i.e. 2n = {2 * rmax[1]})")

@@ -4,3 +4,6 @@ build/
 *.trace
 __pycache__/
 *.pyc
+paper/*.aux
+paper/*.log
+paper/*.out
