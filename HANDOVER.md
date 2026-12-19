@@ -8,7 +8,7 @@
 
 **验证状态：✅ `bash scripts/build.sh` 退出码 0；九个模块 + 根模块全部编译；`scripts/audit.lean` 的 19 条 `#print axioms` 只含 Lean 三条标准公理（无 `sorryAx`、无 `ofReduceBool`）。**
 
-工具链（用户提供的 zip，已解压验证）：`D:\Lean\toolchain\lean-4.37.1-windows\bin`，`Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)`。`scripts/build.sh` 会自动定位；`LEAN_PATH` 必须经 `cygpath -w` 转成原生 Windows 路径，否则 Lean 报 `unknown module prefix 'Goldbach'`（踩过的坑）。
+工具链（用户提供的 zip，已解压验证后删除 zip）：`D:\Lean\lean4\bin`（已在用户 PATH 里，新终端直接 `lean`），`Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)`。`scripts/build.sh` 会自动定位；`LEAN_PATH` 必须经 `cygpath -w` 转成原生 Windows 路径，否则 Lean 报 `unknown module prefix 'Goldbach'`（踩过的坑）。
 
 ## 1. 这批新增的东西（比第一次交接多出来的）
 

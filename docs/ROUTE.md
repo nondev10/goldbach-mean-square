@@ -14,7 +14,7 @@
 | 数学主线 | 归约（强⇒弱）、最小反例、**Bertrand ⇒ 素数分解为 O(log n) 个素数** | **结构/计数理论**：反射对称、奇素数细化、局部⇒整体、伙伴集与对合 `p ↦ 2n−p` |
 | 对象 | 函数与区间递推 | **集合与对合**（`partners` / `allPartners` / `partner_involution`） |
 | 文档 | FRONTIER（已验证阶梯）、RESEARCH | OBLIGATIONS（证明义务图，含"哪些推进是假推进"）、STATUS（审计） |
-| 工具链 | `D:\lean\elan`（可用） | `D:\Lean\toolchain\lean-4.37.1-windows`（v2 安装并验证，v1 可只读复用） |
+| 工具链 | 同一个（见下） | `D:\Lean\lean4`（v2 安装并验证，已进 PATH，v1 只读复用） |
 
 ## 为什么这样分
 
@@ -31,5 +31,5 @@
 ## 边界约定
 
 - 我的所有产物只在 `v2/` 内。
-- 工具链现装于 `D:\Lean\toolchain\lean-4.37.1-windows`（v2 安装、已验证；v1 只读复用）。不再写 `D:\lean\elan`（v1 的）。
+- 工具链现装于 `D:\Lean\lean4`（v2 安装、已验证、已进用户 PATH；v1 只读复用）。旧路径 `D:\Lean\toolchain\lean-4.37.1-windows` 作为 junction 保留，老脚本不会断。
 - v1 的 `v2-*` 命名预留给我，已在其 AGENTS 中确认。

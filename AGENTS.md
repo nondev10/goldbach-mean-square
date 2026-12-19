@@ -17,10 +17,10 @@ Lean 4 只装在 D 盘，**不进系统 PATH**。
 
 | 用途 | 路径 |
 |---|---|
-| 工具链 zip（用户提供） | `D:\Lean\lean-4.37.1-windows.zip`（991,920,039 字节） |
-| 工具链根 | `D:\Lean\toolchain\lean-4.37.1-windows\`（`lean.exe`/`leanc.exe`/`clang.exe`/`lake.exe` 齐全，已验证） |
+| 工具链 zip | **已删除**（装好并验证后清理，省 991 MB；原始包在 leanprover/lean4 v4.37.1 发布页） |
+| 工具链根 | `D:\Lean\lean4\`（`lean.exe`/`leanc.exe`/`clang.exe`/`lake.exe` 齐全，已验证）；旧路径 `D:\Lean\toolchain\lean-4.37.1-windows\` 是它的 junction，仍可用 |
 | 二进制 | `...\bin\lean.exe`, `...\bin\lake.exe` |
-| elan（尝试过，下载失败） | `D:\Lean\v2-elan\`（空 toolchain，别用） |
+| 环境变量 | 用户 PATH 已含 `D:\Lean\lean4\bin`（新开的终端里 `lean` / `lake` / `leanc` 直接可用）；`LEAN_PATH` **不要**全局设，按项目用 `cygpath -w` 现设 |
 
 **注意：`D:\lean\elan` 是 v1 的，不要写。**
 
@@ -31,7 +31,7 @@ Lean 4 只装在 D 盘，**不进系统 PATH**。
 bash scripts/build.sh
 
 # 公理审计：每条主定理的可信边界
-LEAN_PATH="$(cygpath -w "$PWD/build/lib")" "D:/Lean/toolchain/lean-4.37.1-windows/bin/lean.exe" scripts/audit.lean
+LEAN_PATH="$(cygpath -w "$PWD/build/lib")" lean scripts/audit.lean
 
 # 独立交叉验证（Python，镜像 Lean 定义；不是定理）
 python scripts/verify.py exact --limit 20000

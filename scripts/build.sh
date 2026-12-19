@@ -15,8 +15,14 @@ if [ -n "${1:-}" ]; then
 elif [ -n "${LEAN:-}" ]; then
   LEAN="$LEAN"
 else
-  # auto-detect: shared install first, then the private one
-  LEAN="$(find /d/lean/toolchain -name lean.exe -type f 2>/dev/null | head -1)"
+  # auto-detect: the clean install, then PATH, then any decodable fallback
+  LEAN=""
+  for cand in /d/Lean/lean4/bin/lean.exe /d/lean/lean4/bin/lean.exe; do
+    if [ -x "$cand" ]; then LEAN="$cand"; break; fi
+  done
+  if [ -z "$LEAN" ] && command -v lean >/dev/null 2>&1; then
+    LEAN="$(command -v lean)"
+  fi
   if [ -z "$LEAN" ]; then
     LEAN="$(find /d/Lean -maxdepth 4 -name lean.exe -type f 2>/dev/null | head -1)"
   fi
@@ -31,7 +37,7 @@ else
 fi
 
 if [ -z "$LEAN" ] || { [ ! -f "$LEAN" ] && [ ! -x "$LEAN" ]; }; then
-  echo "lean binary not found (looked for /d/lean/toolchain/**/lean.exe)" >&2
+  echo "lean binary not found (looked for /d/Lean/lean4/bin/lean.exe and PATH)" >&2
   echo "pass the path as the first argument, or set LEAN" >&2
   exit 1
 fi

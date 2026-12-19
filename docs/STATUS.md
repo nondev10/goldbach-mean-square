@@ -9,7 +9,7 @@ $ lean --version
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 ```
 
-工具链位置（本机，D 盘）：`D:\Lean\toolchain\lean-4.37.1-windows\bin`（`lean.exe`、`leanc.exe`、`clang.exe`、`lake.exe` 齐全）。`scripts/build.sh` 会自动在 `/d/Lean/toolchain` 与 `/d/lean/toolchain` 下找 `lean.exe`。
+工具链位置（本机，D 盘）：`D:\Lean\lean4\bin`（`lean.exe`、`leanc.exe`、`clang.exe`、`lake.exe` 齐全），已加入用户 PATH，新终端里直接 `lean` 即可。`scripts/build.sh` 依次找 `D:\Lean\lean4\bin\lean.exe`、PATH 上的 `lean`、再兜底扫描。
 
 ## 状态标记
 
