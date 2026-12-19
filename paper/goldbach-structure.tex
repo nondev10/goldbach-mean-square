@@ -591,6 +591,30 @@ computation.  We also record, for future use, that the analytic input needed is
 \emph{pointwise} control of $R(n)$ --- an average statement, however strong, cannot
 produce the two partners that Corollary~\ref{cor:sharp} demands.
 
+\section{Small questions suggested by the structure}\label{sec:questions}
+
+None of the following is needed for the conjecture, and none of them is proved here; they
+are recorded because the structural theory of this paper makes them well posed.
+
+\begin{enumerate}
+\item Is $R(n) \ge 4$ for every composite $n \ge 8$?  In the verified range
+  $n \le 2\cdot 10^6$ the minimum is $4$ (attained at $n = 8,9,10,14$), while $R(4) = R(6) = 2$.
+  By Corollary~\ref{cor:count} this is the question whether every even number $\ge 16$ has at
+  least two partitions.
+\item Is $R(n) = 2$ possible for composite $n > 6$?  Equivalently, is $8$ and $12$ the complete
+  list of even numbers with exactly one partition?  (In the verified range: yes.)
+\item What is the distribution of $R(n) \bmod 4$ on composite $n$?  Theorem~\ref{thm:parity}
+  pins $R(n) \bmod 2$ but the local parity theorem constrains, for $m = 4$, only the classes
+  $\equiv n \bmod 2$; we do not know whether any further congruence is forced.
+\item Can Theorem~\ref{thm:coprime} be upgraded to a lower bound: must a composite $n$ with
+  many small prime factors have \emph{more} partitions than one with few?  (Numerically the
+  dependence on $\mathrm{rad}(n)$ is visible through the singular series, but no inequality is
+  known.)
+\end{enumerate}
+
+Question 1 and 2 are, of course, weaker than Goldbach; a positive answer to either would be a
+genuine theorem, and the structure above is the natural place to look for one.
+
 \section{Formalisation map}\label{sec:formal}
 
 The development is self-contained: it imports nothing beyond Lean~4's core library, uses
