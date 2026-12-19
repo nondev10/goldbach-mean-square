@@ -7,7 +7,7 @@
   against a statement that cannot drift: whoever proves something, the audit is
 
       -- in a file that imports both:
-      example : Statement.Goldbach -> Goldbach.Goldbach := by
+      example : Statement.Goldbach → Goldbach.Goldbach := by
         rwa [statement_iff_goldbach]
 
   (see `Goldbach/Statements.lean`, theorem `statement_iff_goldbach`).  The pattern is

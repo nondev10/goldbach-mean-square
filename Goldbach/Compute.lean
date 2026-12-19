@@ -27,7 +27,7 @@ def isPrimeB (n : Nat) : Bool :=
   if 2 <= n then (List.range n).all (fun m => if m < 2 then true else decide (n % m ≠ 0))
   else false
 
-theorem isPrimeB_iff (n : Nat) : isPrimeB n = true <-> IsPrime n := by
+theorem isPrimeB_iff (n : Nat) : isPrimeB n = true ↔ IsPrime n := by
   constructor
   · intro h
     by_cases h2 : 2 <= n
