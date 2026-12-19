@@ -421,6 +421,46 @@ parity script reported $143$ ``violations'' because it counted the half-range qu
 instead of $R(n)$, which is the mistake described in the second remark of
 Section~\ref{sec:inv}.
 
+\section{The exceptional set: what the elementary structure gives}\label{sec:exc}
+
+Write $E(x) = \#\{\, N \le x, \ N \text{ even} : 2n = N \text{ has no representation}\,\}$ for
+the exceptional set.
+
+\begin{proposition}\label{prop:exc}
+For even $x$, \ $E(x) \le \tfrac x2 - \pi(x/2)$.  In particular no $N$ with $N/2$ prime lies
+in $E$.
+\end{proposition}
+\begin{proof}
+If $N = 2n$ with $n \in \PP$ then $N = n + n$.  So the exceptional $N \le x$ are among the
+numbers $2n$ with $n \le x/2$ composite, of which there are $x/2 - \pi(x/2)$.
+\end{proof}
+
+The bound is weak --- Montgomery and Vaughan proved $E(x) \ll x^{1-\delta}$ for some
+$\delta > 0$ by analytic means --- but it is what the involution gives for free, and it
+records the qualitative content of Corollary~\ref{cor:sharp}: the exceptional set lives
+entirely in the images of the composite numbers.
+
+\begin{proposition}[Satisfiability, i.e.\ a no-go statement]\label{prop:nogo}
+Fix a composite $n$.  The data
+\[
+  R(n) = 0, \qquad G(n) = 0, \qquad R(n;a) = 0 \ \text{for all } a,
+\]
+satisfy every constraint derived in Sections~\ref{sec:refl}--\ref{sec:general} from the
+action of $\sigma$: $R(n) \equiv [n \in \PP] \pmod 2$ (both sides $0$), $R = 2G - [n \in \PP]$,
+the symmetry $R(n;a) = R(n;2n-a)$, the parity of Theorem~\ref{thm:local}, and
+$R(n) = \sum_a R(n;a)$.
+\end{proposition}
+\begin{proof}
+Substitute.  All congruences read $0 \equiv 0$, and the identities read $0 = 0$.
+\end{proof}
+
+Consequently no argument that factors through the orbit structure of $\sigma$ --- however
+elaborate --- can exclude the failure of Goldbach at $n$: such an argument can only
+establish relations among orbit counts, and those relations are satisfied by the all-zero
+assignment, which is exactly the failure.  This is the precise sense in which the structural
+theory of this paper is complete: it cannot be pushed further, because there is nothing
+further to push.  A proof of the conjecture needs an input that \emph{produces} partners.
+
 \section{Why the gap is not bookkeeping}\label{sec:gap}
 
 Two obstructions are known, and both are statements about methods rather than about
