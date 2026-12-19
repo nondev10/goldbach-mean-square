@@ -310,6 +310,35 @@ the parity in Theorem~\ref{thm:parity} is already pinned to $0$, and $\mathrm{GB
 precisely the statement that this even number is nonzero.  No purely congruence-theoretic
 argument can prove the conjecture.
 
+\begin{theorem}[Burnside identities]\label{thm:burnside}
+Let $T(m) = |A_3(m)|$ be the ordered count of ternary decompositions and $U(m)$ the number
+of unordered multisets $\{p,q,r\}$ of primes with $p+q+r = m$.  Put
+\[
+  F_2(m) = \#\{(p,r) \in \PP^2 : 2p + r = m\}, \qquad F_3(m) = [\,m/3 \in \PP\,].
+\]
+Then
+\[
+  6\,U(m) \;=\; T(m) + 3\,F_2(m) + 2\,F_3(m),
+\]
+and for ternary decompositions the binary identity of Corollary~\ref{cor:count} is the case
+$k = 2$, namely $2\,G(n) = R(n) + [n \in \PP]$.
+\end{theorem}
+\begin{proof}
+Apply Burnside's lemma to the action of $S_3$ on $A_3(m)$ by permuting coordinates: the
+number of orbits is $U(m)$, hence $6\,U(m) = \sum_{g \in S_3} |\mathrm{Fix}(g)|$.  The
+identity fixes all of $A_3(m)$; each of the three transpositions fixes exactly the tuples
+with two equal coordinates, of which there are $F_2(m)$; each of the two $3$-cycles fixes
+the tuples with all coordinates equal, of which there are $F_3(m)$.  The $k=2$ case is the
+same computation with $S_2$ in place of $S_3$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:burnside} is an exact relation between ordered and unordered counts, and
+it was checked numerically for all $6 \le m \le 200$ (no exceptions).  It also shows how the
+"two-equal" configurations of Theorem~\ref{thm:kparity} enter: they are the fixed points of
+the transpositions, and for $S_3$ they appear with multiplicity $3$.
+\end{remark}
+
 \paragraph{Algebraic form.}  Let $\mathbf{f} : \mathbb{N} \to \{0,1\}$ be the prime
 indicator and let $(u * v)(N) = \sum_{a + b = N} u(a) v(b)$ be convolution.  Then
 $R(n) = (\mathbf{f} * \mathbf{f})(2n)$ and $|A_k(N)| = \mathbf{f}^{*k}(N)$, so
