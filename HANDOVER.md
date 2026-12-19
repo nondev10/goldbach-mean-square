@@ -123,3 +123,12 @@ cdb4c03 Paper: general parity principle for k-fold prime tuples (Thm 4.1)
 `scripts/audit.lean` 已加四行 `#print axioms`，全部只含 `[propext, Classical.choice, Quot.sound]`。这就是论文 Theorem 3.3 / Corollary 3.5 的机检版本——**至此论文里所有初等/结构定理都有了 Lean 对应物**。
 
 **新增待办**：`docs/CLAIMS.md` 现在有 21 条 PROVED、9 条 NUMERICAL、7 条 CITED、2 条 HEURISTIC、4 条 OPEN——任何新结论都必须先进这张表再进论文。
+
+## 10. 20:xx 追加：一阶段报告已成型
+
+**`paper/stage1-report.md`** 是本目录现在的主交付物（Markdown，不用 LaTeX）。它是完整的阶段论文：
+摘要、验收标准、结构理论（含计数形式与 no-go）、矩理论（两条精确恒等式 + 无条件下界）、
+缺口的三种坐标系（矩/例外集/圆法 + 短区间指数溯源）、RH/GRH 状态与无条件化清单、
+**完整的试错记录（我自己的四个错 + 十条被写死的路线 + 一次失败的数值实验）**、形式化状态、精确死点表、复现命令、参考文献。
+
+之后接手的人**先读这一份**，再按需下钻到 `docs/*.md`。
