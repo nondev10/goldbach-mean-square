@@ -456,6 +456,51 @@ parity script reported $143$ ``violations'' because it counted the half-range qu
 instead of $R(n)$, which is the mistake described in the second remark of
 Section~\ref{sec:inv}.
 
+\section{Partners are coprime to the half, and the local factor}\label{sec:coprime}
+
+\begin{theorem}\label{thm:coprime}
+Let $n \ge 2$ and let $p, q \in \PP$ satisfy $p + q = 2n$.  If $p \mid n$ then $p = q = n$.
+Consequently, if $n$ is composite then \emph{every} partner of $2n$ is coprime to $n$.
+\end{theorem}
+\begin{proof}
+$p \mid n$ gives $p \mid 2n$; since $p \mid p$ we get $p \mid (2n - p) = q$.  As $q$ is prime
+and $p \ge 2$, this forces $p = q$, hence $2n = 2p$ and $n = p$: so $n$ is prime.  If $n$ is
+composite, no partner divides $n$, i.e.\ every partner is coprime to $n$.
+\end{proof}
+
+So a Goldbach partition of $2n$ never uses a prime divisor of $n$: for composite $n$ the
+partners avoid the entire set of primes dividing $n$.  This is a genuine constraint --- it is
+the arithmetic reason why the local factors of the Hardy--Littlewood series depend on
+$\gcd(N, \ell)$.
+
+\begin{corollary}[Admissible residues, i.e.\ the local factor]\label{cor:local}
+Fix $N$ and a prime $\ell$, and call a residue $a \bmod \ell$ \emph{admissible} if
+$a \not\equiv 0$ and $N - a \not\equiv 0$; these are exactly the residues in which a partner
+of $N$ may lie, since a partner is a prime and its complement is a prime.
+\begin{enumerate}
+\item[(i)] If $\ell \mid N$ there are $\ell - 1$ admissible residues;
+\item[(ii)] if $\ell \nmid N$ there are $\ell - 2$ admissible residues.
+\end{enumerate}
+Hence the local availability ratio between $\ell \mid N$ and $\ell \nmid N$ is
+$\dfrac{\ell-1}{\ell-2}$ --- precisely the local factor of the Hardy--Littlewood singular
+series.
+\end{corollary}
+\begin{proof}
+If $\ell \mid N$ then $N - a \equiv -a$, so $N - a \not\equiv 0 \iff a \not\equiv 0$: the
+admissible residues are the $\ell - 1$ nonzero ones.  If $\ell \nmid N$ we must exclude
+$a \equiv 0$ and $a \equiv N$, which are distinct residues, leaving $\ell - 2$.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:local} is a \emph{proof}, not a heuristic: the count of admissible residue
+pairs is combinatorial.  What remains heuristic is only the number of primes that actually
+fall into those classes, which is the step the circle method is unable to control pointwise
+(Section~\ref{sec:gap}).  Together with Theorem~\ref{thm:coprime} this gives a complete
+elementary account of \emph{why} the singular series has the shape it has: for $\ell \mid N$
+the constraint $p \not\equiv 0$ is the only one, because the complementary constraint is
+automatic; for $\ell \nmid N$ both constraints bite.
+\end{remark}
+
 \section{The exceptional set: what the elementary structure gives}\label{sec:exc}
 
 Write $E(x) = \#\{\, N \le x, \ N \text{ even} : 2n = N \text{ has no representation}\,\}$ for
