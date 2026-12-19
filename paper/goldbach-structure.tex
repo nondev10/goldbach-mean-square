@@ -171,6 +171,41 @@ quantities will report spurious ``counterexamples''.  We mention this because we
 exactly that mistake once (Section~\ref{sec:num}).
 \end{remark}
 
+\section{A general parity principle for prime tuples}\label{sec:general}
+
+Theorem~\ref{thm:parity} is the case $k=2$ of a symmetry that any $k$-fold
+representation set carries.
+
+\begin{theorem}\label{thm:kparity}
+Fix $N$ and $k \ge 2$, and let
+\[
+  A_k(N) = \{\, (p_1,\dots,p_k) \in \PP^k : p_1 + \dots + p_k = N \,\},
+  \qquad
+  \mathrm{Fix}_k(N) = \{\, (p,p,p_3,\dots,p_k) \in A_k(N) \,\}.
+\]
+Then $|A_k(N)| \equiv |\mathrm{Fix}_k(N)| \pmod 2$.
+\end{theorem}
+\begin{proof}
+The transposition $\tau$ swapping the first two coordinates preserves $A_k(N)$, because
+the sum is unchanged, and $\tau^2 = \mathrm{id}$.  Hence $A_k(N)$ splits into orbits of
+size $1$ or $2$, an orbit being a singleton exactly when $p_1 = p_2$; those are exactly
+the elements of $\mathrm{Fix}_k(N)$.  Therefore
+$|A_k(N)| = 2\cdot\#\{\text{2-orbits}\} + |\mathrm{Fix}_k(N)|$.
+\end{proof}
+
+For $k = 2$ this is Theorem~\ref{thm:parity} again (with $N = 2n$): the ordered pairs
+count $R(n)$, and the fixed tuples are the single point $(n,n)$ when $n \in \PP$.
+For $k = 3$ it says that the parity of the number of ordered decompositions of $m$ into
+three primes is decided by the configurations with two equal summands:
+\[
+  |A_3(m)| \;\equiv\; \#\{\, p \in \PP \;:\; p \le \tfrac m2,\ m - 2p \in \PP \,\} \pmod 2 .
+\]
+The same argument applies to any symmetric group action: the parity of an ordered
+representation count is decided by the tuples with repeated coordinates.  In particular
+no purely parity-theoretic argument can prove $\mathrm{GB}$: for composite $n$ the
+parity of $R(n)$ is already determined (it is even), and the conjecture is precisely the
+statement that the even number $R(n)$ is nonzero.
+
 \section{Only odd primes matter}\label{sec:odd}
 
 \begin{lemma}\label{lem:evenprime}
@@ -245,6 +280,10 @@ $2n \le 10^8$ & 500 random $n$ & 0 \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The $k=3$ instance of Theorem~\ref{thm:kparity} was checked the same way: for every odd
+$m$ with $7 \le m \le 299$ the parity of the ordered ternary count agrees with the
+number of two-equal configurations (no mismatches).
 
 Separately, the truth of $\mathrm{GB}$ was verified for every even number up to
 $10^8$ (\texttt{scripts/verify.py}, $5\,761\,455$ primes, $486\,023\,789$ search steps,
