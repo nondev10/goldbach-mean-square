@@ -35,6 +35,11 @@
 | A16 | 强 ⇒ 弱 | PROVED + LEAN(kernel) | `strong_implies_weak` |
 | A17 | `GB ⟺ ∀N, GB_{≤N}` | PROVED + LEAN(kernel) | `goldbach_iff_all_up_to` |
 
+| A18 | **伙伴与半互素**：`p + q = 2n` 且 `p | n` ⇒ `p = q = n`；故合数 `n` 的伙伴全部与 `n` 互素 | PROVED | 论文 Thm 10.1 |
+| A19 | **允许余类（局部因子）**：`ℓ \| N` 时允许余类 `ℓ−1` 个，`ℓ ∤ N` 时 `ℓ−2` 个 ⇒ 比值 `(ℓ−1)/(ℓ−2)` = 奇异级数的局部因子 | PROVED | 论文 Cor 10.2 |
+| A20 | **Burnside 恒等式（k=2,3）**：`2G = R + δ`；`6U = T + 3F₂ + 2F₃` | PROVED | 论文 Thm 9.x |
+| A21 | **局部 Burnside**：稳定余类上 `R(n;a) = 2G_a(n) − δ_a` | PROVED | 论文 Thm 3.7(iii) |
+
 ## B. 有限实例
 
 | # | 陈述 | 状态 |
@@ -55,6 +60,9 @@
 | C4 | A8 在 `m ∈ {2,3,4,5,6,8,12}`、`n ≤ 2000` 全量成立 | NUMERICAL |
 | C5 | A9 在 `ℓ = 3,5,7`、`m ≤ 400` 全量成立（精确整数） | NUMERICAL |
 | C6 | A7 的紧缩性：合数半上 `min R = 2` 仅在 `n = 4,6` | NUMERICAL（`n ≤ 2×10^6`） |
+| C7 | A18：合数 `n ≤ 3000` 的全部伙伴都与 `n` 互素（0 例外；素数 `n` 时 `p = n` 正是定理允许的例外） | NUMERICAL |
+| C8 | A20 三元版 `6U = T + 3F₂ + 2F₃`：`6 ≤ m ≤ 200`（0 例外） | NUMERICAL |
+| C9 | A21：`m ∈ {2..6}`、`n ≤ 1500`（0 例外） | NUMERICAL |
 
 ## D. 文献（我未独立验证）
 
