@@ -41,8 +41,8 @@ the factor $2$ is the orbit of $\sigma$, not a stronger requirement, and congrue
 cannot produce the positivity that the conjecture asks for.  A second symmetry (cyclic
 rotation of prime tuples) yields the congruences
 $|A_\ell(N)| \equiv [N/\ell \in \PP] \pmod \ell$, of which the parity theorem is the
-case $\ell = 2$; equivalently, the prime indicator is idempotent modulo $2$ under
-convolution.  We confirm the
+case $\ell = 2$; equivalently, the convolution square of the prime indicator is
+congruent modulo $2$ to the indicator of twice a prime.  We confirm the
 parity theorem numerically far beyond the range machine-checked in Lean, and we state
 precisely which analytic estimates would be needed to close the gap, together with the
 two obstructions (minor arcs, and the parity of sieve weights) that make the gap a
@@ -257,16 +257,22 @@ indicator and let $(u * v)(N) = \sum_{a + b = N} u(a) v(b)$ be convolution.  The
 $R(n) = (\mathbf{f} * \mathbf{f})(2n)$ and $|A_k(N)| = \mathbf{f}^{*k}(N)$, so
 Theorems~\ref{thm:parity} and~\ref{thm:cyclicity} read
 \[
-  \mathbf{f} * \mathbf{f} \equiv \mathbf{f} \pmod 2,
+  \mathbf{f} * \mathbf{f} \;\equiv\; \mathbf{1}_{2\PP} \pmod 2,
   \qquad
-  \mathbf{f}^{*\ell} \equiv \mathbf{f}\circ(\cdot/\ell) \pmod \ell \quad (\ell \text{ prime}).
+  \mathbf{f}^{*\ell} \;\equiv\; \mathbf{f}\circ(\cdot/\ell) \pmod \ell \quad (\ell \text{ prime}),
 \]
-So, modulo $2$, the prime indicator is an \emph{idempotent} of the convolution algebra.
-This is a compact statement of the algebraic rigidity of the primes: a ``random''
-$\{0,1\}$-valued function is not idempotent, and the identity is exactly the kind of
-structural input that the Hardy--Littlewood singular series is built from.  It is also a
-reminder of what is missing: idempotence constrains $\mathbf{f} * \mathbf{f}$ but says
-nothing about its \emph{positivity} on the even numbers, which is the conjecture.
+where $\mathbf{1}_{2\PP}$ is the indicator of the set $2\PP = \{2p : p \in \PP\}$ of twice a
+prime.  The first identity is exactly Theorem~\ref{thm:parity}: on an even argument $2n$
+the left side is $R(n)$ and the right side is $[n \in \PP]$.
+
+Note that $\mathbf{f} * \mathbf{f}$ is \emph{not} $\mathbf{f}$: on an odd argument $m$ every
+sum $p + q = m$ has $p = 2$ or $q = 2$, so $(\mathbf{f}*\mathbf{f})(m) = 2\,\mathbf{f}(m-2)$
+is even, whereas $\mathbf{f}(m) = 1$ for odd primes.  The correct statement of the
+rigidity is therefore that the convolution square of the prime indicator is, modulo $2$,
+the indicator of twice a prime --- a set of density zero, which is the algebraic shadow of
+the fact that a representation of $2n$ is a symmetric pair.  As above, none of this
+constrains the \emph{positivity} of $(\mathbf{f}*\mathbf{f})(2n)$, which is the
+conjecture.
 
 \section{Only odd primes matter}\label{sec:odd}
 
