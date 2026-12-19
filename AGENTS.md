@@ -1,0 +1,55 @@
+# AGENTS.md — 在 `v2/` 里工作的约定
+
+## 0. 红线（不可协商）
+
+1. **不许 `sorry` / `admit` / 自定义 `axiom` / `unsafe`。** 任何"证明"必须能被 `scripts/audit.lean` 打印的 `#print axioms` 解释干净。
+2. **不许把猜想写成定理。** `Goldbach` 永远只是一个 `Prop`（`Goldbach/Statements.lean`）。本目录**不包含**哥德巴赫猜想的证明，任何声称"已证"的文字都必须同时给出 `#print axioms` 输出。
+3. **不许伪造数据。** 文档里的每个数字都要能由 `scripts/` 下的命令重跑出来。
+4. **`native_decide` 只能用于"有限实例"，且必须在同一条定理的文档注释里标注它引入了 `Lean.ofReduceBool`（编译器信任）。** 结构性定理（归约、对称、对合）一律不得依赖它。
+
+## 1. 与 v1 的边界
+
+见 `ROUTE.md`。一句话：**v1 做内核 `decide` 的小区间阶梯 + Bertrand 分解；v2 做结构/计数/对合理论 + 编译器 `native_decide` 的大区间。** 不复制对方的模块，需要时引用并注明。
+
+## 2. 工具链
+
+Lean 4 只装在 D 盘，**不进系统 PATH**。
+
+| 用途 | 路径 |
+|---|---|
+| 下载/解压中转 | `D:\Lean\v2-dl\`（`lean4371.zip`，来自 `leanprover/lean4` v4.37.1） |
+| 工具链根 | `D:\Lean\v2-toolchain\lean-4.37.1-windows\` |
+| 二进制 | `...\bin\lean.exe`, `...\bin\lake.exe` |
+| elan（尝试过，下载失败） | `D:\Lean\v2-elan\`（空 toolchain，别用） |
+
+**注意：`D:\lean\elan` 是 v1 的，不要写。**
+
+## 3. 构建 / 验证
+
+```bash
+# 编译（不依赖 lake / elan）
+bash scripts/build.sh
+
+# 公理审计：每条主定理的可信边界
+LEAN_PATH="$PWD/build/lib" "D:/Lean/v2-toolchain/lean-4.37.1-windows/bin/lean.exe" scripts/audit.lean
+
+# 独立交叉验证（Python，镜像 Lean 定义；不是定理）
+python scripts/verify.py exact --limit 20000
+python scripts/verify.py sieve --limit 100000000
+```
+
+## 4. 代码约定
+
+- 命名空间统一 `Goldbach`；不使用 Mathlib 名字（`Nat.Prime` 等），`IsPrime` 是本项目自足的。
+- `IsPrime n` 的定义形式固定为"`2 ≤ n` 且没有 `2 ≤ m < n` 整除 `n`"——这是 `isPrimeB` 直接判定的形式，改动它会连带改所有反射引理。
+- 定理名 `snake_case`；文档中文。
+- 反射（reflection）引理一律"定义 → 判定器 → `xxx_iff` 引理 → 反射定理"四段式，别把判定器直接塞进主定理。
+- 新增有限验证时：只改 `Goldbach/Verified.lean` 里的 `N`，并把耗时写进 `docs/STATUS.md`。
+
+## 5. 提交前自检
+
+```bash
+bash scripts/build.sh && echo BUILD_OK
+git status --short
+```
+若 `#print axioms` 出现 `sorryAx`，视为构建失败——不是警告，是失败。
