@@ -33,9 +33,16 @@ not appear in the usual reformulation literature: the map $p \mapsto 2n-p$ is an
 involution on the set of \emph{partners} of $2n$ whose only possible fixed point is
 the diagonal $p=n$; consequently the number of partners has the parity of the
 indicator of ``$n$ is prime'', and the number of unordered partitions equals
-$\tfrac12\bigl(R(n) + [n \in \PP]\bigr)$.  This yields a slightly sharpened form of
-the conjecture --- every \emph{composite} $n \ge 2$ has at least two partners --- and
-shows that all of its content is concentrated on composite halves.  We confirm the
+$\tfrac12\bigl(R(n) + [n \in \PP]\bigr)$.  This eliminates the diagonal from the
+conjecture: prime halves are settled by $n+n$, so the statement is
+$\mathrm{GB} \iff$ every \emph{composite} $n \ge 2$ has $R(n) \ge 2$, and its content is
+concentrated entirely on composite halves.  We stress what this does \emph{not} give:
+the factor $2$ is the orbit of $\sigma$, not a stronger requirement, and congruences
+cannot produce the positivity that the conjecture asks for.  A second symmetry (cyclic
+rotation of prime tuples) yields the congruences
+$|A_\ell(N)| \equiv [N/\ell \in \PP] \pmod \ell$, of which the parity theorem is the
+case $\ell = 2$; equivalently, the prime indicator is idempotent modulo $2$ under
+convolution.  We confirm the
 parity theorem numerically far beyond the range machine-checked in Lean, and we state
 precisely which analytic estimates would be needed to close the gap, together with the
 two obstructions (minor arcs, and the parity of sieve weights) that make the gap a
