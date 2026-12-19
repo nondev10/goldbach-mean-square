@@ -159,6 +159,12 @@ so that $R(n) = \sum_{a \bmod m} R(n;a)$.
   \[
     R(n;a) \;\equiv\; \bigl[\, n \in \PP \ \text{and}\ n \equiv a \pmod m \,\bigr] \pmod 2 .
   \]
+\item[(iii)] If $2a \equiv 2n \pmod m$ and $G_a(n)$ denotes the number of unordered
+  partitions $\{p,q\}$ of $2n$ with $p \equiv q \equiv a \pmod m$, then
+  \[
+    R(n;a) \;=\; 2\,G_a(n) - \bigl[\, n \in \PP \ \text{and}\ n \equiv a \pmod m \,\bigr],
+  \]
+  which is Burnside's lemma for $\sigma$ acting on $P(n;a)$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
