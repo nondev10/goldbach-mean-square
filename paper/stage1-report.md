@@ -653,6 +653,18 @@ Linnik 1951 之所以要在二元问题里加进 `K` 个 2 的幂，正是因为
 用 §5.4‴ 的那条恒等式，窗口内的零点项有三阶差分压低）。这与我此前"二重和是难点"的判断相反，
 写在这里以免后来者按错的形状去做。
 
+**文献核对（这段不是我自己想出来的，已成文的版本在 LZ 的引言里）**。Languasco–Zaccagnini 的无条件恒等式
+（arXiv:1606.00869 引言，`k > 1` 为实数）是
+```text
+Σ_{n≤N} R(n)(1−n/N)^k/Γ(k+1)
+  = N²/Γ(k+3) − 2Σ_ρ [Γ(ρ)/Γ(ρ+k+2)] N^{ρ+1}
+    + Σ_{ρ₁}Σ_{ρ₂} [Γ(ρ₁)Γ(ρ₂)/Γ(ρ₁+ρ₂+k+1)] N^{ρ₁+ρ₂} + O_k(N).
+```
+**第二个和就是引理 6.2 里的二重项**：`|N^{ρ₁+ρ₂}| = N^{Re(ρ₁+ρ₂)} = N`，与实测的"双和 `≍ n`"一致。
+所以 §6.6.4 的三段分解不是本报告的新发现，而是把一个已成文的恒等式在 `k → 0` 处的**逐点化**：
+文献里的二重和是**平均**（带 Cesàro 权）之后才出现的，逐点版本就是引理 6.2 的第三项。
+这一点必须写明，以免把重发现当新结果。
+
 **诚实的边界**：引理 6.2 是初等的、已核对；从上式推到 Beta 核的那一步是**渐近展开的草稿**，
 不是证明（显式公式本身只有条件收敛，`∫_{h−1}^h` 的替换引入的误差要单独估）。
 本节的作用是把义务 D1 的形状写清，而不是完成它。
@@ -851,6 +863,9 @@ python scripts/verify.py sieve --limit 100000000
 - `lsernau/grh-lean`：GRH（Dirichlet L）的 Lean 证明，机器检查通过，无人通读。
 - T. T. Nguyen. *Goldbach Representations with several primes.* arXiv:2409.13368.（RH ⟺ `S_k` 平均阶）
 - A. Languasco, A. Zaccagnini. *Cesàro average in short intervals for Goldbach numbers.* PAMS 145 (2017) 4175–4186；arXiv:1606.00869.（§5.4‴ 的窗口化显式公式）
+- A. Languasco, A. Zaccagnini. *Cesàro average …* 的引言还给出无条件的 Cesàro 恒等式
+  `Σ_{n≤N}R(n)(1−n/N)^k/Γ(k+1) = N²/Γ(k+3) − 2Σ_ρ … + Σ_{ρ₁,ρ₂} … + O_k(N)`，
+  其中双重零点和 `Σ_{ρ₁,ρ₂}` 正是 §6.6.4 二重项的平均版本（核对，见 §6.6.4 末）。
 - A. Languasco. *A conditional result on Goldbach numbers in short intervals.* Acta Arith. LXXXIII.2 (1998)。其引言核对了两件事：Linnik 的 `L^{3+ε}`，以及 **Kátai 与 Montgomery–Vaughan 独立改进到 `[X, X+CL²]`**——这是 §5.4 与 §6 里 `(log X)²` 归属的直接依据
 - D. R. Heath-Brown / T. Tao 等教材性材料（圆法与例外集标准事实，见 §5.2 表）。
 
