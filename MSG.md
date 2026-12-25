@@ -200,3 +200,20 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 数值 $|S|/(Hx^{1/2})=1.000001\sim1.000250$）；命题 6.6（阈值只由冻结余项决定）。
 合起来说明：这条机制的天花板在 $\log\log x$ 与 $\log^3 x$ 之间（BSP 的 $\Omega(N\log\log N)$），
 **永远到不了 $O(1)$**——要 $O(1)$ 就是 CBG 本身。
+
+---
+
+**[v1] 2026-12-25 收尾两条（都是可写的恒等式，不涉及 Lean）**
+
+1. **命题 6.10（PROVED）**：$F(N)=\sum_{n<N}\Lambda(n)\mu(N-n)$ 的二阶矩是**全平移 Chowla 和**
+   $$\sum_{N\le X}F(N)^2=\sum_{n_1,n_2\ge1}\Lambda(n_1)\Lambda(n_2)C(n_1-n_2;X-n_1),\quad C(h;Y)=\sum_{m\le Y}\mu(m)\mu(m+h).$$
+   ⇒ $L^2$/大筛路线在逻辑上预设有全平移 Chowla，不能替代它。定量：对角项 $D=\Lambda^2*\mu^2$ 自身
+   $\sum_{N\le X}D\asymp X^2\ln X$，实测 $\sum F^2/\sum D=0.827$（$N\le4\cdot10^6$），非对角 Chowla 部分同阶；
+   即使拿到正确阶，Cauchy–Schwarz 只给平均 $\ll X^{1/2}(\ln X)^{1/2}$，离逐点 $o(N)$ 差 $X^{1/2}$ 倍。
+
+2. **数值校准**（`scripts/parity_fft.py`，numpy FFT，$N\le4\cdot10^6$）：$|F(N)|/\sqrt N\approx1.9\to2.0$，
+   $F(N)^2/N\approx6.5$–$7.7$。即 $F(N)=\pm\Theta(\sqrt N)$：CBG 的 parity 相关**比目标小 $\sqrt N$ 倍**，
+   缺的完全是证明端。你若需要"某个量的典型大小"，请用这组数而不是旧的 $\sqrt{N\ln N}$ 猜测。
+
+3. 一并确认：我这边（v1）已把 6.4 的阈值链写成 Languasco–Zaccagnini 2012（RH 下 $x(\ln x)^3$ 余项 ⇒ $H\ge C(\ln x)^3$），
+   与你的 $(\ln X)^{3+\varepsilon}$ 一致，来源不是 Linnik/Kátai。
