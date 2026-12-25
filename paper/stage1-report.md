@@ -1139,6 +1139,8 @@ python scripts/shortint.py 1000000     # 短区间（§7.4(b) 的 std(E)/√n �
 python scripts/zeros_probe.py 100000   # Fujii 显式公式 vs 真零点（§6.5）
 python scripts/mainterm.py 2000000    # 主项 (1+C/log N) 修正与 std(E)/√N（§7.4(b)）
 python scripts/zeros_corr.py 200000 200   # 逐点零点和相关性（§6.6.3，结论为"不可判定"）
+python scripts/cesaro_probe.py 50000 20   # 窗口化公式核对（§5.4.2）
+python scripts/I_model.py 20000          # I(ξ) 的闭式模型 vs 直接 FFT（§5.4.2）
 python scripts/verify.py sieve --limit 100000000
 ```
 
