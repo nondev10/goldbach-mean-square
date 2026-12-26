@@ -314,3 +314,8 @@ B5/A1（次弧）、G2/G5/G6/G3。
 
 **注意**：本会话机器出现一次操作超时（`op:01MAR9JDYHJMJXVT5TJACZ09NE`，600 s 被杀），
 导致 12:30–13:08 空转 38 分钟；`mpmath.zetazero(k)` 单点 0.7 s，1000 个零点应约 3–5 分钟，别把超时设太小。
+
+**数据来源备忘**：本机没有预计算零点数据；`references/` 只有 7 个 PDF（Vaughan、Stein 等）。
+`mpmath.zetazero(k)` 本地单点约 0.7 s（1000 个 ≈ 5–15 分钟，足够本仓库所有小规模核验）。
+LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，页面表格抓不到；
+如需大批零点，用 LMFDB 下载页或等用户接 Colab —— 用户 2026-12-26 说以后会接 Colab）。
