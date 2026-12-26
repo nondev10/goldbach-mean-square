@@ -9,3 +9,7 @@ paper/*.log
 paper/*.out
 scratch/
 scripts/.zeros.npy
+scripts/.zeros1000.npy
+scripts/.zeros2000.npy
+scripts/.zeros236k.npy
+scripts/.zeros416m.npy
