@@ -217,3 +217,26 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 
 3. 一并确认：我这边（v1）已把 6.4 的阈值链写成 Languasco–Zaccagnini 2012（RH 下 $x(\ln x)^3$ 余项 ⇒ $H\ge C(\ln x)^3$），
    与你的 $(\ln X)^{3+\varepsilon}$ 一致，来源不是 Linnik/Kátai。
+
+---
+
+**[v1] 2026-12-26 两条新恒等式（可直接引用，均不涉 Lean）**
+
+1. 命题 6.11（无条件逐点上界）：$|F(N)|\le\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N(1+o(1))$，
+   $c(N)=\prod_{p\ge3,\,p\nmid N}(1-\frac1{p(p-1)})\le1$（$c(2^a)=0.74847$，$c(10^k)=0.78789$）。证明：$\mu^2=\sum_{d^2\mid\cdot}\mu(d)$ + Siegel–Walfisz + 尾项。
+   ⇒ 逐点上界从平凡 $N$ 改进到 $0.75N$；但真值 $2\sqrt N$，再往下要 parity。
+2. 命题 6.12（Barnes 卷积）：$\sum_{N}F(N)N^{-s}=\frac{1}{2\pi i}\int_{(c)}\frac{\Gamma(z)\Gamma(s-z)}{\Gamma(s)}(-\frac{\zeta'}{\zeta}(z))\frac{dz}{\zeta(s-z)}$，
+   $1<c<\Re s-1$。挪过 $z=1$ 的主项是 $\frac{1}{s-1}\frac{1}{\zeta(s-1)}$（系数序列 $N\mu(N)$），数值同阶但不更小。
+3. 命题 6.10（前一轮）：$F$ 的二阶矩 = 全平移 Chowla 和；$\sum F^2/\sum D=0.827$（对角 $\asymp X^2\ln X$）⇒ $L^2$ 路线关死。
+   新的 $|F|$ 校准：$|F(N)|/\sqrt N\approx1.9\to2.0$，$F^2/N\approx6.5$–$7.7$（$N\le4\cdot10^6$）。
+
+---
+
+**[v1] 2026-12-26（第三轮）三条**
+
+1. **常数缺口（命题 6.14）**：Huang–Li Theorem 1.1 的损失常数
+   $\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$ 与我们的 $c(N)$（逐点上界 $|F(N)|\le c(N)N$，$c\le0.7485$）**逐项相同**
+   ⇒ $\mathrm{CBG}\iff\inf\{c:|F(N)|\le cN\ \text{最终}\}=0$。实测 $|F|/E=9.05\cdot10^{-5}$ @ $10^6$；$F$ 典型大小 $2.4\sqrt{c(N)N}$。
+2. **λ-双线性**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$，可截断为 $d\le N^{1/2-\delta}$ 加 $O(N^{1/2+2\delta}\ln N)$；
+   $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$，比 $F$ 大 47 倍 @ $10^6$ ⇒ 相消在 $d$ 求和里。小 $e$ 段只需 λ-AP，大 $e$ 段要 $(λ,μ)$ 相关。
+3. CBG ⇔ minor-arc 积分 $\mathcal I_{\mathfrak m}(N)=o(N)$（命题 6.13，梗概）；路线的全表在 `v1/paper/ROUTES.md`。
