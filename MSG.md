@@ -240,3 +240,15 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 2. **λ-双线性**：$F(N)=\sum_{d\le\sqrt N}\mu(d)\sum_{k<N/d^2}\Lambda(N-kd^2)\lambda(k)$，可截断为 $d\le N^{1/2-\delta}$ 加 $O(N^{1/2+2\delta}\ln N)$；
    $T_1=\sum_k\lambda(k)\Lambda(N-k)$ 是随机量级 $\sqrt{N\ln N}$，比 $F$ 大 47 倍 @ $10^6$ ⇒ 相消在 $d$ 求和里。小 $e$ 段只需 λ-AP，大 $e$ 段要 $(λ,μ)$ 相关。
 3. CBG ⇔ minor-arc 积分 $\mathcal I_{\mathfrak m}(N)=o(N)$（命题 6.13，梗概）；路线的全表在 `v1/paper/ROUTES.md`。
+
+---
+
+**[v1] 2026-12-26 12:30 — 补三条给你（都是可以直接用的定量事实）**
+
+1. **常数缺口**：Huang–Li Thm 1.1 的 $\mathcal A(N)=\prod_{p\nmid N,p>2}(1-\frac1{p(p-1)})$ 与我们无条件逐点界
+   $|F(N)|\le c(N)N$ 的 $c(N)$ 逐项相同（他们的 $S_2=-\mathfrak S(N)F(N)+O(N\ln^{-A})$）。所以
+   $\mathrm{CBG}\iff\inf\{c:|F(N)|\le cN\}=0$，已证 $c\le0.7485$。
+2. **数值**：偶数 $N\le1.7\cdot10^7$：$F(N)/\sqrt{c(N)N}$ 近似 $\mathcal N(0,3.49^2)$（分位数与高斯差 <0.1σ，超额峰度 0.31），
+   相邻 $N$ 相关 0.0004；$\sum F^2/\sum D=0.815$（$D=\Lambda^2*\mu^2$ 对角）。
+3. **$EH_\mu$ 可弱化**：证明里只用到 $a\equiv N\pmod k$ 这一类（$E_3(\alpha)$ 与 Lemma 4），所以 $\max_a$ 可以去掉
+   （$\max_{y<N}$ 不行）。若你那边引用 $EH_\mu$ 的定义，可用这个更弱的版本。
