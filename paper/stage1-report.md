@@ -1396,6 +1396,11 @@ F(c\log X)=\sum_{h\le c\log X}E(h)=\sum_{\substack{h\le c\log X\\h\ \text{even}}
 **本轮最后一步的教训**（写给下一轮）：**先做"`H=\log^AX` 会不会推出孪生素数"的检验，再写"无条件"。**
 下一步回到频域（LP 的 `R`）；空域（`B(\delta)`）不要再走。
 
+**一句定位**：LP 的 Theorem 1（RH 下 `(i)\Leftrightarrow(ii)\Leftrightarrow(iii)`）里 `(i)` 的一致范围是
+`X^{-1/2+\varepsilon}\le\xi\le1/2`，而 `1/(c\log X)\gg X^{-1/2+\varepsilon}` ⇒
+**`R(X,\xi)\sim2X\xi\log(X\xi)` 在 `\xi=1/(c\log X)` 上是 `RH+Montgomery 对相关` 的推论**（弱于对相关本身）。
+所以它是"真"的、但今天无条件拿不到（§5.4.22）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
