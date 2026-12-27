@@ -1159,6 +1159,9 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 `\approx -0.5\log H` ✓ ⇒ **(L2) 足够**（`H=c\log X` 时 `\Delta=O(\log\log X)\ll\log X`）。
 
+更精确：`\Delta_{\mathrm{even}}(H)=-2C_2\sum_{d\le H}g(d)\{H/(2d)\}+O(1)`，`\{x\}` 平均 `1/2`
+⇒ `\approx -C_2\sum_{d\le H}g(d)\approx-0.5\log H`（数值系数 0.51 ✓，`C_2` 的经典值 0.6602）。
+
 **剩下的只有 (L1)**：
 
 ```text
