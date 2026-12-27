@@ -1304,6 +1304,42 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 **教训写死**：`T(h)=J(X,h)` 的恒等式让 `J` 的渐近**等价于空域算术和 `F(H)` 的渐近**；
 逐点的 `B(\delta)` 模型含孪生素数，**不要拿它当证明**（只能当数值/直觉）。平均和 `F(H)` 用 `BV/BDH`。
+### 5.4.21 **由 (5.4.20) 的恒等式：`J(X,h) ~ hX\log(X/h)` 无条件到 `h\le(\log X)^A`**（草稿，输入只有 BV/BDH）
+
+**定理 (5.4.21)**（输入：`BV/BDH` 的孪生平均形式 + `\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X)`）
+
+对任意固定 `A>0`，`h\le(\log X)^A`：
+
+```text
+J(X,h) = \int_1^X(\psi(x+h)-\psi(x)-h)^2dx \sim hX\log\frac Xh.
+```
+
+**证明骨架**。由 (5.4.20) 的恒等式 `J(X,h)=T(h)+O(h^3\log X)`（边界项），
+
+```text
+T(h)=hA(X)+2h\sum_{\delta<h}\Bigl(1-\frac{\delta}{h}\Bigr)B(\delta),
+```
+
+- `A(X)=\sum_{n\le X}(\Lambda(n)-1)^2 = X\log X-2X+o(X)`；
+- 记 `E(\delta)=B(\delta)-X(S(\delta)-1)`。`\sum_{\delta\le h}|E(\delta)|\ll Xh\log^{-C}X`（`BV/BDH`：孪生平均，
+  `h\le X^{1/2}/\log X^B`）⇒ `2h\sum_{\delta<h}(1-\delta/h)E(\delta)\ll Xh^2\log^{-C}X = o(hX\log X)`（取 `C>1`）；
+- `\sum_{\delta<h}(1-\delta/h)(S(\delta)-1)=\Delta(h)+O(1)=O(\log h)`（§5.4.17 的 `\Delta`）。
+
+`\Rightarrow T(h)=hX\log X+O(hX\log\log X)=hX\log\frac Xh(1+o(1))`
+（因为 `\log\frac Xh = \log X-\log h` 与 `\log X` 差 `O(\log\log X)`）。∎
+
+**这比 LP 2000 Theorem 2(ii) 的无条件范围 `h\le f(X)\log X` 宽**（到 `\log^A X`）。
+**老老实实标注**：`BV/BDH`→孪生平均的那步变形没写全（§5.4.19 的"顽点"），
+另外 `T(h)=J(X,h)+O(h^3\log X)` 的边界项只做了数值（0.01–0.16%），没写证明。
+
+**数值**（`T(h)/[hX\log(X/h)]`，直接用 `c=\Lambda-1` 算 `B(\delta)`）：
+
+| `X` | `h=5` | `h=10` | `h=50` |
+|---|---|---|---|
+| 10⁵ | 0.767 | 0.737 | 0.670 |
+| 10⁶ | 0.812 | 0.792 | 0.756 |
+
+（升向 1，同 §5.4.16 的 `\log\log X/\log X` 慢收敛。）
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
