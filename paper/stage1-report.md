@@ -858,6 +858,8 @@ Montgomery–Vaughan/Hilbert 给的是同一个形状 `∫_X^{X+Y}|Σ b_ρ N^{�
 > `Δ ≥ 0.005` 时即每 2000 个 `N` 中最多 1 个）：**`[N − c log N, N + c log N]` 中含有 Goldbach 数**。
 
 对照：LZ / Kátai / Montgomery–Vaughan 的**无条件**版本是 `H = (log N)²`（对所有 `N`，RH 下）；这里在**几乎处处**把 `(log N)²` 改成 `c log N`。
+最新文献（Chirre–Hagen, *On Goldbach numbers in short intervals*, Res. Number Theory 2026，arXiv 版 2026-08）在 RH 下把**所有** `x` 的常数做到 `(x, x+123 log²x]`
+（改进了 Cully-Hugill–Dudek 的 9696）。**阶还是 `log²`**——没人做过 `log`，哪怕几乎处处。
 （单向：只断言"有 Goldbach 数"，不断言其个数；也是唯一的落地形式——LZ 的窗口和只给下界型的信息。）
 
 ### 5.5 三张脸
