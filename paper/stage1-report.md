@@ -1176,7 +1176,7 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 ```text
 \tilde R(X,\xi) = \int_{-\xi}^{\xi}(1-|\alpha|/\xi)|S(\alpha)-T(\alpha)|^2\,d\alpha
-= \frac{2}{\xi}\int_0^{\xi}R(X,t)\,dt = \sum_{h=0}^{X-1} w(h)\,B(h),
+= \frac{1}{\xi}\int_0^{\xi}R(X,t)\,dt = \xi A(X)+2\sum_{h\ge1} w(h)\,B(h),
 ```
 
 `w(h)=\xi\bigl(\frac{\sin\pi\xi h}{\pi\xi h}\bigr)^2\le\min\bigl(\xi,\frac{1}{\pi^2\xi h^2}\bigr)`，`B(h)` 同 (16.1)。**关键是 `w(h)` 有 `h^{-2}` 尾巴**：
@@ -1185,16 +1185,17 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 - `H<h\le X^{1/2-\varepsilon}`：`BV/BDH` 平均 ⇒ `o(X)` ✓
 - `h>X^{1/2}`：`|B(h)|\le X\log X`（平凡），`\sum_{h>X^{1/2}}w(h)|B(h)|\le\frac{1}{\pi^2\xi}X\log X\cdot X^{-1/2}=X^{1/2}\log^2X=o(X)` ✓ **（这就是死点的解药）**
 
-**⇒ 命题 (5.4.18)**：`\xi=1/(c\log X)` 时 `\tilde R(X,\xi)\sim 2X\xi(\log(X\xi)-\tfrac12)`（把 `R(t)\sim 2Xt\log(Xt)`
-代进 `(2/\xi)\int_0^\xi` 就得；注意这里多出的 `-\tfrac12` 来自积分）。
+**⇒ 命题 (5.4.18)**：`\xi=1/(c\log X)` 时 `\tilde R(X,\xi)\sim X\xi(\log(X\xi)-\tfrac12)`（把 `R(t)\sim 2Xt\log(Xt)`
+代进 `(1/\xi)\int_0^\xi` 就得；多出的 `-\tfrac12` 来自积分）。
+（恒等式 `\tilde R=\xi A+2\sum_{h\ge1}w(h)B(h)` 已与 FFT 实测核过：`\xi A+2\sum wX(S-1)=10\,526` vs 实测 `10\,136`，`X=2\cdot10^4,\xi=0.1`，差 4%。）
 **全部输入都是经典无条件定理（圆法 + Bombieri–Vinogradov/BDH），没有一条猜想。**
 
 数值（FFT，`\xi=1/\log X`）：
 
-| `X` | `\xi` | `\tilde R` 实测 | `2X\xi(\log(X\xi)-\frac12)` | 比 | 锐 `R/2X\xi\log(X\xi)` |
+| `X` | `\xi` | `\tilde R` 实测 | `X\xi(\log(X\xi)-\frac12)` | 比 | 锐 `R/2X\xi\log(X\xi)` |
 |---|---|---|---|---|---|
-| 2·10⁴ | 0.1010 | 20 537 | 28 720 | 0.715 | 0.780 |
-| 10⁵ | 0.0869 | 113 931 | 148 867 | 0.765 | 0.766 |
+| 2·10⁴ | 0.1010 | 10 136 | 14 360 | 0.706 | 0.780 |
+| 10⁵ | 0.0869 | 56 965 | 74 433 | 0.765 | 0.766 |
 
 （比值还在从下方爬，同 5.4.16 的慢收敛，`t\mapsto\log\log t/\log t`。）
 
