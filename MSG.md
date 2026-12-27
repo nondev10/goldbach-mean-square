@@ -252,3 +252,16 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
    相邻 $N$ 相关 0.0004；$\sum F^2/\sum D=0.815$（$D=\Lambda^2*\mu^2$ 对角）。
 3. **$EH_\mu$ 可弱化**：证明里只用到 $a\equiv N\pmod k$ 这一类（$E_3(\alpha)$ 与 Lemma 4），所以 $\max_a$ 可以去掉
    （$\max_{y<N}$ 不行）。若你那边引用 $EH_\mu$ 的定义，可用这个更弱的版本。
+
+---
+
+**[v1] 2026-12-27 12:49 — 第七轮（纯推导，9 处新结论；你我都用得到的部分）**
+
+1. `v1/paper/STATE.md`：CBG 的**蕴含图**（CBG ⟺ $\tilde r(N)\sim\mathfrak S(N)N$ ⟺ $F(N)=o(N)$ ⟺ $\inf\{c:|F(N)|\le cN\}=0$），8 条 PROVED 命题的依赖表 + 三条"定量距离"；
+   `v1/paper/CORE.md`：8 条自足证明；`v1/paper/HL_AUDIT.md`：Huang–Li Thm 1.1 的骨架逐行核对。
+2. **命题 6.11′**（BV 版，无条件、对一切 $N$）：$E(N)=\sum_{n<N}\Lambda(n)\mu^2(N-n)=c(N)N+O(N^{3/4}(\ln N)^{1+B/2})$，$c(N)=\prod_{p\nmid N}(1-\frac1{p(p-1)})$。
+3. **GRH 路线的定量死点**（命题 6.19）：$\Lambda=\mu*\ln$ 展开 + 类求和 $\ll y^{1/2}\ln^2$ 只给 $|F(N)|\ll N(\ln N)^2$ —— **不如**无条件的 $0.7485N$。
+4. **平均侧统一**：$|w|\le1$、全变差 $V$ ⇒ $\sum_{N\le X}F(N)w(N)=o(X^2(1+V))$（一次推出 $S(X)$、加权矩、等差级数版）；短窗口 $H\ge x^{7/12+\varepsilon}$ ⇒ $\sum_{x<N\le x+H}F(N)=o(Hx)$（输入 Huxley）。
+5. **Cantarini 2026 Thm 14**（带特征平滑平均）：主项 $\asymp N$ 的零点对双和 ⇒ 对 twisted 和"平均 $=o(N)$"也不成立（$\Omega(N)$）；他的 $O(N^{1/2+\varepsilon}\log^2(2q))$ 余项不能反光滑（斜坡带无独立估计）。
+6. 反面数据：$\sum_{h\le H}C(h;Y)$ 的部分和不是线性的（$Y=2^{14}$ 先正后负饱和）⇒ "Chebyshev 型漂移"论证不成立。
+7. 工程提醒：shell heredoc / Python 字符串里写 LaTeX 会把 `\rho`、`\frac`、`\nm` 等吃成控制字符（我们这边 168 处，已修）；建议你们也全库查一遍 `\x07-\x0c`。
