@@ -1117,6 +1117,45 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 **(L1)+(L2) ⇒ `R` 的渐近（无需 RH），再把 5.4.7 的"平均版 DNS"或 LP 的 Lemma 1 接上 ⇒ 推论 5.4.8 去 RH。**
 
+### 5.4.17 (L2) 是初等的：`\Delta_{\mathrm{even}}(H) = O(\log H)`（**已证**）；`(L1)` 是唯一的墙
+
+`S(h) = 2C_2\prod_{p\mid h,\,p>2}(1+\frac1{p-2})`（偶 `h`；奇 `h` 为 `0`）。把乘积展开：
+
+```text
+\prod_{p\mid h,p>2}(1+\tfrac1{p-2}) = \sum_{d\mid h,\ d\ \text{odd}} g(d),\qquad g(d)=\prod_{p\mid d}\tfrac1{p-2}.
+```
+
+于是（只数偶 `h`）
+
+```text
+\sum_{h\le H,\,h\ \text{even}} S(h) = 2C_2\sum_{d\le H,\,d\ \text{odd}} g(d)\,\lfloor \tfrac{H}{2d}\rfloor
+= C_2 H\sum_{d\le H}\frac{g(d)}{d} + O\Bigl(\sum_{d\le H}g(d)\Bigr).
+```
+
+`\sum_{d\le H}g(d)/d \to \prod_p(1+\frac{1}{p(p-2)}) = \frac{1}{C_2}`（`C_2` 的经典定义）⇒ 主项 `=H` ✓。
+误差：`g(d)\le d^{-1+o(1)}` ⇒ `\sum_{d\le H} g(d) = O(\log H)`（因为 `g(p)\asymp 1/p`，`\sum_{d\le H}g(d)\asymp C\log H`）。
+**⇒ `\Delta_{\mathrm{even}}(H) = -\tfrac{H}{2}\ldots = O(\log H)`：初等可证。**
+
+数值（到 `H=10^7`，`scripts` 里一行 sieve）：
+
+| `H` | 10 | 10² | 10³ | 10⁴ | 10⁵ | 10⁶ | 10⁷ |
+|---|---|---|---|---|---|---|---|
+| `\Delta_{\mathrm{even}}(H)` | −1.64 | −2.77 | −3.92 | −4.88 | −6.23 | −7.44 | −8.15 |
+| `-\Delta/\log H` | 0.71 | 0.60 | 0.57 | 0.53 | 0.54 | 0.54 | 0.51 |
+
+`\approx -0.5\log H` ✓ ⇒ **(L2) 足够**（`H=c\log X` 时 `\Delta=O(\log\log X)\ll\log X`）。
+
+**剩下的只有 (L1)**：
+
+```text
+\sum_{h<X}\frac{\sin(2\pi\xi h)}{h}\,\bigl[B(h)-X(S(h)-1)\bigr] = o(X), \qquad \xi=\frac1{c\log X}.
+```
+
+用 (16.1) 的记号。这是**平均孪生素数**：`h\lesssim\log X` 段要圆法的 `O(X/\log^C)`，`h` 大段要
+`\sum_{h\lesssim Y}|B(h)-X(S(h)-1)|` 的控制（`Bombieri–Vinogradov` / `Friedlander–Goldston` 的 variance 型，
+已知到 `Y\le X^{1/2-\varepsilon}` 左右）；`1/h` 权重让 `Y` 大的段贡献 `O(1/Y)\cdot` 该和，量级够。
+**这是本线现在唯一的墙——但它是"平均"型（已被研究 40 年、有正结果）而不是"逐点"型（孪生素数猜想）。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
