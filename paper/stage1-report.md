@@ -1199,6 +1199,13 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 （比值还在从下方爬，同 5.4.16 的慢收敛，`t\mapsto\log\log t/\log t`。）
 
+模型外推（`\tilde R_{\rm mod}=\xi A+2X\sum_h w(h)(S(h)-1)`，`\xi=1/(c\log X)`）：
+
+| `X` | 10⁴ | 10⁵ | 10⁶ |
+|---|---|---|---|
+| 比（`c=1`） | 0.701 | 0.773 | 0.817 |
+| 比（`c=2`） | 0.675 | 0.758 | 0.805 |
+
 **这给出什么**：`\tilde R(X,\xi)=(1/\xi)\int_0^\xi R(X,t)dt` 且 `R\ge0` ⇒ 对 `t\le\xi` 的（平均意义）`R(X,t)\lesssim 2Xt\log(Xt)`；
 接 LP 的 Lemma 1（Gallagher）就能拿 `J(X,h)\lesssim hX\log(X/h)`，
 `h\ge c\log X` ⇒ **推论 5.4.8（几乎所有的 `N` 在 `[N-c\log N, N+c\log N]` 里有 Goldbach 数）不用 RH**（待写严）。
