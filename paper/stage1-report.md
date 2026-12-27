@@ -1402,6 +1402,14 @@ F(c\log X)=\sum_{h\le c\log X}E(h)=\sum_{\substack{h\le c\log X\\h\ \text{even}}
 **`R(X,\xi)\sim2X\xi\log(X\xi)` 在 `\xi=1/(c\log X)` 上是 `RH+Montgomery 对相关` 的推论**（弱于对相关本身）。
 所以它是"真"的、但今天无条件拿不到（§5.4.22）。
 
+**把等价写清**（由 (16.1) + `A(X)=X\log X-2X+o(X)`，`\xi=1/(c\log X)` 固定 `c>0`）：
+
+```text
+R(X,\xi)\sim 2X\xi\log(X\xi)  \iff  \sum_{h<X}\frac{\sin(2\pi\xi h)}{h}E(h)=o(X),   E(h)=B(h)-X(S(h)-1).
+```
+
+左边是"真"的（RH+Montgomery），右边就是 `(L1)`。⇒ `(L1)` 在 RH+对相关下为真；无条件未知。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
