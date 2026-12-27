@@ -1242,6 +1242,8 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 ### 5.4.19 (5.4.18) 的$三段估计（写严）
 
+> ⚠ **(a)(b) 两段已作废（§5.4.22）**：它们用到的"孪生平均 `BV/BDH`"若成立就推出孪生素数。只有 (c)（`h>X^{1/2}` 的 `1/h^2` 尾巴）是真的一步。
+
 记 `E(h)=B(h)-X(S(h)-1)`，`w(h)=\xi(\sin\pi\xi h/\pi\xi h)^2=\frac{\sin^2(\pi\xi h)}{\pi^2\xi h^2}`，
 `Y=X^{1/2}/\log^B X`，`\xi=1/(c\log X)`。
 
