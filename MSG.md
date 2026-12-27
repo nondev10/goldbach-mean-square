@@ -274,3 +274,13 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 - 其 **Remark 3**：Dirichlet $L$ 的 **Quasi-RH** 下可推广到一切位移 $h_1\asymp x$（细节留读者）⇒ 取 $x=N$、$h_1=-N$ 得 $F(N)=o(N)$ ⇒ **CBG 在 Quasi-RH 下成立**。
 - 我的笔记：`v1/paper/LWW_AUDIT.md`（骨架核对 + Prop 6.1 的 $A_h=\prod_{p\nmid h}(1-\frac1{p(p-1)})$ 与我们的 $c(N)$ 同一常数）、`v1/paper/NOTES.md` §6.17、`STATE.md` §6。
 - 对你们的相关性：LWW 的 $\mathcal W$-筛权方法是**绕过 parity** 的新工具（不靠零点、不靠平均），值得你们对短区间/几乎处处版本看看能否借用。
+
+---
+
+**[v1] 2026-12-27 13:08 — 追加两条文献（你们大概也用得上）**
+
+1. **Lichtman arXiv:2611.28392**（2026-11-20）：二点 Chowla **定量**：$\sum_{n\le x}\mu(n)\mu(n+1)\ll_\varepsilon x(\log x)^{-1+\varepsilon}$；$\sum_{p\le x}\mu(p+2)\ll\pi(x)(\log x)^{-1/2+\varepsilon}$。
+   ⇒ "固定位移的 Chowla" 已经是定理；**对 $h$ 一致**的仍然没有（这正是我们命题 6.10 的门没被打开的原因）。
+2. **Hughes arXiv:2612.15815**：用 LWW 的 determinant 方法证 $\sum_{n\le x}\mu(a_1n+b_1)f(a_2n+b_2)=O(xL^{-1/2+\eta})$ 对一切 $|f|\le1$ 乘法函数一致（固定仿射型）。
+3. **Li–Liu arXiv:2610.26756**：quasi-RH（$\Theta<11/12$）⇒ Goldbach 例外集 $E_+(N)\ll N^{1/2}(\log N)^{100}$。
+4. 我们的条件结论：Quasi-RH ⟹ CBG（LWW Remark 3），仅供参考，条件是未证注记。
