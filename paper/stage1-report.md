@@ -1154,7 +1154,21 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 用 (16.1) 的记号。这是**平均孪生素数**：`h\lesssim\log X` 段要圆法的 `O(X/\log^C)`，`h` 大段要
 `\sum_{h\lesssim Y}|B(h)-X(S(h)-1)|` 的控制（`Bombieri–Vinogradov` / `Friedlander–Goldston` 的 variance 型，
 已知到 `Y\le X^{1/2-\varepsilon}` 左右）；`1/h` 权重让 `Y` 大的段贡献 `O(1/Y)\cdot` 该和，量级够。
-**这是本线现在唯一的墙——但它是"平均"型（已被研究 40 年、有正结果）而不是"逐点"型（孪生素数猜想）。**
+**把 (L1) 按 `h` 分段看清楚（这是本条线的精确死点）**：记 `E(h)=B(h)-X(S(h)-1)`，`F(M)=\sum_{h\le M}E(h)`。
+
+- **`h\le H=1/\xi\asymp\log X`**：逐点圆法给 `E(h)=O(X/\log^C X)`，共 `O(\log X)` 项 ⇒
+  `\ll X/\log^{C-1}X=o(X)` ✓ **（不需要任何猜想）**。
+- **`H<h\le X^{1/2-\varepsilon}`**：`F(M)` 由 `Bombieri–Vinogradov`/`Barban–Davenport–Halberstam` 给
+  `F(M)=O(XM\log^{-A}X)` ⇒ `\sum\frac{1}{h}E(h)\ll X\log^{-A}X\log X=o(X)` ✓ **（无条件）**。
+- **`X^{1/2}<M\le X`**：**没有无条件结果**（这一段 `\sum_{h\le M}\Lambda_2(h;X)` 就是"距离 `\le M` 的素数对计数"，
+  `M` 过 `X^{1/2}` 后 `BV/BDH` 失效；逐点的 `\Lambda_2(h;X)=XS(h)(1+o(1))` 更是孪生素数猜想）。
+  但权重是 `1/h`：这一段贡献 `\lesssim\sum_{\text{dyadic }M}(1/M)|F(M)|`。
+  用 `|F(M)|\le\sum_{h\le M}|B(h)|+XM` 的平凡界只给 `O(X\log X)`——差一个 `\log X`。
+
+⇒ **精确死点：(L1) 只需要 `F(M)=o(XM/\log X)` 在 `M\in[X^{1/2},X]` 的加权平均意义下**；
+  这一段正是 `J(X,h)` 型平均（Montgomery 对相关）在 `h` 大端的同一个墙。
+  **换个说法**：`(L1)` 的"易"段（`h\le X^{1/2-\varepsilon}`）已经无条件；难段是 `h>X^{1/2}` 且被 `1/h` 压着——
+  比孪生素数猜想弱得多，但仍无现有定理。**这是本线现在唯一的墙。**
 
 ### 5.5 三张脸
 
