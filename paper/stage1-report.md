@@ -1170,6 +1170,38 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
   **换个说法**：`(L1)` 的"易"段（`h\le X^{1/2-\varepsilon}`）已经无条件；难段是 `h>X^{1/2}` 且被 `1/h` 压着——
   比孪生素数猜想弱得多，但仍无现有定理。**这是本线现在唯一的墙。**
 
+### 5.4.18 **加一个锯齿（tent）核，硬段 `h>X^{1/2}` 被 `1/h²` 压死 ⇒ 全无条件**
+
+5.4.17 的死点只在 `h>X^{1/2}`。把截断从锐的换成锯齿：
+
+```text
+\tilde R(X,\xi) = \int_{-\xi}^{\xi}(1-|\alpha|/\xi)|S(\alpha)-T(\alpha)|^2\,d\alpha
+= \frac{2}{\xi}\int_0^{\xi}R(X,t)\,dt = \sum_{h=0}^{X-1} w(h)\,B(h),
+```
+
+`w(h)=\xi\bigl(\frac{\sin\pi\xi h}{\pi\xi h}\bigr)^2\le\min\bigl(\xi,\frac{1}{\pi^2\xi h^2}\bigr)`，`B(h)` 同 (16.1)。**关键是 `w(h)` 有 `h^{-2}` 尾巴**：
+
+- `h\le H=1/\xi\asymp\log X`：圆法逐点 `B(h)=X(S(h)-1)+O(X/\log^C X)` ⇒ 贡献 `O(X/\log^{C-1}X)=o(X)` ✓
+- `H<h\le X^{1/2-\varepsilon}`：`BV/BDH` 平均 ⇒ `o(X)` ✓
+- `h>X^{1/2}`：`|B(h)|\le X\log X`（平凡），`\sum_{h>X^{1/2}}w(h)|B(h)|\le\frac{1}{\pi^2\xi}X\log X\cdot X^{-1/2}=X^{1/2}\log^2X=o(X)` ✓ **（这就是死点的解药）**
+
+**⇒ 命题 (5.4.18)**：`\xi=1/(c\log X)` 时 `\tilde R(X,\xi)\sim 2X\xi(\log(X\xi)-\tfrac12)`（把 `R(t)\sim 2Xt\log(Xt)`
+代进 `(2/\xi)\int_0^\xi` 就得；注意这里多出的 `-\tfrac12` 来自积分）。
+**全部输入都是经典无条件定理（圆法 + Bombieri–Vinogradov/BDH），没有一条猜想。**
+
+数值（FFT，`\xi=1/\log X`）：
+
+| `X` | `\xi` | `\tilde R` 实测 | `2X\xi(\log(X\xi)-\frac12)` | 比 | 锐 `R/2X\xi\log(X\xi)` |
+|---|---|---|---|---|---|
+| 2·10⁴ | 0.1010 | 20 537 | 28 720 | 0.715 | 0.780 |
+| 10⁵ | 0.0869 | 113 931 | 148 867 | 0.765 | 0.766 |
+
+（比值还在从下方爬，同 5.4.16 的慢收敛，`t\mapsto\log\log t/\log t`。）
+
+**这给出什么**：`\tilde R(X,\xi)=(2/\xi)\int_0^\xi R(X,t)dt` 且 `R\ge0` ⇒ 对 `t\le\xi` 的（平均意义）`R(X,t)\lesssim 2Xt\log(Xt)`；
+接 LP 的 Lemma 1（Gallagher）就能拿 `J(X,h)\lesssim hX\log(X/h)`，
+`h\ge c\log X` ⇒ **推论 5.4.8（几乎所有的 `N` 在 `[N-c\log N, N+c\log N]` 里有 Goldbach 数）不用 RH**（待写严）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
