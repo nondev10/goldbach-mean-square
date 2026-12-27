@@ -1304,8 +1304,9 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 - **点态模型 ≠ 证明**：`B(\delta)\approx X(S(\delta)-1)` 逐点就是对孪生素数（`\delta=2`）的断言。
   但 `(L1)` 里出现的**不是点态**，而是**和** `F(H)=\sum_{h\le H}[B(h)-X(S(h)-1)]`，权重 `\asymp2\pi\xi`：
   `\sum_{h\le 1/\xi}\frac{\sin(2\pi\xi h)}{h}E(h)\approx 2\pi\xi\,F(1/\xi)`。
-  `F(H)` 由 `BV/BDH` 无条件给 `O(XH\log^{-A}X)`（`H\le X^{1/2}/\log^B`）⇒ `2\pi\xi F(1/\xi)=O(X/\log^A)=o(X)` ✓。
-  **所以 tent 版（§5.4.18–19）不需要孪生素数，前面的话站得住。**
+  ~~`F(H)` 由 `BV/BDH` 无条件给 `O(XH\log^{-A}X)` ⇒ `2\pi\xi F(1/\xi)=O(X/\log^A)=o(X)` ✓，
+  所以 tent 版不需要孪生素数~~ —— **这条 13:20 撤回（§5.4.22）**：若 `\sum_{\delta\le H}|E(\delta)|\ll XH\log^{-A}X` 对 `H=\log^AX` 成立，
+  取 `\delta=2` 就推孪生素数。**`F(H)` 的这类上界不能有。**
 - **`J(X,3)` 不矛盾**：`T(3)=3A+4B(1)+2B(2)`，其中 `2B(2)=O(X)`（筛法上界 `\Lambda_2(2;X)\ll X`），
   而主项 `3X\log(X/3)`，所以孪生素数误差只贡献 `O(X)=o(X\log X)` ⇒ 与 LP Theorem 2(ii) 的无条件性一致。
   （我一度以为矛盾：`B(2)` 是 `O(X)` 级不是 `O(X\log X)` 级。）
