@@ -119,3 +119,4 @@
 | Z12 | 归一化 Gram `M_jk` 的范数 `> 5` 且随零点数增长（`n=25: 2.89, n=40: 5.45`），Schur 和 6.25 | NUMERICAL（⇒ `DNS` 不能由范数估计得到） | 报告 §5.4.6 |
 | Z13 | 平均 DNS：`∫_X^{2X}T(N)dN = X·D + O(Δ^{−1}D)`，`ξ_N = U₀/(2πN)`（RH；Montgomery–Vaughan）⇒ 除比例 `O(1/(XΔ))` 的 `N` 外 `T(N) ≤ (1+ε)D(N)` | PROVED（proof sketch：MV 均方 + `N` 只以相位 `N^{−iγ}` 出现）；数值均值 1.033 @ `U₀=12566` | 报告 §5.4.7 |
 | Z14 | 推论：对几乎所有 `N ∈ [X,2X]`，加权 Cesàro 误差 `N log(2N/H) + H log²N log 2H`，阈值 `H = 2 log N(1+δ)` | PROVED（依赖 Z13 + LZ (29) 的放法） | 报告 §5.4.7′ |
+| Z15 | 单点 DNS `T(ξ) ≤ C D(ξ)`（等价地 `T ~ D` 型渐近）**等价于** Languasco–Perelli 的 `R(X,ξ) ~ 2Xξ log Xξ`，而后者在 RH 下与 `J(X,h) ~ hX log(X/h)` 及 Montgomery 对相关 `F(X,T) ~ (T/2π)log min(X,T)` **等价** | OPEN，是已命名 40 年的猜想（RH 下等价于对相关） | 报告 §5.4.10；arXiv:1212.5704 引言 |

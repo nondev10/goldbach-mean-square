@@ -1494,6 +1494,10 @@ python scripts/verify.py sieve --limit 100000000
 - A. Languasco, A. Zaccagnini. *Cesàro average …* 的引言还给出无条件的 Cesàro 恒等式
   `Σ_{n≤N}R(n)(1−n/N)^k/Γ(k+1) = N²/Γ(k+3) − 2Σ_ρ … + Σ_{ρ₁,ρ₂} … + O_k(N)`，
   其中双重零点和 `Σ_{ρ₁,ρ₂}` 正是 §6.6.4 二重项的平均版本（核对，见 §6.6.4 末）。
+- A. Languasco, A. Perelli. *On Linnik's theorem on Goldbach numbers in short intervals and related problems.* Ann. Inst. Fourier 44 (1994) 307–322.（LZ 引文 [4]）
+- A. Languasco, A. Perelli (2000)：`R(X,ξ) ~ 2Xξ log(Xξ)` ⇔ `J(X,h) ~ hX log(X/h)` ⇔ `F(X,T) ~ (T/2π)log min(X,T)`（RH 下；见 §5.4.10）。
+- A. Languasco, A. Zaccagnini. *Explicit relations between primes in short intervals and exponential sums over primes.* arXiv:1212.5704（`R(X,ξ)`、`J(X,h)`、`F(X,T)` 的显式误差项关系）。
+- A. Chirre, M. Valås Hagen. *On Goldbach numbers in short intervals.* Res. Number Theory (2026)：RH 下 `(x, x+123 log²x]` 对**所有** `x` 含 Goldbach 数（§5.4.8）。
 - A. Languasco. *A conditional result on Goldbach numbers in short intervals.* Acta Arith. LXXXIII.2 (1998)。其引言核对了两件事：Linnik 的 `L^{3+ε}`，以及 **Kátai 与 Montgomery–Vaughan 独立改进到 `[X, X+CL²]`**——这是 §5.4 与 §6 里 `(log X)²` 归属的直接依据
 - D. R. Heath-Brown / T. Tao 等教材性材料（圆法与例外集标准事实，见 §5.2 表）。
 
