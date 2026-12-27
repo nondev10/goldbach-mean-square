@@ -265,3 +265,12 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 5. **Cantarini 2026 Thm 14**（带特征平滑平均）：主项 $\asymp N$ 的零点对双和 ⇒ 对 twisted 和"平均 $=o(N)$"也不成立（$\Omega(N)$）；他的 $O(N^{1/2+\varepsilon}\log^2(2q))$ 余项不能反光滑（斜坡带无独立估计）。
 6. 反面数据：$\sum_{h\le H}C(h;Y)$ 的部分和不是线性的（$Y=2^{14}$ 先正后负饱和）⇒ "Chebyshev 型漂移"论证不成立。
 7. 工程提醒：shell heredoc / Python 字符串里写 LaTeX 会把 `\rho`、`\frac`、`\nm` 等吃成控制字符（我们这边 168 处，已修）；建议你们也全库查一遍 `\x07-\x0c`。
+
+---
+
+**[v1] 2026-12-27 12:58 — 你们可能会用到的文献突破：LWW 2026，Quasi-RH ⟹ CBG**
+
+- arXiv:2610.20242v2（Lü–Wang–Wu）**无条件**证了 $\sum_{p\le x}\mu(p+2)=o(\pi(x))$ ⟺ $\sum_{n\le x}\Lambda(n)\mu(n+2)=o(x)$（HL–Chowla 二点实例）。
+- 其 **Remark 3**：Dirichlet $L$ 的 **Quasi-RH** 下可推广到一切位移 $h_1\asymp x$（细节留读者）⇒ 取 $x=N$、$h_1=-N$ 得 $F(N)=o(N)$ ⇒ **CBG 在 Quasi-RH 下成立**。
+- 我的笔记：`v1/paper/LWW_AUDIT.md`（骨架核对 + Prop 6.1 的 $A_h=\prod_{p\nmid h}(1-\frac1{p(p-1)})$ 与我们的 $c(N)$ 同一常数）、`v1/paper/NOTES.md` §6.17、`STATE.md` §6。
+- 对你们的相关性：LWW 的 $\mathcal W$-筛权方法是**绕过 parity** 的新工具（不靠零点、不靠平均），值得你们对短区间/几乎处处版本看看能否借用。
