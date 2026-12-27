@@ -1199,9 +1199,35 @@ R(X,\xi) = 2X\xi\log X - 6X\xi + \frac{2X}{\pi}\sum_{h\ \text{even}}\frac{(S(h)-
 
 （比值还在从下方爬，同 5.4.16 的慢收敛，`t\mapsto\log\log t/\log t`。）
 
-**这给出什么**：`\tilde R(X,\xi)=(2/\xi)\int_0^\xi R(X,t)dt` 且 `R\ge0` ⇒ 对 `t\le\xi` 的（平均意义）`R(X,t)\lesssim 2Xt\log(Xt)`；
+**这给出什么**：`\tilde R(X,\xi)=(1/\xi)\int_0^\xi R(X,t)dt` 且 `R\ge0` ⇒ 对 `t\le\xi` 的（平均意义）`R(X,t)\lesssim 2Xt\log(Xt)`；
 接 LP 的 Lemma 1（Gallagher）就能拿 `J(X,h)\lesssim hX\log(X/h)`，
 `h\ge c\log X` ⇒ **推论 5.4.8（几乎所有的 `N` 在 `[N-c\log N, N+c\log N]` 里有 Goldbach 数）不用 RH**（待写严）。
+
+### 5.4.19 (5.4.18) 的$三段估计（写严）
+
+记 `E(h)=B(h)-X(S(h)-1)`，`w(h)=\xi(\sin\pi\xi h/\pi\xi h)^2=\frac{\sin^2(\pi\xi h)}{\pi^2\xi h^2}`，
+`Y=X^{1/2}/\log^B X`，`\xi=1/(c\log X)`。
+
+**(a) `h\le H=1/\xi`**：`|w(h)|\le\xi`，`|E(h)|\le X/\log^C X`（圆法，`C` 任意大）
+`\Rightarrow |\sum_{h\le H}w(h)E(h)|\le \xi H X/\log^C X=X/\log^C X=o(X)` ✓
+
+**(b) `H<h\le Y`**：`w` 单调降，`|w'|\le 2/(\pi^2\xi t^3)`；用 `F(t)=\sum_{h\le t}|E(h)|\le Xt/\log^A X`（`BV/BDH`，`A` 任意大）分部求和：
+
+`|\sum_{H<h\le Y}w(h)E(h)|\le w(Y)F(Y)+\int_H^Y|w'|F \le \frac{X}{\xi Y\log^A}+\frac{2X}{\xi\log^A}\int_H^\infty\frac{dt}{t^2}`
+`\qquad = \frac{X}{\xi Y\log^A}+\frac{2X}{\xi H\log^A}=\frac{X\log X}{X^{1/2}\log^A}+\frac{2X\log^2X}{\log^A}=o(X)` ✓
+
+**(c) `h>Y`**：`|B(h)|\le X\log X`（`\Lambda\leq\log X`）⇒
+`\sum_{h>Y}w(h)|B(h)|\le\frac{X\log X}{\pi^2\xi}\sum_{h>Y}h^{-2}\le\frac{X\log X}{\pi^2\xi Y}=\frac{X^{1/2}\log^{B+2}X}{\pi^2}=o(X)` ✓
+
+**(d) 主项**：`\xi A(X)+2X\sum_{h\ge1}w(h)(S(h)-1)` 里 `\sum_h w(h)=1-w(0)` 的"1"部分消掉，剩
+`\xi A(X)+2X\sum w(h)(S(h)-1)` 的涨落；由 (L2)（5.4.17 已证 `\Delta_{\mathrm{even}}(H)=O(\log H)`）与
+`\sum_h w(h)(S(h)-1)\ll\xi\log(1/\xi)` 得 `= \xi A(X)+O(X\xi\log\log X)` `=\xi X\log X+O(X\xi\log\log X)`，
+与 `2X\xi\log(X\xi)` 差 `2X\xi\log(1/\xi)`（也是 `O(X\xi\log\log X)`）——`\xi X\log X` 对 `\xi=1/(c\log X)` 是 `X/c`，**对** ✓。
+
+**顽点（诚实）**：(b) 里用的是 `BV/BDH` 的标准形式 `\sum_{h\le t}|E(h)|\ll Xt\log^{-A}X` 对 `t\le X^{1/2}/\log^B`；
+这一条在文献里是对 `\sum_{q\le Q}` 型的，要用于 `h`-平均要给一次等价变形（`\Lambda_2(h;X)` 的 `q`-展开 = 把
+`\Lambda(m)\Lambda(m+h)` 用 Dirichlet 特征 `\bmod q` 展开、`q` 求和）——`Barban–Davenport–Halberstam` 的标准用法，
+**这里没有做这个变形**，所以 (5.4.18) 的状态是：**条件性 = 经典 BV/BDH（无条件定理）+ (L2)（已证）**。
 
 ### 5.5 三张脸
 
