@@ -1444,6 +1444,11 @@ python scripts/mainterm.py 2000000    # 主项 (1+C/log N) 修正与 std(E)/√N
 python scripts/zeros_corr.py 200000 200   # 逐点零点和相关性（§6.6.3，结论为"不可判定"）
 python scripts/cesaro_probe.py 50000 20   # 窗口化公式核对（§5.4.2）
 python scripts/I_model.py 20000          # I(ξ) 的闭式模型 vs 直接 FFT（§5.4.2）
+python scripts/diag_exact.py             # 对角闭式的复算术核对（§5.4.5）
+python scripts/platt_zeros.py ../../references/zeros_236000.dat .zeros236k.npy   # 解析 Platt 零点文件
+python scripts/siegel_zeros.py 1419.4 236000    # Riemann–Siegel 自算中段零点（§5.4.6）
+python scripts/dns_big.py                # 大 U 的 T/D（§5.4.6，需 .zeros_mid.npy）
+python scripts/dns_kernel.py             # Gram 核 K(g1,g2) 的逐对计算（§5.4.6，慢）
 python scripts/verify.py sieve --limit 100000000
 ```
 
