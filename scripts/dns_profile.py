@@ -31,8 +31,8 @@ def main(X=64_000_000):
     cs = np.cumsum(p) / L
     del p
     logX = np.log(X)
-    grid = [1 / logX, 1.5 / logX, 2 / logX, 3 / logX, 5 / logX, 10 / logX,
-            0.05, 0.1, 0.15, 0.2, 0.25]
+    grid = [m / logX for m in (1, 1.5, 2, 3, 5)] + [0.05, 0.1, 0.15, 0.2, 0.25]
+    grid = [g for g in grid if g <= 0.5]
     print(f'X={X}  L={L}')
     print('   xi         R            R/(xi X logX)')
     for xi in grid:
