@@ -1628,10 +1628,11 @@ R(\xi)\le\frac{1}{(a-1)\xi}\int_\xi^{a\xi}R\le\frac{1}{(a-1)\xi}\int_0^{a\xi}R=\
 ⇒ **下界的常数**：`B(h)\ge-(\psi(X-h)+\psi(X)-\psi(h)-(X-h))\ge-2X` 逐点，故
 
 ```text
-R(\xi)\ \ge\ \tilde R(\xi)\ =\ \xi A+2\sum_{h\ge1}w(h)B(h)\ \ge\ \xi A-4X\cdot\frac{1-\eta}2\ >\ \xi A-2X ,
+R(\xi)\ \ge\ \tilde R(\xi)\ =\ \xi A+2\sum_{h\ge1}w(h)B(h)\ \ge\ \xi A-X(1+o(1)) ,
 ```
 
-即 `R(\xi)\ge\xi X\log X-(2\xi+2)X`。**注意**：`\xi=1/(c\log X)` 时右边 `=(1/c)X-(2+o)X`，**`c\ge1` 时是空的**；
+（`B(h)\ge-(X+h)(1+o)` 逐点：`\psi(X-h)+\psi(X)-\psi(h)-(X-h)\le X+h`；`\sum w(h)= (1-\eta)/2`、
+`\sum h\,w(h)=O(\log X)`。）故 `R(\xi)\ge\xi X\log X-(2\xi+1)X`。**注意**：`\xi=1/(c\log X)` 时右边 `=(1/c)X-(2+o)X`，**`c\ge1` 时是空的**；
 有用的双边 `\asymp` 范围是 `c` 小（`c\le 1/4` 起正）。这比 §5.4.24 写的"c 小于某个绝对常数"更精确：**c<1/2 左右**。
 （数值上真值 `R(1/\log X)\approx1.36X` 远在 `\xi X\log X=X` 之上，下界不是紧的瓶颈；瓶颈只在上界的常数 4。）
 
