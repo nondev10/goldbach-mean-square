@@ -1831,6 +1831,16 @@ S_{\rm even}^{\rm model}
 `H\to\infty` 的模型 `153530`；`H=2000` 的模型 `153277`；**实测 `S_{\rm even}=151643`**（差 1%，与 §5.4.32 同）。
 ⇒ 主项就是"**一个锯齿函数在权 `w_d` 下的平均**"；没有更简单的闭式（`\{4\pi\xi d\}` 是 `\xi` 的算术函数）。
 
+**合上 `R` 的整条闭式**。把 §5.4.32 的 `R=2\xi A-X/2+S_{\rm even}` 与上面的 `S_{\rm even}^{\rm model}` 合并，并代 `A=X\log X-2X+o(X)`：
+
+```text
+R(X,\xi)\ \approx\ 2\xi X\log X-2\xi X-\frac X\pi\sum_{d\ \rm odd\ sqfree}w_d\,\{4\pi\xi d\}.
+```
+
+数值（`X=10^6,\ \xi=3/\log X`）：`2\xi X\log X=6.000\cdot10^6`，`-2\xi X=-0.434\cdot10^6`，
+`-\frac X\pi\Sigma w_d\{\}=-0.781\cdot10^6`，合计 `4.785\cdot10^6` 对 `R=4.779\cdot10^6`（差 0.1%）。
+**这条式子把 `R` 的全部"主要项"写成了 `\log X` 项 + 一个锯齿平均；LP 的 `2\xi X\log(X\xi)` 就是把锯齿平均换成常数 `2\xi X\log\xi` 的猜测。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
