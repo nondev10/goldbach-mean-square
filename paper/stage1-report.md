@@ -1752,6 +1752,8 @@ FFT 的 `R=4.7788\cdot10^6`，与 `2\xi A+S` 差 0.01%）；其中 `h=1` 项 `-6
 
 **随机模型下 `(L1)` 的误差**：`\sum_{h\le2000,\rm even}a_h^2=0.1407`（`a_h=\sin(2\pi\xi h)/h`），
 `\mathrm{rms}(E)=8588` ⇒ `\frac2\pi\Big|\sum a_hE(h)\Big|\approx2051`（只有 `0.2\%` 的 `X`）。
+**直接量 `(L1)` 的那一项**（`\xi=1/\log X`）：`X=10^6`：`\frac2\pi\Sigma a_hE(h)\approx-1634`（模型 153277 vs 实测 151643 的差）；
+`X=10^7`：`\mathrm{rms}(E)=34450`，`\frac2\pi\Sigma a_hE(h)=+12355`（`0.12\%` 的 `X`；C–S 最坏情形 `3.3\cdot10^5`）。
 **所以 `(L1)` 在数值上是"对"的、量级 `\sqrt X`；缺的只是把 `\sum_{h\le H}E(h)^2\ll XH\cdot X^{-?}` 证出来**（无此工具）。
 
 ### 5.4.33 **方差路**：`(L1)` 只需要 `\sum_{h\le H}E(h)^2\ll X^{2-\delta}`（很弱），但这一步今天没有工具
