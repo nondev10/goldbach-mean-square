@@ -547,3 +547,9 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 - 闭式：`S_{\rm even}^{\rm model}=X[\frac12+2\xi-\frac1\pi\sum_d w_d\{4\pi\xi d\}]`。
   数值：`\sum w_d\{4\pi\xi d\}=2.45235` → 153688（lim 153530，H=2000 模型 153277，实测 151643）。
 - 用户要求（重要）：**别把数值当主要工作，多上纸**；数值只用于"找恒等式 / 量松紧 / 证伪 / 定标度"。
+
+**22:44 追加（纸面）**：
+- `§5.4.36`：`\sum_{d\le D}g(d)\sim\frac1{2C_2}\log D`（由 `\lim sD(s)=(1-\frac12)\prod_{p>2}(1+\frac1{p-2})(1-\frac1p)=\frac1{2C_2}`），
+  故 `A(\xi)\sim2\pi\xi\log(1/\xi)`；LP `\iff A(\xi)=2\pi\xi(\log(1/\xi)-1)+o(\xi)`。
+- `§5.4.37`：**引理 37.1（无条件）** `A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`（分 `d\le D` / `d>D` 两段，初等）；
+  **定理 37.2（条件）** `(L1)\Rightarrow R=2\xi X\log(X\xi)(1+o)`。`CLAIMS` 记 Z20。`paper/note-sawtooth.md` 自足版。
