@@ -525,3 +525,11 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 - **设备掉线**：21:08 掉线、21:17 回来（`Relay.StreamReset` → 等 reconnect 后重跑）。
   `moments.py` 在 200k / 1M 上都不在 600 秒内跑完（超时被杀）——**别再指望它做大限**（旧的表只到 `10^5`）。
 - 时钟：21:03 起。
+
+
+**下一轮（第十五轮）计划**（按序做，第一条先动）：
+1. 读 v1 的 LWW / Quasi-RH 两条消息（`v2/MSG.md` 末），判断它给平均孪生素数 `(P)` 是否可用（`H=\log X`）——若否，写死。
+2. `docs/ROUTES.md` 的 ★ 还剩：A4（频域短区间）、D4（依赖 B5）、G5（函数域类比已读，结论=鸽笼差 `1/\log`）。
+   挑 A4：把 §5.4.8 的"几乎处处 `H=c\log N`（RH）"再压（`c>1` 的来源是主项 `cN\log N` vs 误差 `N\log(2N/H)`），
+   看能否用 §5.4.24 的无条件 DNS 上界换掉 RH。
+3. 若 1、2 都是墙：回 `docs/DISTANCE.md` §6，把"parity 新工具"的文献（Friedlander–Iwaniec switching；LWW determinant）读一遍，列可移植性。
