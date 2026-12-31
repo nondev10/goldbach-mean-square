@@ -1593,6 +1593,25 @@ eta A + 2 sum w B         = 6.2925e5   (= \tilde R(X,eta), 与 FFT 的 R 量级�
 
 
 
+### 5.4.27 **为什么这套方法只能给到 4**：单调性引子 `R(\xi)\le2\tilde R(2\xi)` 的常数是 `\min_{a>1}\frac{a^2}{a-1}=4`
+
+把 §5.4.24 的 (d) 步参数化：`R` 单调增 ⇒ 对任意 `a>1`
+
+```text
+R(\xi)\le\frac{1}{(a-1)\xi}\int_\xi^{a\xi}R\le\frac{1}{(a-1)\xi}\int_0^{a\xi}R=\frac{a}{a-1}\tilde R(a\xi),
+```
+
+而 `\tilde R(a\xi)\ge a\xi A`（`A=X\log X-2X+o(X)`）⇒ 这套"平均 + 单调"能给的最好常数是
+
+```text
+\frac{a}{a-1}\cdot a=\frac{a^2}{a-1}\ \longrightarrow\ \min_{a>1}=4\quad (a=2).
+```
+
+**结论**：`4` 不是筛法常数 `K` 的问题（那是另一个 2），而是**单调性换平均**这一步的固有损失；
+要 < 4 必须直接控 `(2/\pi)\sum_h\sin(2\pi\xi h)B(h)/h`（无绝对值的振荡和），那就是 LP 的渐近本身。
+**两次 2 的来源分开记：`4 = 2_{\rm mono}\times 2_{A}`：`\tilde R(\xi)\simeq\xi A`（只是真值的一半，因为真值里有 `B` 项的贡献），
+再乘单调性引子的 2 就是 4。** 详见 ATTACK-LOG §32。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
