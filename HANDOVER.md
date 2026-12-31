@@ -557,3 +557,9 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
   故 `A(\xi)\sim2\pi\xi\log(1/\xi)`；LP `\iff A(\xi)=2\pi\xi(\log(1/\xi)-1)+o(\xi)`。
 - `§5.4.37`：**引理 37.1（无条件）** `A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`（分 `d\le D` / `d>D` 两段，初等）；
   **定理 37.2（条件）** `(L1)\Rightarrow R=2\xi X\log(X\xi)(1+o)`。`CLAIMS` 记 Z20。`paper/note-sawtooth.md` 自足版。
+
+**2027-01-01 01:44（续，§5.4.39）**：
+- `c_1=\frac{\gamma+\log2}{2C_2}`（Euler 乘积 log 导数，`p>2` 的项相消，只剩 `p=2` 给 `\log2`）；数值 0.96216 vs 拟合 0.9613。
+- `\sum_{d>D}w_d=\xi(1+o(1))`（Abel）；`\mathrm{tail}=2\pi\xi\langle\{2\xi d\}\rangle`，数值 `\langle\{\}\rangle\approx0.4228=1-\gamma`
+  ⇒ `\kappa=\gamma+\langle\{\}\rangle\approx1`，`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，模型 `R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`。
+- 修正了此前把 `\kappa` 写成 1.049 的算术错（漏了 tail）。
