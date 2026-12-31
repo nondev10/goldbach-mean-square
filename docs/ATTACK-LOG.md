@@ -448,3 +448,11 @@ Chebyshev 因此只给 `CX/\lambda^2` 那一项，**推不出** “`h=\omega\log
 或者改走 `B(h)` 的**下界**（`\Lambda_2\ge0` 已用）——`T(h)` 的下界里 `-Xh^2` 的常数完全来自 `A=X\log X-2X`，那里没有 parity 问题。
 
 **（这一条不留"下一步"）**：下一步已在 §5.4.26 的 (a)(b) 里落实；常数 2 保持为未解，别重撞。
+
+
+**文献现状（2026-12-31 查）**：平均孪生素数 `\Psi(X,h)=\sum_{n\le X}\Lambda(n)\Lambda(n+h)=\mathfrak S(h)X+O(XL^{-A})`
+对**几乎所有** `h\le H` 无条件已知的范围是 `H\ge X^{1/3+\varepsilon}`（Mikawa；Perelli–Pintz），
+改到 `X^{8/33+\varepsilon}`（Matomäki–Radziwiłł–Tao）。
+**我们的 `(P)` 需要的是 `H=\log X` 量级（`w(h)` 的权重集中在 `h\lesssim 1/\eta\asymp\log X`）——比已知范围低 `X^{1/3}` 级。**
+⇒ `(P)` 不是"再努把力"，`H` 差着 `X^{1/3}`（引：Suzuki, *On prime vs. prime power pairs*, arXiv:1610.09084 的 Theorem A 综述；
+以及 *Correlations of almost primes* (Math. Proc. Camb. Phil. Soc. 2022) 的引言）。
