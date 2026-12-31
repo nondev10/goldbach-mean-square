@@ -1911,6 +1911,19 @@ R(X,\xi)\ =\ 2\xi X\log(X\xi)\,(1+o(1))            (\xi\to0,\ \log(1/\xi)=o(\log
 `2\xi A-X/2=2\xi X\log X-4\xi X+o(X)`，两式相加
 `R=2\xi X\log X-2\xi X-2\xi X\log(1/\xi)+o(X)=2\xi X\log(X\xi)-2\xi X+o(X)`. ∎
 
+**常数项也能算出来**（预言的 `\kappa`）。把引理 37.1 的证明再细一步：设 `\sum_{d\le D}g(d)=c\log D+c_1+o(1)`（`c=\frac1{2C_2}`），
+数值 `c_1=0.9613`（`D=10^5,10^6`：`0.9609,0.9617`）。则 `D=\lfloor1/(2\xi)\rfloor` 时
+
+```text
+A(\xi)=4\pi\xi C_2\big(c\log D+c_1\big)+O(\xi\log(1/\xi))
+      =2\pi\xi\Big[\log(1/\xi)+\kappa\Big]+O(\xi\log(1/\xi)),\qquad
+\kappa=\frac{4\pi C_2c_1-2\log 2}{2\pi}=1.049 .
+```
+
+**数值**：`(A(\xi)-2\pi\xi\log(1/\xi))/(2\pi\xi)` = 1.003 (0.001), 0.995 (0.002), 0.961 (0.005), 0.928 (0.01) —— 对上 `1.049`（小 `\xi` 处偏 5%）。
+⇒ **模型给 `R=2\xi X\log(X\xi)-(2+2\kappa)\xi X+o(\xi X)=2\xi X\log(X\xi)-4.1\,\xi X+o(\xi X)`**；
+LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（相对差 `O(1/\log X)`）。
+
 **这就是 LP 的渐近在 `(L1)` 下的完整证明**（常数 `-2\xi X` 是 `o(X)` 级的修正）；`(L1)` 反过来由 LP 推出（§5.4.36 的等价），
 所以 **`(L1)\iff` LP（在渐近意义下）**，都卡在 §5.4.33 的 `\sum E(h)^2=o(X^2)` 上。
 
