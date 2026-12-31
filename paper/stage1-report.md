@@ -1709,7 +1709,10 @@ S_{\rm odd}\ :=\ \frac2\pi\sum_{h\ \rm odd}\frac{\sin(2\pi\xi h)}h B(h)\ =\ \fra
 FFT 的 `R=4.7788\cdot10^6`，与 `2\xi A+S` 差 0.01%）；其中 `h=1` 项 `-6.23\cdot10^5`、奇数部分 `\to-5.0\cdot10^5`
 （`=-X/2`）、偶数部分 `+1.4\cdot10^5`。
 
-**读数**：`-X/2` 是严格的、恒等式给的"常数项"；难点全在 `S_{\rm even}`。**`S_{\rm even}` 的每个 `h` 都要 `\Lambda_2(h;X)` 的平均**
+**读数（含诚实标注）**：`-X/2` 是"常数项"；难点全在 `S_{\rm even}`。
+（严格说 `\sum_{\rm odd}\sin/h` 只是条件收敛：`\sum_{h\le H,\rm odd}\sin(2\pi\xi h)/h=\pi/4+O(1/H)`，
+逐项把 `B(h)` 换成 `-X` 要 `\sum_{\rm odd}\le H\frac{\sin}{h}(B(h)+X)=o(X)`；`h\le60` 时 `|B(\text{odd})+X|\le10^3`，
+但这要分部求和到 `H=X` 才算数，也属 (L1)。）**`S_{\rm even}` 的每个 `h` 都要 `\Lambda_2(h;X)` 的平均**
 ——与 §5.4.22 的勘误一致：还是要孪生素数那一层。
 
 ### 5.5 三张脸
