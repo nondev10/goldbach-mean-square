@@ -472,3 +472,27 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 - 数值：`X=10^5,\xi=1/\log X`：`R/(\xi X\log X)=1.21`；tent 恒等式 56965.9 vs 56960.4；`R/T=2.10`。
 - 文件：报告 §5.4.24、CLAIMS Z18、ATTACK-LOG §31、BOARD 第十二轮。
 - **下一步**：用 DNS 上界回改 §5.4.7–8 的几乎处处窗口推论；或试 Selberg **下界**筛补 LP 渐近的常数 2。
+
+
+---
+
+## 26. 2026-12-31 19:50–20:5x：**常数账本做实 + 奇数 `h` 补丁 + 常数 4 的实测**（§5.4.26）
+
+- 起点 19:50（用户：这一轮必须做满 60 分钟）。
+- **§5.4.26(a) 奇数 `h` 的真缺口**：`S(h)=0` 使逐点 `\Lambda_2\le KXS(h)` 变 `\Lambda_2\le0`（假）。
+  修补：`h` 奇 ⇒ `m`、`m+h` 一奇一偶 ⇒ 偶侧是 `2` 的幂 ⇒ `\Lambda_2(h;X)\ll(\log X)^2`；
+  且 `\sum_{h\ge1}w(h)\ll1` ⇒ 奇数部分总贡献 `O((\log X)^2)`。**正确的逐点式**：
+  `B(h)\le 4XS(h)+O(X)+O((\log X)^2)\mathbf 1_{2\nmid h}`。
+- **§5.4.26(c) 常数 4 松了 4 倍**：`\Lambda_2(h;X)/(XS(h))\in[0.991,1.003]`（`X=10^6`, `h=2..500`）。
+  真关系 `\Lambda_2=(1+o)XS` = 孪生素数；sieve 只给 4。
+- **§5.4.26(d) 跨 `X` 表**（`scripts/dns_scan.py`, `dns_scan2.py`）：
+  `R/(\xi X\log X)` 在 `\xi=1/\log X`：1.358(10⁶) → 1.412(1.6·10⁷) → 1.433(3.2·10⁷) → 1.459(6.4·10⁷)；
+  `2/\log X`: 1.427 → 1.513 → 1.532 → 1.551；`4/\log X`: 1.547 → 1.648 → 1.663 → 1.681。全「<< 4」，朝 2 爬。
+  `X=1.28\cdot10^8`（`L=2^{29}`）在本机内存里**跑挂了**（会话掉线，进程死）；`6.4\cdot10^7` 是内存红线（58 秒）。
+- **§5.4.26(e) 链子端到端**：`\sum w\Lambda_2/(X\sum wS)=0.9958`；`\eta A=8.5439e5`，`\sum wB=-1.1257e5`，`\eta A+2\sum wB=6.2925e5`（= `\tilde R`）。
+- **ATTACK-LOG §32**：常数 2 的死点被压成一行 `(P)`（平均 `\Lambda_2\le(1+\varepsilon)XS`）= 平均孪生素数 = parity；
+  三条试法（逐点 Selberg 4；Brun–Titchmarsh 2；`\sum_{h\le H}S(h)=H+O(\log H)` 只控 `S` 不控 `\Lambda_2` 的波动）都撞同一堵墙。
+- **文件**：报告 §5.4.26、`paper/note-DNS-upper.md`（加 round-13 addenda）、ATTACK-LOG §32、
+  `scripts/dns_scan.py`/`dns_scan2.py`/`chain_check.py`、CLAIMS Z19、BOARD 第十三轮。
+- **下一步（第一动作）**：在 `docs/ROUTES.md` 的 ★ 行里挑 B5（LP 的 `R` 路）——把 `(P)` 换成"`\Lambda_2` 的二阶矩平均"试试
+  （若 `\sum w\Lambda_2^2` 有下界筛可用，Cauchy–Schwarz 可能把常数 4 压到 `2\sqrt2`）。
