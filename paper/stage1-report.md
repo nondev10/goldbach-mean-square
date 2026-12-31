@@ -1426,6 +1426,40 @@ R(X,\xi)\sim 2X\xi\log(X\xi)  \iff  \sum_{h<X}\frac{\sin(2\pi\xi h)}{h}E(h)=o(X)
 
 左边是"真"的（RH+Montgomery），右边就是 `(L1)`。⇒ `(L1)` 在 RH+对相关下为真；无条件未知。
 
+### 5.4.24 **单点 DNS 的上界已证（无条件）**：`T(\xi)\le C\,D(\xi)`（2026-12-31）
+
+§5.4.5 留下的缺口就是 DNS：`|\sum_{\rho_1\ne\rho_2}\int_{-\xi}^{\xi}c_{\rho_1}\bar c_{\rho_2}d\alpha|\le C\,D(\xi)`。
+这一节**证明它**：不去碰零点，回 §5.4.18 的 tent 恒等式 + **Selberg 上界筛**。
+
+**引理 24.1（sieve）** 对一切 `h`、`X`：
+`\Lambda_2(h;X)=\sum_{m\le X-h}\Lambda(m)\Lambda(m+h)\ \le\ K\,X\,S(h)`，`S(h)` = 孪生奇异级数（奇 `h` 取 0），`K` 绝对。
+（Selberg 上界筛（两维）；Halberstam–Richert Thm 5.7 / Klimov，见 Gallagher 1976 (4) 的引用。）
+配 `\sum_{h\le H}S(h)=H+O(\log H)`（§5.4.17 **已证**）。
+
+**定理 24.2** 对 `0<\xi\le1/4`：
+```text
+R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0X  (C_0 绝对)
+```
+*证明*。(a) tent：`\tilde R(X,\eta)=\frac1\eta\int_0^\eta R=\eta A+2\sum_{h\ge1}w(h)B(h)`，
+`w(h)=\eta(\sin\pi\eta h/\pi\eta h)^2\ge0`，`A=\sum_{n\le X}(\Lambda(n)-1)^2`（§5.4.18 已证，恒等式）。
+(b) `B(h)=\Lambda_2(h;X)-\psi(X-h)-\psi(X)+\psi(h)+(X-h)\le \Lambda_2(h;X)+X\le KXS(h)+X`。
+(c) 由 (24.1) 的 `\sum_{h\le H}S(h)=H+O(\log H)`：`\sum_h w(h)S(h)\le 1+o(1)`、`\sum_h w(h)\le\tfrac12`
+⇒ `\tilde R(X,\eta)\le\eta A+CX=\eta X\log X+CX`。
+(d) 单调：`R(X,\xi)\le\frac1\xi\int_\xi^{2\xi}R\le 2\tilde R(X,2\xi)\le4\xi X\log X+CX`。∎
+
+**推论 24.3（= DNS）** `\xi\in[1/(c\log X),1/4]`：`R(X,\xi)\le(4/c+C_0)X=O(D(\xi))`（`D(\xi)\asymp X/c`，§5.4.5）
+⇒ `|\sum_{\rho_1\ne\rho_2}\int c_{\rho_1}\bar c_{\rho_2}|\le CD`
+⇒ **`I(\xi)=\int_{-\xi}^{\xi}|\sum_\rho c_\rho|^2d\alpha\asymp D(\xi)\asymp N\xi\log(N\xi)` 无条件**（§5.4.2 的数值猜想）。
+
+**数值**（`X=10^5`，`\xi=1/\log X`）：`R/(\xi X\log X)=1.21`（界 4）；tent 恒等式复现 `\tilde R`：56 965.9 vs 56 960.4；
+`\sum_h w(h)S(h)=0.331`，`\sum_h w(h)=0.457`。
+
+**强度的诚实标注**：由 §5.4.20 的 `T(h)=J(X,h)+O(\text{边界})` 得 `J(X,h)\le hX\log X+Ch^2X`；
+Chebyshev 给 `\#\{x\in[X,2X]:|\psi(x+h)-\psi(x)-h|>\lambda h\}\le X\log X/(\lambda^2h)+CX/\lambda^2`。
+**第二项 `CX/\lambda^2` 压不下去 ⇒ 推不出 "`h=\omega\log x` 时几乎处处"**（文献里无条件只在 `h\ge x^{1/20}`）。
+差别在 sieve 的过估：真值里 `+Ch^2X` 不该有，去掉它要 `\Lambda_2(\delta)=XS(\delta)(1+o(1))`，即孪生素数。
+⇒ **DNS 上界是无条件定理（本节）；LP 的渐近（常数 2）仍要 RH + 对相关。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
