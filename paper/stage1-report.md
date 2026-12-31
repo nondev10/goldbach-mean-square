@@ -1521,6 +1521,43 @@ hX\log X - Xh^2 - o(Xh^2)  \le  T(h)  \le  hX\log X + (K-2)Xh^2 + o(Xh^2)   (K=4
 
 都在区间内 ✓（`h\ge20` 下界已平凡）。
 
+### 5.4.26 **§5.4.24 的两处补丁（奇数 `h`、`\sum wS`）+ 常数 `K=4` 的实测（2026-12-31，第十三轮）**
+
+**(a) 奇数 `h` 是真缺口。** `S(h)=0`（`h` 奇）时逐点不等式 `\Lambda_2(h;X)\le KXS(h)` 变成 `\Lambda_2\le0` —— 假的，
+所以 §5.4.24 的"逐点"必须写成带例外项的形式。修补：`h` 奇时 `m` 与 `m+h` 一奇一偶，偶数那侧只能是 `2` 的幂：
+
+```text
+\Lambda_2(h;X)=\sum_{m\le X-h}\Lambda(m)\Lambda(m+h)
+            =\sum_{2^a\le X}\log 2\cdot\Lambda(2^a\pm h)
+            \le (\log 2)(\log X)\lceil\log_2 X\rceil \ll(\log X)^2 .
+```
+
+又 `\sum_{h\ge1}w(h)=\eta\sum_{h\ge1}\mathrm{sinc}^2(\pi\eta h)\ll1`（`\eta\le1/2`），故奇数部分对 `\tilde R` 的总贡献是
+`O((\log X)^2)`，相对主项 `\eta X\log X` 可忽略。**正确的逐点上界**：
+
+```text
+B(h)\le 4X S(h)+O(X)+O((\log X)^2)\mathbf 1_{2\nmid h},\qquad
+\tilde R(X,\eta)\le \eta X\log X+C_0X .
+```
+
+**(b) `\sum_{h}w(h)S(h)\le(1+o(1))\sum_h w(h)` 的来源**：只用 §5.4.17 已证的 `\sum_{h\le H}S(h)=H+O(\log H)`，分部求和（`w` 非负、单调递减、`w(0)=\eta`）。
+
+**(c) 常数 4 松了 4 倍 —— 实测。** `X=10^6`，逐点算 `\Lambda_2(h;X)/(XS(h))`：
+
+| `h` | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 30 | 60 | 100 | 120 | 210 | 420 | 500 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `\Lambda_2/(XS)` | 0.994 | 0.991 | 0.996 | 1.002 | 0.998 | 0.997 | 0.999 | 1.002 | 1.003 | 0.997 | 0.996 | 1.002 | 0.996 | 0.997 | 1.000 |
+
+（`S(h)=2C_2\prod_{p\mid h,p>2}\frac{p-1}{p-2}`，`C_2=0.6601618`。）**比值在 1 附近，不是 4**：
+真实的是 `\Lambda_2(h;X)=(1+o(1))XS(h)`（这就是孪生素数猜想的内容），而 sieve 只给 4 倍。
+所以 §5.4.24 的常数 4 是**筛法的过估**；要把 `R\le 4\xi X\log X` 变成 `R\le(1+\varepsilon)\xi X\log X`，
+需要的正是"平均上 `\Lambda_2\le(1+\varepsilon)XS(h)`"—— parity barrier 的精确形式（见 §5.4.25 与 ATTACK-LOG §32）。
+
+**(d) 常数 4 与 Brun–Titchmarsh 的 2。** 用 `\sum_{\delta<h}\Lambda_2(\delta;X)=\sum_{m\le X}\Lambda(m)(\psi(m+h)-\psi(m))`
+配 Brun–Titchmarsh 逐 `m`（`\le2h(1+o)`）给 `\le 2hX`，比 Selberg 逐点（`\le4Xh`）好 2 倍；
+代入 `T(h)` 的账本给出 `T(h)\le hX\log X+2Xh^2` —— 与 §5.4.25 表的 `2Xh^2` 一致（那里 `K=4`，`K-2=2`）。
+**两种上界我们都用；常数 2 的"2"就是筛法能拿到的天花板。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
