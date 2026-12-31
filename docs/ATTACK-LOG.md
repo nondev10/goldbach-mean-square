@@ -412,3 +412,39 @@ Chebyshev 因此只给 `CX/\lambda^2` 那一项，**推不出** “`h=\omega\log
 去掉 `h^2X` 需要 `\Lambda_2(\delta)=XS(\delta)(1+o(1))` = 孪生素数。**LP 的渐近（常数 2）仍要 RH+对相关。**
 
 **下一步**：用 DNS 上界回改 §5.4.7–8 的推论；或找 LP 渐近的“常数 2”能否用 Selberg 下界筛补。
+
+## 32. 2026-12-31 19:5x —— 攻"常数 2"：把障碍压成一句话（parity）
+
+**目标**：把 §5.4.24 的 `R(X,\xi)\le 4\xi X\log X` 做到 `\le(1+\varepsilon)\xi X\log X`（LP 的真常数 2）。
+
+**算术**：`\tilde R=\eta A+2\sum_h w(h)B(h)`，`\sum_h w(h)S(h)\le(1+o)\sum_h w(h)` ⇒ 需要的唯一输入是
+
+```text
+   (P)   \sum_h w(h)\,\Lambda_2(h;X)\ \le\ (1+\varepsilon)\,X\sum_h w(h)S(h)
+```
+
+（`w(h)=\eta\,\mathrm{sinc}^2(\pi\eta h)\ge0` 任意，特别地取 `\eta\asymp1/\log X`）。数值上 `(P)` 是**等式**：
+
+```text
+   X=10^6, h=2..500:   \Lambda_2(h;X)/(X S(h)) \in [0.991,\ 1.003]     (§5.4.26 表)
+```
+
+**三条试法都撞在同一堵墙**：
+
+1. **逐点 Selberg 上界筛** `\Lambda_2(h;X)\le KXS(h)`：`K=4`（两维，Klimov；Halberstam–Richert Thm 5.7）。
+   代入 `(P)` 给 `4`，不是 `1+\varepsilon`。取平均**不改善**（逐点成立的界平均后仍是 4）。
+2. **Brun–Titchmarsh 逐 `m`**：`\sum_{\delta<h}\Lambda_2=\sum_{m\le X}\Lambda(m)(\psi(m+h)-\psi(m))\le2hX`。
+   给的是"平均常数 2" —— `(P)` 的右侧是 `X\sum wS\approx Xh/2`，所以这仍然是 4 倍。
+3. **用平均 `\sum_{h\le H}S(h)=H+O(\log H)`（§5.4.17 已证）**：它只控 `S` 的和，不控 `\Lambda_2` 的波动；
+   `\Lambda_2` 相对 `XS` 的偏差 `E(h)=\Lambda_2(h;X)-XS(h)` 无符号地乱跳（§5.4.20 已见），需要 `\sum_{h<H}|E(h)|\ll XH\log^{-C}X`，
+   `H=\log^A X` 时已推出孪生素数（§5.4.22 的勘误）。
+
+**死点（定量）**：`(P)` 的左边除以右边是真值 `1+o(1)`；任何**纯筛法**上界对 `\Lambda_2` 给出的常数 `\ge2/(1-\delta)`，
+因为筛法不能区分"`n` 与 `n+h` 都被 `\ge2` 个素因子整除"与"都是素数"（parity）。
+突破 parity 需要 Friedlander–Iwaniec 型的 switching，它只对特殊序列（`a^2+b^4` 之类）可用，对 `\Lambda_2` 无版本。
+**结论：本文拿到的 4 是"无条件"能达到的量级上限；常数 2 等价于平均孪生素数，仍开。**
+
+**次优目标（下一步可做的）**：把 `4` 降到 `K` 的文献最优值（若 Klimov/Halberstam–Richert 的最优是 `4`，则已最优）；
+或者改走 `B(h)` 的**下界**（`\Lambda_2\ge0` 已用）——`T(h)` 的下界里 `-Xh^2` 的常数完全来自 `A=X\log X-2X`，那里没有 parity 问题。
+
+**（这一条不留"下一步"）**：下一步已在 §5.4.26 的 (a)(b) 里落实；常数 2 保持为未解，别重撞。
