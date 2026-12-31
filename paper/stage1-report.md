@@ -1881,6 +1881,10 @@ R(X,\xi)\ \approx\ 2\xi X\log X-2\xi X-\frac X\pi\sum_{d\ \rm odd\ sqfree}w_d\,\
 `\lim_{s\to0^+}sD(s)=\lim\frac{D(s)}{\zeta(1+s)}=\underbrace{(1-\tfrac12)}_{\zeta\ 的\ p=2\ 因子}\prod_{p>2}\Big(1+\frac1{p-2}\Big)\Big(1-\frac1p\Big)`
 `=\frac12\prod_{p>2}\frac{(p-1)^2}{(p-1)^2-1}=\frac{1}{2C_2}\approx0.7574`。由 Tauber 定理（`g\ge0`）`\sum_{d\le D}g(d)\sim c\log D`，`c=\frac1{2C_2}` ✓（和数值 `0.7574` 对上）。
 
+**渐近的适用域（数值提醒）**：`X=10^6` 时 `R/(2\xi X\log(X\xi))` 在 `\xi=0.01,0.005,0.001` 是
+0.784、0.776、0.745——**LP 的渐近在这么小的 `\xi` 上还不准**（它应理解为 `\xi` fixed、`X\to\infty`）。
+而闭式 `2\xi X\log X-2\xi X-(X/\pi)A(\xi)` 同参数给 9812 对 FFT 的 10291（差 5%，来自 `A` 的截断 `H`）。**把"等价"当渐近读，不要当恒等式。**
+
 **余下的文字**：`A(\xi)` 的首项 `2\pi\xi\log(1/\xi)` 是**已证**的（上面两步 + `A` 的拆段 `d\lesssim1/\xi`），
 差的是 `O(\xi)`：`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi)` 与"常数恰为 `-2\pi\xi`"——**这才是 LP 的内容**（它审定 `R` 的 `O(\xi X)` 级项）。
 
