@@ -1459,6 +1459,7 @@ R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0
 
 **数值**（`X=10^5`，`\xi=1/\log X`）：`R/(\xi X\log X)=1.21`（界 4）；tent 恒等式复现 `\tilde R`：56 965.9 vs 56 960.4；
 （`R` 与 §5.4.5 的 `T` 差一个常数倍：`N=2\cdot10^4,\xi=0.1` 时 `R=22637`、`T=10755`，比 2.10——所以 `R\le CD` 直接给 `T\le CD`。）
+**双侧数值**（`\xi=1/\log X`，峰）：`R/(\xi X\log X)` = 1.199 (`X=2\cdot10^4`)、1.206 (`10^5`)、1.358 (`10^6`)，都在 `[1,4]` 内 ✓。
 `\sum_h w(h)S(h)=0.331`，`\sum_h w(h)=0.457`。
 
 **顺带的下界**：`R` 单调 ⇒ `R(\xi)\ge\tilde R(\xi)=\xi A+2\sum_h w(h)B(h)\ge \xi A-2X=\xi X\log X-O(X)`
