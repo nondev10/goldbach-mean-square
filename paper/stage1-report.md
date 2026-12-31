@@ -1762,7 +1762,15 @@ Cauchy–Schwarz：`|\sum a_hE(h)|\le(\sum a_h^2)^{1/2}(\sum_{h\le H}E(h)^2)^{1/
 | `10^5` | 2190.8 | `2.40\cdot10^8` | 3641 | 754 |
 | `10^6` | 8784.8 | `3.86\cdot10^9` | 13816 | 5239 |
 
-⇒ `\mathrm{rms}(E)\asymp\sqrt X\log X`（真值），`\sum E^2\asymp H X\log^2X`：
+⇒ `\mathrm{rms}(E)` 的标度（`H=200`，每行 100 个偶数 `h`）：
+
+| `X` | `10^5` | `10^6` | `10^7` |
+|---|---|---|---|
+| rms `E` | 2046 | 8519 | 34816 |
+| `\mathrm{rms}/\sqrt X` | 6.47 | 8.52 | 11.01 |
+| `\mathrm{rms}/(\sqrt X\log^{3/2}X)` | 0.166 | 0.168 | 0.168 |
+
+**`\mathrm{rms}(E)\approx0.168\sqrt X(\log X)^{3/2}`**（三次 `X` 都到 1%），`\sum E^2\asymp H X\log^3X`：
 `X=10^6` 时 Cauchy–Schwarz 的上界是 `0.375\cdot6.2\cdot10^4=2.3\cdot10^4=0.023X` —— **远小于 `X`，方向完全对**。
 
 **能证的**：`E(h)\le4XS(h)`（筛）⇒ `\sum E^2\le16X^2\sum S(h)^2\asymp16X^2H` —— 比需要的 `o(X^2)` 大一个 `H` 因子，**不够**。
