@@ -1876,7 +1876,13 @@ R(X,\xi)\ \approx\ 2\xi X\log X-2\xi X-\frac X\pi\sum_{d\ \rm odd\ sqfree}w_d\,\
    LP  ⟺  A(\xi)=2\pi\xi\log(1/\xi)+O(\xi) 且二阶系数恰为 -2\pi\xi.
 ```
 
-首项已由初等渐近解释；常数 `-1` 是真正的困难（它审定 `R` 的 `O(\xi X)` 级项）。**这一步就是 LP = Montgomery 对相关的那个位置。**
+**常数 `c=\frac1{2C_2}` 的推导**（把上一段的口算补成纸面）。`D(s)=\sum_d g(d)d^{-s}=\prod_{p>2}(1+\frac1{(p-2)p^s})`。
+`s\to0^+` 时 `D(s)` 单调发散，和 `\zeta(1+s)\sim1/s` 比：
+`\lim_{s\to0^+}sD(s)=\lim\frac{D(s)}{\zeta(1+s)}=\underbrace{(1-\tfrac12)}_{\zeta\ 的\ p=2\ 因子}\prod_{p>2}\Big(1+\frac1{p-2}\Big)\Big(1-\frac1p\Big)`
+`=\frac12\prod_{p>2}\frac{(p-1)^2}{(p-1)^2-1}=\frac{1}{2C_2}\approx0.7574`。由 Tauber 定理（`g\ge0`）`\sum_{d\le D}g(d)\sim c\log D`，`c=\frac1{2C_2}` ✓（和数值 `0.7574` 对上）。
+
+**余下的文字**：`A(\xi)` 的首项 `2\pi\xi\log(1/\xi)` 是**已证**的（上面两步 + `A` 的拆段 `d\lesssim1/\xi`），
+差的是 `O(\xi)`：`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi)` 与"常数恰为 `-2\pi\xi`"——**这才是 LP 的内容**（它审定 `R` 的 `O(\xi X)` 级项）。
 
 ### 5.5 三张脸
 
