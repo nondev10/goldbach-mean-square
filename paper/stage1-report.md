@@ -1444,6 +1444,7 @@ R(X,\xi)\sim 2X\xi\log(X\xi)  \iff  \sum_{h<X}\frac{\sin(2\pi\xi h)}{h}E(h)=o(X)
 **引理 24.1（sieve）** 对一切 `h`、`X`：
 `\Lambda_2(h;X)=\sum_{m\le X-h}\Lambda(m)\Lambda(m+h)\ \le\ K\,X\,S(h)`，`S(h)` = 孪生奇异级数（奇 `h` 取 0），`K` 绝对。
 （Selberg 上界筛（两维）；Halberstam–Richert Thm 5.7 / Klimov，见 Gallagher 1976 (4) 的引用。）
+**奇数 `h` 例外**：`S(h)=0` 使右端为 0，此式对 `h` 奇不成立——改取 `\Lambda_2(h;X)\ll(\log X)^2`（§5.4.26(a)），见下。
 配 `\sum_{h\le H}S(h)=H+O(\log H)`（§5.4.17 **已证**）。
 
 **定理 24.2** 对 `0<\xi\le1/4`：
