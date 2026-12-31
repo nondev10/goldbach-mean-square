@@ -494,5 +494,5 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
   三条试法（逐点 Selberg 4；Brun–Titchmarsh 2；`\sum_{h\le H}S(h)=H+O(\log H)` 只控 `S` 不控 `\Lambda_2` 的波动）都撞同一堵墙。
 - **文件**：报告 §5.4.26、`paper/note-DNS-upper.md`（加 round-13 addenda）、ATTACK-LOG §32、
   `scripts/dns_scan.py`/`dns_scan2.py`/`chain_check.py`、CLAIMS Z19、BOARD 第十三轮。
-- **下一步（第一动作）**：在 `docs/ROUTES.md` 的 ★ 行里挑 B5（LP 的 `R` 路）——把 `(P)` 换成"`\Lambda_2` 的二阶矩平均"试试
-  （若 `\sum w\Lambda_2^2` 有下界筛可用，Cauchy–Schwarz 可能把常数 4 压到 `2\sqrt2`）。
+- **下一步（第一动作）**：查文献里 `\Lambda_2` 的**平均**上界常数能不能 < 4（Selberg 两维最优已是 4？若文献有 3.x 就把 4 换掉再重算 §5.4.25 的 `K-2`）；
+  若没有，`(P)` 这条就写死为 parity。**不要把 Cauchy–Schwarz 当出路**：它要 `\sum w\Lambda_2^2` 的**上**界（四阶矩），我们没有。
