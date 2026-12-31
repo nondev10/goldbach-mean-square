@@ -907,6 +907,12 @@ Montgomery–Vaughan/Hilbert 给的是同一个形状 `∫_X^{X+Y}|Σ b_ρ N^{�
   **真阈值应当是 `ξ ≥ 1/(c log X)`**；`(L2)` 已证（§5.4.17），`(L1)` 只在 `X^{1/2}<h≤X` 段无现成定理（§5.4.17）。
 - 加 tent 核（`h^{-2}` 尾）后该段被压死 ⇒ **平滑版在 `ξ=1/(c log X)` 上只需经典无条件定理**（§5.4.18–19）。
 
+**19:32 更新（2026-12-31，§5.4.24）—— DNS 的**上界**已证（无条件）**：
+
+`R(X,\xi)\le4\xi X\log X+C_0X`（tent 恒等式 + Selberg 上界筛 + `\sum S(h)=H+O(\log H)` + 单调性）
+⇒ `\xi\in[1/(c\log X),1/4]` 上 `T(\xi)\le CD(\xi)`，**`I(\xi)\asymp N\xi\log(N\xi)` 无条件**。
+没拿到的是"常数 2"：`J\le hX\log X+Ch^2X` 里的 `h^2X` 是 sieve 过估；去掉要孪生素数。
+
 ### 5.4.10 **单点 DNS 有一个名字，而且它是 Montgomery 对相关猜想**
 
 查文献时发现：我们的 `T(ξ) = ∫_{−ξ}^{ξ}|S̃(α) − 1/z + …|²dα` 与 **Languasco–Perelli (2000)** 的
@@ -1454,6 +1460,11 @@ R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0
 **数值**（`X=10^5`，`\xi=1/\log X`）：`R/(\xi X\log X)=1.21`（界 4）；tent 恒等式复现 `\tilde R`：56 965.9 vs 56 960.4；
 （`R` 与 §5.4.5 的 `T` 差一个常数倍：`N=2\cdot10^4,\xi=0.1` 时 `R=22637`、`T=10755`，比 2.10——所以 `R\le CD` 直接给 `T\le CD`。）
 `\sum_h w(h)S(h)=0.331`，`\sum_h w(h)=0.457`。
+
+**顺带的下界**：`R` 单调 ⇒ `R(\xi)\ge\tilde R(\xi)=\xi A+2\sum_h w(h)B(h)\ge \xi A-2X=\xi X\log X-O(X)`
+（用 `B(h)\ge -X-O(\dots)`）⇒ **`\xi X\log X-CX\le R(X,\xi)\le4\xi X\log X+C'X` 两边夹**，
+即 `\xi=1/(c\log X)`（`c` 小于某个绝对常数）时 `R\asymp X/c\asymp D(\xi)`：**双侧 `\asymp` 拿到了；
+缺的是常数（LP 猜 `2`，我们只有 `[1,4]` 区间）**。
 
 **强度的诚实标注**：由 §5.4.20 的 `T(h)=J(X,h)+O(\text{边界})` 得 `J(X,h)\le hX\log X+Ch^2X`；
 Chebyshev 给 `\#\{x\in[X,2X]:|\psi(x+h)-\psi(x)-h|>\lambda h\}\le X\log X/(\lambda^2h)+CX/\lambda^2`。
