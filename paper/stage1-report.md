@@ -1452,6 +1452,7 @@ R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0
 ⇒ **`I(\xi)=\int_{-\xi}^{\xi}|\sum_\rho c_\rho|^2d\alpha\asymp D(\xi)\asymp N\xi\log(N\xi)` 无条件**（§5.4.2 的数值猜想）。
 
 **数值**（`X=10^5`，`\xi=1/\log X`）：`R/(\xi X\log X)=1.21`（界 4）；tent 恒等式复现 `\tilde R`：56 965.9 vs 56 960.4；
+（`R` 与 §5.4.5 的 `T` 差一个常数倍：`N=2\cdot10^4,\xi=0.1` 时 `R=22637`、`T=10755`，比 2.10——所以 `R\le CD` 直接给 `T\le CD`。）
 `\sum_h w(h)S(h)=0.331`，`\sum_h w(h)=0.457`。
 
 **强度的诚实标注**：由 §5.4.20 的 `T(h)=J(X,h)+O(\text{边界})` 得 `J(X,h)\le hX\log X+Ch^2X`；
