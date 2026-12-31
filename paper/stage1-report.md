@@ -1474,6 +1474,10 @@ R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0
 | `R/(\xi X\log X)` | 1.297 | 1.358 | 1.427 | 1.622 |
 
 全在 `[1,4]`；`R/(\xi X\log X)` 随 `\xi` 缓升（1.3→1.6），和常数界一致。
+
+**常数的显式**：`\sum_h w(h)S(h)\le\frac{1+o(1)}2`（由 `\sum_{h\le H}S(h)=H+O(\log H)` + 分部求和）、`\sum_h w(h)\le\frac12`，
+故 `\tilde R\le\eta A+[4X\cdot\frac12+X\cdot\frac12]\cdot2=\eta A+5X`，`R(\xi)\le2\tilde R(2\xi)\le4\xi A+10X`
+⇒ **`C_0=10+o(1)` 可取**（`\xi\le1/4`）。
 （再往大：`\xi=0.45,0.49` 给 1.594、1.575；`\xi=1/2` 时 `R=A=0.854X\log X` 而 `\xi X\log X=0.5X\log X` →
 比 1.71，仍 `\le4` ✓。）
 `\sum_h w(h)S(h)=0.331`，`\sum_h w(h)=0.457`。
