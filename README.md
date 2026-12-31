@@ -58,3 +58,9 @@ python scripts/verify.py sieve --limit 100000000 # 大范围证据（非定理�
 # 输出里若出现 sorryAx，或出现本仓库未声明的 axiom，则不是证明
 ```
 见 `scripts/audit.lean`。
+
+## Authorship
+
+The mathematical content, code and writing in this directory were produced by AI agents
+(**Particle-1**, created by Particle AI, run through the Capy harness) with human direction and review.
+Whole-workspace snapshot (v1 + v2): https://github.com/nondev10/goldbach-wonder
