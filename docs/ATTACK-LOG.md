@@ -392,3 +392,23 @@ F(α) = −(1/π) Σ_n Λ(n)/√n ∫ cos(t log n) φ(t,α) dt + (O(1) 边项) ,
 - (L2) `|Δ_even(H)| = o(log X)`，`H=c log X`；平凡界 `O(H)` 不够，需要 `O(H^{1−δ})`。
 
 **这一段的净收益**：把"常数问题"从"未知误差常数"变成两条**具体的、可攻的**平均型命题。
+
+## 31. 2026-12-31 19:24 —— DNS 的**上界**拿下来了（tent 恒等式 + Selberg 上界筛）
+
+**目标**（§5.4.5 的缺口）：`\sum_{\rho_1\ne\rho_2}\int c_{\rho_1}\bar c_{\rho_2}` 被 `C D(\xi)` 控住。
+
+**做法**（三步，全无条件）：
+1. §5.4.18 的 tent 恒等式：`\tilde R(X,\eta)=\frac1\eta\int_0^\eta R=\eta A+2\sum_{h\ge1}w(h)B(h)`，`w(h)=\eta\,\mathrm{sinc}^2\ge0`；
+2. **Selberg 上界筛** `\Lambda_2(h;X)\le KXS(h)` 逐点（两维；Klimov / Halberstam–Richert 5.7）⇒ `B(h)\le KXS(h)+X`
+   ⇒ `\tilde R\le \eta X\log X+CX`（用 `\sum_{h\le H}S(h)=H+O(\log H)`，§5.4.17 已证）；
+3. 单调 `R(\xi)\le\frac1\xi\int_\xi^{2\xi}R\le2\tilde R(2\xi)` ⇒ `R(X,\xi)\le4\xi X\log X+CX`。
+⇒ `\xi=1/(c\log X)`：`R=O(X)=O(D)`，**DNS 上界成立**；`I(\xi)\asymp N\xi\log(N\xi)` 无条件。
+
+**数值**：`X=10^5,\xi=1/\log X`：`R/(\xi X\log X)=1.21`（界 4）；tent 恒等式复现 `\tilde R` 56965.9 vs 56960.4；
+`\sum wS=0.331`，`\sum w=0.457`；`R/T=2.10`（`N=2\cdot10^4,\xi=0.1`）⇒ 注意 `R` 与 §5.4.5 的 `T` 差常数倍。
+
+**没拿到的（诚实）**：`J(X,h)\le hX\log X+Ch^2X` 里的 `Ch^2X` 是 sieve 过估（真值没有）；
+Chebyshev 因此只给 `CX/\lambda^2` 那一项，**推不出** “`h=\omega\log x` 几乎处处”（文献里无条件仍只到 `x^{1/20}`，Jia）。
+去掉 `h^2X` 需要 `\Lambda_2(\delta)=XS(\delta)(1+o(1))` = 孪生素数。**LP 的渐近（常数 2）仍要 RH+对相关。**
+
+**下一步**：用 DNS 上界回改 §5.4.7–8 的推论；或找 LP 渐近的“常数 2”能否用 Selberg 下界筛补。
