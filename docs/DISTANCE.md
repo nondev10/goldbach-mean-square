@@ -107,3 +107,22 @@
    —— 但这条看起来和 1 一样硬。
 3. `Quasi-RH` 路线（v1 的 LWW/Quasi-RH）：条件是未证注记，但提供了"绕过 parity"的新筛权。**我们与 v1 的分工：
    我们走 DNS/圆法统计一侧（本文），v1 走 `μ` 的双线性一侧（`v1/`）。**
+
+---
+
+## 7. 函数域类比（ROUTES G5）—— 为什么那里能证
+
+`F_q[t]` 里的 Goldbach：每个首一 `H`（`deg H = h`，`q` 相对 `h` 足够大）是两不可约多项式之和
+（Hayes 1963/1965；更早的定理 1 的证法一句话）。**证法是一行鸽笼**：
+
+```text
+# {deg h+1 的不可约} = q^{h+1}/(h+1) + O(q^{(h+1)/2})
+# 模 H 的剩余类数     = Φ(H) < q^{h}
+⇒ 某个剩余类里有两个不可约 P, Q ⇒ 取 a ∈ F_q 使 aP + (−a)Q = H.
+```
+
+**与 ℤ 的差别在同一行**：素数计数 `π(x) ≍ x/log x` 比"模 x 的剩余类数"少了 `log x` 倍——
+鸽笼恰恰差着这一个 `log`。**在函数域里 `q^{h+1}/h` 与 `q^h` 差的是 `q/h`（指数级余量），在 ℤ 里差的是 `1/log`。**
+⇒ 这就是"parity barrier"的另一个面：**不是技术问题，是计数余量的符号**。
+（来源：Hayes, *A polynomial analog of the Goldbach conjecture*, Bull. AMS 1963 的 Theorem 1 与其证明；
+*Representing an element in F_q[t] as the sum of two irreducibles*, arXiv:0809.4381 引言的综述。）
