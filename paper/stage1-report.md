@@ -1920,11 +1920,17 @@ R(X,\xi)\ =\ 2\xi X\log(X\xi)\,(1+o(1))            (\xi\to0,\ \log(1/\xi)=o(\log
 ```text
 A(\xi)=4\pi\xi C_2\big(c\log D+c_1\big)+O(\xi\log(1/\xi))
       =2\pi\xi\Big[\log(1/\xi)+\kappa\Big]+O(\xi\log(1/\xi)),\qquad
-\kappa=\frac{4\pi C_2c_1-2\log 2}{2\pi}=1.049 .
+\kappa=\frac{4\pi C_2c_1-2\pi\log 2+\mathrm{tail}}{2\pi},\qquad
+\mathrm{tail}:=\sum_{d>D}w_d\{4\pi\xi d\}=O(\xi) .
 ```
 
 **数值**：`(A(\xi)-2\pi\xi\log(1/\xi))/(2\pi\xi)` = 1.003 (0.001), 0.995 (0.002), 0.961 (0.005), 0.928 (0.01) —— 对上 `1.049`（小 `\xi` 处偏 5%）。
-⇒ **模型给 `R=2\xi X\log(X\xi)-(2+2\kappa)\xi X+o(\xi X)=2\xi X\log(X\xi)-4.1\,\xi X+o(\xi X)`**；
+**数值修正（2027-01-01）**：上面漏了 tail，且 `(4\pi C_2c_1-2\log2)/(2\pi)` 该是 `2C_2c_1-\log2=1.269-0.693=0.576`。
+`\xi=0.001`：`D=500`，head 实测 `0.0471`（理论 `2\pi\xi\log D+4\pi\xi C_2c_1=0.0470` ✓），tail 实测 `0.0026`
+（tail 质量 `0.00099`，平均 `\{4\pi\xi d\}\approx2.6`）⇒ `\kappa_{\rm meas}=0.576+0.414=0.990`（直接量 `0.995`）。
+**tail 的平均不是 `\pi`（`2.6` 而非 `3.14`）——也是算术量。**
+
+⇒ **模型给 `R=2\xi X\log(X\xi)-(2+2\kappa)\xi X+o(\xi X)`，`\kappa\approx0.99`，即 `R=2\xi X\log(X\xi)-3.98\,\xi X+o(\xi X)`**；
 LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（相对差 `O(1/\log X)`）。
 
 **这就是 LP 的渐近在 `(L1)` 下的完整证明**（常数 `-2\xi X` 是 `o(X)` 级的修正）；`(L1)` 反过来由 LP 推出（§5.4.36 的等价），
@@ -1933,7 +1939,7 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 ### 5.4.38 第十五轮（2026-12-31 22:38–23:4x，纸面）净结算
 
 - **闭式**：`R\approx 2\xi X\log X-2\xi X-\frac X\pi A(\xi)`，`A(\xi)=\sum_d w_d\{4\pi\xi d\}`，`w_d=C_2g(d)/d`（`\sum w_d=1`）（§5.4.35）。
-- **引理 37.1（无条件）** `A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`；常数项 `\kappa=1.049` 可算（§5.4.37）。
+- **引理 37.1（无条件）** `A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`；常数项见 §5.4.37 的修正（`\kappa\approx0.99`）。
 - **定理 37.2（条件）** `(L1)\Rightarrow R=2\xi X\log(X\xi)(1+o)`；`(L1)\iff` LP（渐近意义）。
 - **`\sum_{d\le D}g(d)\sim\frac1{2C_2}\log D`**（常数 `\frac1{2C_2}` 由 `\lim sD(s)` 得出）。`c_1=0.9613`。
 - **数值核对**：`X=10^7` 闭式差 0.07%；`X=10^6` `A/(2\pi\xi)\approx\log(1/\xi)+1.0`。
