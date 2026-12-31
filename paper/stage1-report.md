@@ -1614,6 +1614,27 @@ R(\xi)\le\frac{1}{(a-1)\xi}\int_\xi^{a\xi}R\le\frac{1}{(a-1)\xi}\int_0^{a\xi}R=\
 所以 `4` 不是 `K` 的问题，是"平均换逐点"的代价；要 < 4 必须直接控 `(2/\pi)\sum_h\sin(2\pi\xi h)B(h)/h` 的**振荡**（无绝对值）——
 那就是 LP 的渐近本身。详见 ATTACK-LOG §32。
 
+### 5.4.28 **权的精确和** `\sum_{h\ge1}w(h)=\frac{1-\eta}2`（闭式）＋下界常数写到明处
+
+用 `\sum_{h\ge1}\frac{\sin^2(\pi x h)}{h^2}=\frac{\pi^2x(1-x)}2`（`0\le x\le1`）：
+
+```text
+\sum_{h\ge1}w(h)=\eta\sum_{h\ge1}\frac{\sin^2(\pi\eta h)}{(\pi\eta h)^2}
+=\frac1{\pi^2\eta}\cdot\frac{\pi^2\eta(1-\eta)}2=\frac{1-\eta}{2}.
+```
+
+数值（`\eta=0.05,0.1,0.25`）：0.474995 / 0.449997 / 0.374999。
+
+⇒ **下界的常数**：`B(h)\ge-(\psi(X-h)+\psi(X)-\psi(h)-(X-h))\ge-2X` 逐点，故
+
+```text
+R(\xi)\ \ge\ \tilde R(\xi)\ =\ \xi A+2\sum_{h\ge1}w(h)B(h)\ \ge\ \xi A-4X\cdot\frac{1-\eta}2\ >\ \xi A-2X ,
+```
+
+即 `R(\xi)\ge\xi X\log X-(2\xi+2)X`。**注意**：`\xi=1/(c\log X)` 时右边 `=(1/c)X-(2+o)X`，**`c\ge1` 时是空的**；
+有用的双边 `\asymp` 范围是 `c` 小（`c\le 1/4` 起正）。这比 §5.4.24 写的"c 小于某个绝对常数"更精确：**c<1/2 左右**。
+（数值上真值 `R(1/\log X)\approx1.36X` 远在 `\xi X\log X=X` 之上，下界不是紧的瓶颈；瓶颈只在上界的常数 4。）
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
