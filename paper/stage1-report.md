@@ -1946,6 +1946,34 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 - 文档：`paper/note-sawtooth.md`、`docs/SESSION-2026-12-31.md`、CLAIMS Z20。
 - **没变**：常数 2 / `(L1)` 仍未证；这条路最后一步仍是 `\sum E^2=o(X^2)`。
 
+### 5.4.39 **`c_1` 的闭式**：`c_1=\frac{\gamma+\log2}{2C_2}`，于是 `\kappa=\gamma+\frac{\mathrm{tail}}{2\pi\xi}`
+
+`g` 的 Dirichlet 级数 `D(s)=\sum_d g(d)d^{-s}=\prod_{p>2}\big(1+\frac1{(p-2)p^s}\big)`。写
+`D(s)=\zeta(1+s)G(s)`，`G(s)=(1-2^{-1-s})\prod_{p>2}\big(1+\frac1{(p-2)p^s}\big)(1-p^{-1-s})`，则 `G(0)=\frac1{2C_2}`。
+**log 导数在 `s=0`**：对每个 `p>2` 的两个因子，
+
+```text
+\frac d{ds}\log\Big(1+\frac1{(p-2)p^s}\Big)\Big|_{0}=-\frac{\log p}{p-1},\qquad
+\frac d{ds}\log(1-p^{-1-s})\Big|_{0}=+\frac{\log p}{p-1}
+```
+
+**恰好相消**；只剩 `p=2` 的因子：`\frac d{ds}\log(1-2^{-1-s})|_0=\log2`。故 `G'(0)=G(0)\log2`。
+
+又 `\zeta(1+s)=\frac1s+\gamma+O(s)`，于是
+`D(s)=\frac{G(0)}s+G(0)(\gamma+\log2)+O(s)`。由 Perron（或部分和的 Abel 引理）：
+
+`\sum_{d\le D}g(d)=c\log D+c_1+o(1)` 的 `c=G(0)=\frac1{2C_2}`，`c_1=G(0)(\gamma+\log2)=\frac{\gamma+\log2}{2C_2}=0.96216`。
+
+**数值**：直接拟合 `c_1=0.9613`（§5.4.37），差 0.09%（有限的 `D` 截断）✓。
+
+**回代 `\kappa`**：`\kappa=2C_2c_1-\log2+\frac{\mathrm{tail}}{2\pi\xi}=\gamma+\frac{\mathrm{tail}}{2\pi\xi}`
+（`2C_2c_1=\gamma+\log2`，`\log2` 消掉）。
+`\xi=0.001`：`\gamma=0.5772`，`\mathrm{tail}/(2\pi\xi)=0.4205` ⇒ `\kappa=0.998`（实测 1.005）；
+`\xi=0.0005,0.0002`：`\kappa=0.988,1.001`（§5.4.37 的表）。
+
+**结论**：`A(\xi)=2\pi\xi\big[\log(1/\xi)+\gamma\big]+\mathrm{tail}+O(\xi\log(1/\xi))`，`\mathrm{tail}=\sum_{d>D}w_d\{4\pi\xi d\}`
+—— 常数只剩这一个算术和。（它的平均 `\approx0.84\pi\xi`，不是 `\pi\xi`。）
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
