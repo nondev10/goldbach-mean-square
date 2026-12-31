@@ -1741,6 +1741,27 @@ FFT 的 `R=4.7788\cdot10^6`，与 `2\xi A+S` 差 0.01%）；其中 `h=1` 项 `-6
 `\mathrm{rms}(E)=8588` ⇒ `\frac2\pi\Big|\sum a_hE(h)\Big|\approx2051`（只有 `0.2\%` 的 `X`）。
 **所以 `(L1)` 在数值上是"对"的、量级 `\sqrt X`；缺的只是把 `\sum_{h\le H}E(h)^2\ll XH\cdot X^{-?}` 证出来**（无此工具）。
 
+### 5.4.33 **方差路**：`(L1)` 只需要 `\sum_{h\le H}E(h)^2\ll X^{2-\delta}`（很弱），但这一步今天没有工具
+
+`(L1)` 的剩余形式（§5.4.32）：`\sum_{h\le2000,\rm even}a_hE(h)=o(X)`，`a_h=\sin(2\pi\xi h)/h`，`E(h)=\Lambda_2(h;X)-XS(h)`。
+Cauchy–Schwarz：`|\sum a_hE(h)|\le(\sum a_h^2)^{1/2}(\sum_{h\le H}E(h)^2)^{1/2}`，`\sum a_h^2=0.1407`（`H=2000`）⇒ **只要**
+`\sum_{h\le H}E(h)^2=o(X^2)`（`\delta>0` 任意小都够，因为 `H=\log^A X`）就能拿下 `(L1)` 与 LP 的渐近。
+
+**数值**（`H=100`，即 50 个偶数 `h`）：
+
+| `X` | rms `E` | `\sum_{h\le100,\rm even}E(h)^2` | `\sqrt X\log X` | `X/\log^2X` |
+|---|---|---|---|---|
+| `10^5` | 2190.8 | `2.40\cdot10^8` | 3641 | 754 |
+| `10^6` | 8784.8 | `3.86\cdot10^9` | 13816 | 5239 |
+
+⇒ `\mathrm{rms}(E)\asymp\sqrt X\log X`（真值），`\sum E^2\asymp H X\log^2X`：
+`X=10^6` 时 Cauchy–Schwarz 的上界是 `0.375\cdot6.2\cdot10^4=2.3\cdot10^4=0.023X` —— **远小于 `X`，方向完全对**。
+
+**能证的**：`E(h)\le4XS(h)`（筛）⇒ `\sum E^2\le16X^2\sum S(h)^2\asymp16X^2H` —— 比需要的 `o(X^2)` 大一个 `H` 因子，**不够**。
+**文献**：方差 `\sum_h(\Lambda_2(h;X)-XS(h))^2` 的渐近同样只有条件版本（"平均 Hardy–Littlewood 四点相关"，见
+*Variance of Twin-Prime Counts in Short Intervals*(预印本) 的 Hypotheses 2.1–2.2）；无条件的四点相关界不存在。
+**结论**：方差路把 `(L1)` 归约成一个"很弱但仍是 4 点"的命题；**这条路今天也是封死的**（ATTACK-LOG §33）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
