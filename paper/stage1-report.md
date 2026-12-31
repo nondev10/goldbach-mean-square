@@ -1799,6 +1799,38 @@ Cauchy–Schwarz：`|\sum a_hE(h)|\le(\sum a_h^2)^{1/2}(\sum_{h\le H}E(h)^2)^{1/
 - **判死的**：方差路（ATTACK-LOG §33）；C–S 试函数给下界（§5.4.28 末，`|I_h|\le0.1`）。
 - **没变**：定理（§5.4.24）；常数 2；§5.4.8 的 RH（已由 RH 的机器验证消解）。
 
+### 5.4.35 **奇点级数模型的闭式（纸面推导）**：`S_{\rm even}\approx X[\tfrac12+2\xi-\tfrac1\pi\sum_d w_d\{4\pi\xi d\}]`
+
+**第一步（除子展开）**。对偶数 `h`，
+`S(h)=2C_2\prod_{p\mid h,p>2}(1+\frac1{p-2})=2C_2\sum_{d\mid h,\ d\ \rm odd\ sqfree}g(d)`，
+`g(d)=\prod_{p\mid d}\frac1{p-2}`，`g(1)=1`。
+于是（`F(M,\varphi)=\sum_{m\le M}\sin(m\varphi)/m`，`h=de`，`e=2m`）：
+
+```text
+\sum_{h\le H,\ even}\frac{S(h)\sin(2\pi\xi h)}h
+=2C_2\sum_{d\le H,\rm odd\ sqfree}\frac{g(d)}d\sum_{\substack{e\le H/d\\e\ \rm even}}\frac{\sin(2\pi\xi de)}{e}
+=C_2\sum_{d\le H,\rm odd\ sqfree}\frac{g(d)}{d}F\!\left(\left\lfloor\frac H{2d}\right\rfloor,4\pi\xi d\right).
+```
+
+数值核对（`X=10^6,\ \xi=3/\log X,\ H=2000`）：直接求和 `0.34423`，公式 `0.34423` ✓。
+
+**第二步（`H\to\infty`）**：`F(M,\varphi)\to(\pi-\{\varphi\})/2`（`\{\cdot\}` 取模 `2\pi` 的余数），且
+`\sum_{d\ \rm odd\ sqfree}g(d)/d=\prod_{p>2}(1+\frac1{p(p-2)})=\prod_{p>2}\frac{(p-1)^2}{(p-1)^2-1}=\frac1{C_2}`
+（因为 `C_2=\prod_{p>2}(1-\frac1{(p-1)^2})`）。**所以 `w_d:=C_2g(d)/d` 是概率权：`\sum_d w_d=1`**
+（数值 `0.99950, 0.99995, 0.999995, 1.000000` @ `H=10^3,10^4,10^5,10^6`）。
+
+**第三步**：`\sum_{h\ \rm even}\sin(2\pi\xi h)/h=(\pi-4\pi\xi)/4`（`\xi<1/2`）。合起来：
+
+```text
+S_{\rm even}^{\rm model}
+=\frac{2X}\pi\left[\frac12\sum_d w_d\,\frac{\pi-\{4\pi\xi d\}}2-\frac{\pi-4\pi\xi}4\right]
+=X\left[\frac12+2\xi-\frac1\pi\sum_{d}w_d\{4\pi\xi d\}\right].
+```
+
+**数值**（`X=10^6,\ \xi=3/\log X`）：`\sum_d w_d\{4\pi\xi d\}=2.45235` ⇒ 公式 `153688`；
+`H\to\infty` 的模型 `153530`；`H=2000` 的模型 `153277`；**实测 `S_{\rm even}=151643`**（差 1%，与 §5.4.32 同）。
+⇒ 主项就是"**一个锯齿函数在权 `w_d` 下的平均**"；没有更简单的闭式（`\{4\pi\xi d\}` 是 `\xi` 的算术函数）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
