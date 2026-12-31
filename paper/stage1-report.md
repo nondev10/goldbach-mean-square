@@ -1850,6 +1850,34 @@ R(X,\xi)\ \approx\ 2\xi X\log X-2\xi X-\frac X\pi\sum_{d\ \rm odd\ sqfree}w_d\,\
 `A(\xi)\to0`（`\xi\to0`），大致 `\propto\xi\log(1/\xi)`（`2\pi\xi\log(1/\xi)-2\pi\xi` 在 `\xi=0.01` 是 0.227、实测 0.348）。
 **注意**：`A(\xi)` 不是常数——把 LP 的 `2\xi X\log(X\xi)` 对上，等于猜 `A(\xi)=\pi(2\xi\log(1/\xi)-2\xi)`（数值它同阶但不精确吻合）。
 
+### 5.4.36 **锯齿平均的渐近 = LP 的等价形式**（纸面）
+
+上节的闭式 `R\approx 2\xi X\log X-2\xi X-\frac X\pi A(\xi)`（`A(\xi)=\sum_d w_d\{4\pi\xi d\}`）里只剩一个 `A(\xi)`。
+取 `LP` 的 `2\xi X\log(X\xi)=2\xi X\log X+2\xi X\log\xi`，逐项对比得
+
+```text
+   LP  ⟺  A(\xi)\ =\ 2\pi\xi\big(\log(1/\xi)-1\big)+o(\xi)      (\xi\to0).
+```
+
+**左端的首项可以算出来**：`\sum_{d\le D,\ odd\ sqfree}g(d)` 是乘性函数（`g(p)=\frac1{p-2}`）的和，由 Dirichlet 级数在 `s=1`
+有一阶极点（`\vdots`），标准地 `\sum_{d\le D}g(d)\sim c\log D`。数值定 `c`（`D=13.8\to` 步长 `\log` 增 `2.303`、和增 `1.74` ⇒ `c\approx0.7574`）
+与 `\frac1{2C_2}=0.75740` 完全吻合。于是
+
+```text
+  A(\xi)\approx4\pi\xi\,C_2\sum_{d\lesssim1/\xi}g(d)\ \sim\ 4\pi\xi C_2\cdot\frac{\log(1/\xi)}{2C_2}\ =\ 2\pi\xi\log(1/\xi).
+```
+
+**与 LP 要的系数一致**（`2\pi\xi\log(1/\xi)`），差的是 `O(\xi)` 的常数项 `-2\pi\xi`：
+数值 `A/(2\pi\xi\log(1/\xi))` = 1.20, 1.18, 1.16, 1.15（`\xi=0.01,0.005,0.002,0.001`，慢收敛），方向一致。
+
+**结论（可陈述的引理，仍然未证）**：
+
+```text
+   LP  ⟺  A(\xi)=2\pi\xi\log(1/\xi)+O(\xi) 且二阶系数恰为 -2\pi\xi.
+```
+
+首项已由初等渐近解释；常数 `-1` 是真正的困难（它审定 `R` 的 `O(\xi X)` 级项）。**这一步就是 LP = Montgomery 对相关的那个位置。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
