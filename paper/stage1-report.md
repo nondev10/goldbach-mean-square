@@ -1641,6 +1641,10 @@ R(\xi)\ \ge\ \tilde R(\xi)\ =\ \xi A+2\sum_{h\ge1}w(h)B(h)\ \ge\ \xi A-X(1+o(1))
 有用的双边 `\asymp` 范围是 `c` 小（`c\le 1/4` 起正）。这比 §5.4.24 写的"c 小于某个绝对常数"更精确：**c<1/2 左右**。
 （数值上真值 `R(1/\log X)\approx1.36X` 远在 `\xi X\log X=X` 之上，下界不是紧的瓶颈；瓶颈只在上界的常数 4。）
 
+**下界不能靠 C–S 试函数**：`R\ge|\int(S-T)g|^2/\int|g|^2`，取 `g=e(-h\alpha)\mathbf 1_{|\alpha|\le\xi}`；
+数值上 `\int_{-\xi}^{\xi}(S-T)e(-h\alpha)d\alpha` 对 `h=1,2,3,4,5,10,50,100` 全是 `\le0.1`（C–S 下界 = 0）。
+**下界只有 `\xi A-X` 这一条。**
+
 ### 5.4.29 **试把常数 3 打出来（失败，但有精确数字）**：`(1/\xi)\int_\xi^{2\xi}R=2\tilde R(2\xi)-\tilde R(\xi)`
 
 单调性给 `R(\xi)\le\frac1\xi\int_\xi^{2\xi}R=2\tilde R(2\xi)-\tilde R(\xi)`，展开成 `A` 项和 `B` 项恰好是
