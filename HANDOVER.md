@@ -533,3 +533,17 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
    挑 A4：把 §5.4.8 的"几乎处处 `H=c\log N`（RH）"再压（`c>1` 的来源是主项 `cN\log N` vs 误差 `N\log(2N/H)`），
    看能否用 §5.4.24 的无条件 DNS 上界换掉 RH。
 3. 若 1、2 都是墙：回 `docs/DISTANCE.md` §6，把"parity 新工具"的文献（Friedlander–Iwaniec switching；LWW determinant）读一遍，列可移植性。
+
+
+---
+
+## 28. 2026-12-31 22:38–：**纸面：奇点级数模型的闭式**（§5.4.35）
+
+- 除子展开 `S(h)=2C_2\sum_{d|h,\ d\ odd\ sqfree}g(d)`，`g(d)=\prod_{p|d}\frac1{p-2}`；
+  `\sum_{h\le H,even}S(h)\sin(2\pi\xi h)/h=C_2\sum_{d\le H}\frac{g(d)}dF(\lfloor H/(2d)\rfloor,4\pi\xi d)`，
+  `F(M,\varphi)=\sum_{m\le M}\sin(m\varphi)/m`。数值核对 0.34423 = 0.34423。
+- `\sum_{d\ odd\ sqfree}g(d)/d=1/C_2`（乘积 `\prod_{p>2}(1+\frac1{p(p-2)})=\prod\frac{(p-1)^2}{(p-1)^2-1}=1/C_2`）；
+  ⇒ `w_d=C_2g(d)/d` 是概率权（数值 1.000000）。
+- 闭式：`S_{\rm even}^{\rm model}=X[\frac12+2\xi-\frac1\pi\sum_d w_d\{4\pi\xi d\}]`。
+  数值：`\sum w_d\{4\pi\xi d\}=2.45235` → 153688（lim 153530，H=2000 模型 153277，实测 151643）。
+- 用户要求（重要）：**别把数值当主要工作，多上纸**；数值只用于"找恒等式 / 量松紧 / 证伪 / 定标度"。
