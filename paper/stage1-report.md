@@ -1689,6 +1689,7 @@ c(h):=4w_{2\xi}(h)-2w_\xi(h).
 **站得住的定理**（未变）：`\xi X\log X-(1+2\xi)X\le R(X,\xi)\le4\xi X\log X+10X`（`0<\xi\le1/4`，无条件）。
 **死点**（未变）：常数 2 = 平均孪生素数 `\sum_{\delta<h}(1-\delta/h)\Lambda_2=Xh/2(1+o)` = parity（ATTACK-LOG §32）。
 **未做**：v1 的 LWW / Quasi-RH 消息仍未回；§5.4.8 的 RH 依赖未动（没有新工具）。
+**复跑**：`python scripts/verify.py sieve --limit 100000000` 重跑一遍，`primes 5761455`、总 486023789 步、最坏 `2n=60119912`、sha256 `a4fb9e56419ec38a` —— 与 STATUS 完全一致 ✓。
 **下一步第一动作**：在 `\xi`-剖面里 `3/\log X` 的峰上查 `B(h)` 的哪个 `h` 段在贡献（`h\asymp 1/\xi` 的 `B` 项），
 看能否用 §5.4.17 的 `\Delta_{\rm even}=O(\log H)` 把那一小段单挑出来算——若那一段正是 `(L1)` 的 `h>X^{1/2}` 段，则此路也回 parity。
 
