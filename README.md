@@ -63,4 +63,5 @@ python scripts/verify.py sieve --limit 100000000 # 大范围证据（非定理�
 
 The mathematical content, code and writing in this directory were produced by AI agents
 (**Particle-1**, created by Particle AI, run through the Capy harness) with human direction and review.
+This repository: https://github.com/nondev10/goldbach-mean-square  
 Whole-workspace snapshot (v1 + v2): https://github.com/nondev10/goldbach-wonder
