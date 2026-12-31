@@ -1473,6 +1473,30 @@ Chebyshev 给 `\#\{x\in[X,2X]:|\psi(x+h)-\psi(x)-h|>\lambda h\}\le X\log X/(\lam
 差别在 sieve 的过估：真值里 `+Ch^2X` 不该有，去掉它要 `\Lambda_2(\delta)=XS(\delta)(1+o(1))`，即孪生素数。
 ⇒ **DNS 上界是无条件定理（本节）；LP 的渐近（常数 2）仍要 RH + 对相关。**
 
+### 5.4.25 §5.4.24 的**常数账本**：`hX\log X-Xh^2\le T(h)\le hX\log X+2Xh^2`（**双侧，无条件**）
+
+把 §5.4.24 的推导写成常数：
+
+`T(h)=hA+2h\sum_{\delta<h}(1-\frac\delta h)B(\delta)`，`B(\delta)=\Lambda_2(\delta;X)-\psi(X-\delta)-\psi(X)+\psi(\delta)+(X-\delta)`。
+
+- 主项 `\sum_{\delta<h}(1-\frac\delta h)[\psi(X-\delta)+\psi(X)-\psi(\delta)-(X-\delta)]=X\cdot\frac h2+O(h^2+hX\log^{-A}X)`（用 PNT/`\psi(t)=t+O(t\log^{-A})`）；
+- 上界筛 `\sum_{\delta<h}(1-\frac\delta h)\Lambda_2(\delta;X)\le KX\cdot\frac h2(1+o)`，`K` = Selberg 上界筛常数（两维，`K=4`）；
+- `0\le\Lambda_2` 给下界。
+
+⇒ 把 `A=X\log X-2X+o(X)` 代进去：
+
+```text
+hX\log X - Xh^2 - o(Xh^2)  \le  T(h)  \le  hX\log X + (K-2)Xh^2 + o(Xh^2)   (K=4)
+```
+
+**在 `h=c\log X`**：`T(h)\in[cX\log^2X(1-c),\, cX\log^2X(1+2c)]`；LP 猜 `hX\log(X/h)=cX\log^2X(1-o(1))` ✓ 在区间内。
+
+**两条要点**：
+- **为什么临界尺度恰好 `\log X`**：`hX\log X` 与 `Xh^2` 在 `h\asymp\log X` 相交——`h\ll\log X` 时上界被主项主导（给常数 1 上下），
+  `h\gg\log X` 时 `Xh^2` 主导（界就松了：LP 猜 `hX\log(X/h)` 而我们的上界变 `Xh^2`）。**这个方法天生只能做到 `\log X`。**
+- **要常数 2**（LP 猜 `2`）：需 `K\to2`，即 `\sum_{\delta<h}(1-\delta/h)\Lambda_2=X h/2(1+o)`
+  —— 平均孪生素数（下界筛没有 parity 突破，`K` 到 2 不可能）。**死点精确：Selberg 上界筛常数 `K=4`。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
