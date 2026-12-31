@@ -1930,6 +1930,16 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 **这就是 LP 的渐近在 `(L1)` 下的完整证明**（常数 `-2\xi X` 是 `o(X)` 级的修正）；`(L1)` 反过来由 LP 推出（§5.4.36 的等价），
 所以 **`(L1)\iff` LP（在渐近意义下）**，都卡在 §5.4.33 的 `\sum E(h)^2=o(X^2)` 上。
 
+### 5.4.38 第十五轮（2026-12-31 22:38–23:4x，纸面）净结算
+
+- **闭式**：`R\approx 2\xi X\log X-2\xi X-\frac X\pi A(\xi)`，`A(\xi)=\sum_d w_d\{4\pi\xi d\}`，`w_d=C_2g(d)/d`（`\sum w_d=1`）（§5.4.35）。
+- **引理 37.1（无条件）** `A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`；常数项 `\kappa=1.049` 可算（§5.4.37）。
+- **定理 37.2（条件）** `(L1)\Rightarrow R=2\xi X\log(X\xi)(1+o)`；`(L1)\iff` LP（渐近意义）。
+- **`\sum_{d\le D}g(d)\sim\frac1{2C_2}\log D`**（常数 `\frac1{2C_2}` 由 `\lim sD(s)` 得出）。`c_1=0.9613`。
+- **数值核对**：`X=10^7` 闭式差 0.07%；`X=10^6` `A/(2\pi\xi)\approx\log(1/\xi)+1.0`。
+- 文档：`paper/note-sawtooth.md`、`docs/SESSION-2026-12-31.md`、CLAIMS Z20。
+- **没变**：常数 2 / `(L1)` 仍未证；这条路最后一步仍是 `\sum E^2=o(X^2)`。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
