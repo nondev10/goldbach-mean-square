@@ -522,6 +522,10 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 
 - **提交区间**（第十四轮）：`948be46`(§5.4.33) … `a3791d9`(21:23)。新增：`docs/DISTANCE.md`（含 §7 函数域类比）、
   `scripts/identity_check.py`（`X=6.4\cdot10^7` 恒等式复验 0.005%）。
+
+- **第十五轮（22:38–23:4x，纸面）提交**：§5.4.35（`3ff...` 一八）→ §5.4.37；文件 `paper/note-sawtooth.md`、
+  `docs/SESSION-2026-12-31.md`；CLAIMS Z20；AGENTS §7.11；BOARD 第十五轮。
+  新增可引用的：**引理 37.1（无条件）**`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`；**定理 37.2（条件）**(L1)⇒LP。
 - **设备掉线**：21:08 掉线、21:17 回来（`Relay.StreamReset` → 等 reconnect 后重跑）。
   `moments.py` 在 200k / 1M 上都不在 600 秒内跑完（超时被杀）——**别再指望它做大限**（旧的表只到 `10^5`）。
 - 时钟：21:03 起。
