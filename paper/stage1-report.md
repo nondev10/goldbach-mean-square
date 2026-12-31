@@ -1452,7 +1452,9 @@ R(X,\xi):=\int_{-\xi}^{\xi}|S(\alpha)-T(\alpha)|^2d\alpha \le 4\xi X\log X + C_0
 ```
 *证明*。(a) tent：`\tilde R(X,\eta)=\frac1\eta\int_0^\eta R=\eta A+2\sum_{h\ge1}w(h)B(h)`，
 `w(h)=\eta(\sin\pi\eta h/\pi\eta h)^2\ge0`，`A=\sum_{n\le X}(\Lambda(n)-1)^2`（§5.4.18 已证，恒等式）。
-(b) `B(h)=\Lambda_2(h;X)-\psi(X-h)-\psi(X)+\psi(h)+(X-h)\le \Lambda_2(h;X)+X\le KXS(h)+X`。
+(b) `B(h)=\Lambda_2(h;X)-\psi(X-h)-\psi(X)+\psi(h)+(X-h)\le \Lambda_2(h;X)+X`。
+`h` 偶：Selberg 给 `\Lambda_2(h;X)\le KXS(h)`；**`h` 奇不适用**（`S(h)=0`）——`h` 奇时 `\Lambda_2(h;X)\ll(\log X)^2`（§5.4.26(a)）。
+故 `B(h)\le4XS(h)+X+O((\log X)^2)\mathbf 1_{2\nmid h}`。
 (c) 由 (24.1) 的 `\sum_{h\le H}S(h)=H+O(\log H)`：`\sum_h w(h)S(h)\le 1+o(1)`、`\sum_h w(h)\le\tfrac12`
 ⇒ `\tilde R(X,\eta)\le\eta A+CX=\eta X\log X+CX`。
 (d) 单调：`R(X,\xi)\le\frac1\xi\int_\xi^{2\xi}R\le 2\tilde R(X,2\xi)\le4\xi X\log X+CX`。∎
