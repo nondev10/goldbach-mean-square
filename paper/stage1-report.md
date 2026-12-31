@@ -1752,7 +1752,8 @@ FFT 的 `R=4.7788\cdot10^6`，与 `2\xi A+S` 差 0.01%）；其中 `h=1` 项 `-6
 **规模上复验**（`scripts/identity_check.py`，`X=6.4\cdot10^7`，自相关经 FFT，`h\le4000`）：
 `A=1.0223\cdot10^9`，`2\xi A=1.13750\cdot10^8`，`S_{\rm odd}=-3.20146\cdot10^7`（`-X/2=-3.20000\cdot10^7`，差 0.05%），
 `S_{\rm even}=+1.16207\cdot10^7`，`2\xi A+S_{\rm odd}+S_{\rm even}=9.33563\cdot10^7` 对 `R=9.33516\cdot10^7` —— **相对差 0.005%**。
-（`S_{\rm even}` 此时是 `+0.18X`：`X=10^6` 时 `+0.15X`，同阶。）
+（`S_{\rm even}` 此时是 `+0.18X`：`X=10^6` 时 `+0.15X`，同阶。） 又 `X=10^7`：`S_{\rm odd}=-4.99748\cdot10^6`（`-X/2=-5\cdot10^6`），`S_{\rm even}=+1.45414\cdot10^6`，
+`2\xi A+S_{\rm odd}+S_{\rm even}=1.396939\cdot10^7` vs `R=1.397021\cdot10^7`（0.006%）。
 
 **随机模型下 `(L1)` 的误差**：`\sum_{h\le2000,\rm even}a_h^2=0.1407`（`a_h=\sin(2\pi\xi h)/h`），
 `\mathrm{rms}(E)=8588` ⇒ `\frac2\pi\Big|\sum a_hE(h)\Big|\approx2051`（只有 `0.2\%` 的 `X`）。
