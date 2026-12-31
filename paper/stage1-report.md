@@ -1635,6 +1635,25 @@ R(\xi)\ \ge\ \tilde R(\xi)\ =\ \xi A+2\sum_{h\ge1}w(h)B(h)\ \ge\ \xi A-4X\cdot\f
 有用的双边 `\asymp` 范围是 `c` 小（`c\le 1/4` 起正）。这比 §5.4.24 写的"c 小于某个绝对常数"更精确：**c<1/2 左右**。
 （数值上真值 `R(1/\log X)\approx1.36X` 远在 `\xi X\log X=X` 之上，下界不是紧的瓶颈；瓶颈只在上界的常数 4。）
 
+### 5.4.29 **试把常数 3 打出来（失败，但有精确数字）**：`(1/\xi)\int_\xi^{2\xi}R=2\tilde R(2\xi)-\tilde R(\xi)`
+
+单调性给 `R(\xi)\le\frac1\xi\int_\xi^{2\xi}R=2\tilde R(2\xi)-\tilde R(\xi)`，展开成 `A` 项和 `B` 项恰好是
+
+```text
+\frac{1}{\xi}\int_\xi^{2\xi}R=3\xi A+\Big[4\sum_h w_{2\xi}(h)B(h)-2\sum_h w_\xi(h)B(h)\Big],\qquad
+c(h):=4w_{2\xi}(h)-2w_\xi(h).
+```
+
+`3\xi A` 比 `4\xi A` 小，看着像能到 3。但 `B`-项用逐点 sieve 上界（`|B(h)|\le4XS(h)+X`）一放：
+
+```text
+\Big|\sum_h c(h)B(h)\Big|\ \le\ \sum_h|c(h)|(4XS(h)+X)\ =\ 4.39\cdot10^6\qquad (X=10^6,\ \xi=1/\log X),
+```
+
+而 `3\xi A=2.56\cdot10^6`、`4\xi A=3.42\cdot10^6` —— 上界给出 6.95·10⁶，**比原来的 `4\xi A` 还差**。
+（`\sum|c|=1.22\cdot10^6`，其中 `4XS` 部分 3.16·10⁶。）
+**结论：靠"平均换逐点"的花样压常数没戏；`4` 是 `2_{\rm mono}\times2` 的结构性损失（§5.4.27）。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
