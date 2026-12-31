@@ -1972,6 +1972,13 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 `\xi=0.0005,0.0002`：`\kappa=0.988,1.001`（§5.4.37 的表）。
 
 **结论**：`A(\xi)=2\pi\xi\big[\log(1/\xi)+\gamma\big]+\mathrm{tail}+O(\xi\log(1/\xi))`，`\mathrm{tail}=\sum_{d>D}w_d\{4\pi\xi d\}`
+
+**tail 的质量恰为 `\xi`**：由 `\sum_{d\le x}g(d)=c\log x+c_1+o(1)` 作 Abel 求和（`D=\lfloor1/(2\xi)\rfloor`），
+`\sum_{d>D}\frac{g(d)}d=\lim_T\Big(\frac{A(T)}T-\frac{A(D)}D+\int_D^T\frac{A(t)}{t^2}dt\Big)=\frac cD+o(1)`
+⇒ **`\sum_{d>D}w_d=C_2\cdot\frac cD=\frac{1}{2D}=\xi(1+o(1))`**（`\xi=0.001` 实测 `0.00099` ✓）。
+于是 `\mathrm{tail}=2\pi\xi\,\langle\{2\xi d\}\rangle_{\rm tail}`（带权平均），
+数值 `\langle\{2\xi d\}\rangle=0.4205`（`\xi=0.001`，`0.841/2`）——**不是 0.5（不均匀）**。
+⇒ `\kappa=\gamma+\langle\{2\xi d\}\rangle=0.5772+0.4205=0.998`。
 —— 常数只剩这一个算术和。（它的平均 `\approx0.84\pi\xi`，不是 `\pi\xi`。）
 
 ### 5.5 三张脸
