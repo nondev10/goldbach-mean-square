@@ -1979,6 +1979,16 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 于是 `\mathrm{tail}=2\pi\xi\,\langle\{2\xi d\}\rangle_{\rm tail}`（带权平均），
 数值 `\langle\{2\xi d\}\rangle=0.4205`（`\xi=0.001`，`0.841/2`）——**不是 0.5（不均匀）**。
 ⇒ `\kappa=\gamma+\langle\{2\xi d\}\rangle=0.5772+0.4205=0.998`。
+
+**⟨{2ξd}⟩ 的极限**（数值）：`\xi=0.001,0.0003,0.0001,0.00005` 给 `0.4241,0.4245,0.4225,0.4215` ——
+**约 `0.423 \approx 1-\gamma=0.42278`**。若这猜对（`\langle\{2\xi d\}\rangle\to1-\gamma`），则
+
+```text
+\kappa=\gamma+(1-\gamma)=1,\qquad A(\xi)=2\pi\xi\big[\log(1/\xi)+1+o(1)\big],
+```
+
+于是模型给 **`R(X,\xi)=2\xi X\log(X\xi)-4\,\xi X+o(\xi X)`**（`\kappa=1`）。`\xi=0.001` 实测 `\kappa=1.005` ✓ 方向一致。
+**注：`\langle\{2\xi d\}\rangle\to1-\gamma` 未证，只是数值上很干净的候选。**
 —— 常数只剩这一个算术和。（它的平均 `\approx0.84\pi\xi`，不是 `\pi\xi`。）
 
 ### 5.5 三张脸
