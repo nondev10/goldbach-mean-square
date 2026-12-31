@@ -1991,6 +1991,14 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 **注：`\langle\{2\xi d\}\rangle\to1-\gamma` 未证，只是数值上很干净的候选。**
 —— 常数只剩这一个算术和。（它的平均 `\approx0.84\pi\xi`，不是 `\pi\xi`。）
 
+### 5.4.40 第十六轮（2027-01-01 01:44–）净结算
+
+- **`c_1=\frac{\gamma+\log2}{2C_2}`**（§5.4.39，Euler 乘积 log 导数）；**`\sum_{d>D}w_d=\xi(1+o(1))`**；
+  **`\kappa=\gamma+\langle\{2\xi d\}\rangle`**，数值 `\langle\{2\xi d\}\rangle\approx0.4228=1-\gamma` ⇒ **`\kappa\approx1`**，
+  `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，模型 **`R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`**。
+- 修正：此前 `\kappa=1.049` 是算错+漏 tail 项。
+- 未证：`\langle\{2\xi d\}\rangle\to1-\gamma`（数值 0.4211–0.4255，均值 0.4228）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
