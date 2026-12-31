@@ -456,3 +456,29 @@ Chebyshev 因此只给 `CX/\lambda^2` 那一项，**推不出** “`h=\omega\log
 **我们的 `(P)` 需要的是 `H=\log X` 量级（`w(h)` 的权重集中在 `h\lesssim 1/\eta\asymp\log X`）——比已知范围低 `X^{1/3}` 级。**
 ⇒ `(P)` 不是"再努把力"，`H` 差着 `X^{1/3}`（引：Suzuki, *On prime vs. prime power pairs*, arXiv:1610.09084 的 Theorem A 综述；
 以及 *Correlations of almost primes* (Math. Proc. Camb. Phil. Soc. 2022) 的引言）。
+
+
+## 33. 2026-12-31 21:04 —— 方差路（`\sum_{h\le H}E(h)^2`）：数值对，证明封死
+
+**目标**：§5.4.32 把 LP 渐近归约成 `\sum_{h\le H}a_hE(h)=o(X)`，`a_h=\sin(2\pi\xi h)/h`，`E(h)=\Lambda_2(h;X)-XS(h)`。
+Cauchy–Schwarz 后只需 `\sum_{h\le H}E(h)^2=o(X^2)`，`H=\log^A X`。
+
+**数值**（`H=100`，50 个偶数 `h`）：
+- `X=10^5`：rms `E`=2190.8，`\sum E^2=2.40e8`；
+- `X=10^6`：rms `E`=8784.8，`\sum E^2=3.86e9`。
+rms 与 `\sqrt X\log X`（3641 / 13816）同阶；`\sum E^2\asymp HX\log^2X`。
+C–S 给的上界：`0.375·6.2\cdot10^4=2.3\cdot10^4=0.023X\ll X` ✓。
+
+**三条证明路线都封死**：
+1. 筛上界：`E\le4XS`, `\sum_{h\le H}E^2\le16X^2\sum_{h\le H}S(h)^2\asymp16X^2H`——正好差一个 `H`（就是 log），
+   离 `o(X^2)` 差 `H`。
+2. 色散法：把 `\sum_ha_h\sum_m\Lambda(m)\Lambda(m+h)=\sum_m\Lambda(m)\sum_ha_h\Lambda(m+h)` 后 C–S：
+   `\le(X\log X)^{1/2}(\sum_m f(m)^2)^{1/2}`，`f(m)=\sum_ha_h(\Lambda(m+h)-1)`；
+   `\sum_mf^2\sim X\sum a_h^2+\sum_{h\ne h'}a_ha_{h'}B(h-h')\asymp X`（数值 0.14–0.75X）⇒ 上界 `\asymp X(\log X)^{1/2}`
+   —— 差 `(\log X)^{1/2}`。**又是 log。**
+3. 文献：4 点相关/孪生方差在文献里同样是**条件**的（平均 Hardy–Littlewood 四点相关，Hypotheses 2.1–2.2）。
+
+**死点（定量）**：`\sum_{h\le\log X}E(h)^2\le X^{2-\delta}` 或 `\ll X^2/H`。真值 `\asymp X\log^3X`，离所需 `X^2` 远；
+但无条件的工具只到 `16X^2H`。**同 parity 墙的变体。**
+
+**下一步**：这条写死后，v2 侧关于单点 DNS 的所有已定义工具到此为止（§5.4.6–33）。下一轮改挑 `docs/ROUTES.md` 里别的 ★。
