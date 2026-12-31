@@ -1888,6 +1888,32 @@ R(X,\xi)\ \approx\ 2\xi X\log X-2\xi X-\frac X\pi\sum_{d\ \rm odd\ sqfree}w_d\,\
 **余下的文字**：`A(\xi)` 的首项 `2\pi\xi\log(1/\xi)` 是**已证**的（上面两步 + `A` 的拆段 `d\lesssim1/\xi`），
 差的是 `O(\xi)`：`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi)` 与"常数恰为 `-2\pi\xi`"——**这才是 LP 的内容**（它审定 `R` 的 `O(\xi X)` 级项）。
 
+### 5.4.37 **`A(\xi)` 的首项无条件成立** ⇒ `(L1) ⇒ R\sim 2\xi X\log(X\xi)`（把 LP 的等价写成一个**条件定理**）
+
+**引理 37.1** `A(\xi)=\sum_d w_d\{4\pi\xi d\}`（`w_d=C_2g(d)/d`, `\sum w_d=1`）满足
+`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))`（`\xi\to0^+`）。**无条件。**
+
+*证明*。取 `D=\lfloor1/(2\xi)\rfloor`。`d\le D` 时 `\{4\pi\xi d\}=4\pi\xi d`，于是
+`\sum_{d\le D}w_d\{4\pi\xi d\}=4\pi\xi C_2\sum_{d\le D}g(d)=4\pi\xi C_2\big(\frac{\log D}{2C_2}+O(1)\big)=2\xi\log D+O(\xi)`
+（用 §5.4.36 的 `\sum_{d\le D}g(d)=\frac1{2C_2}\log D+O(1)`）。
+`d>D` 的部分用 `\{x\}\le 2\pi` 逐项：`\le 2\pi\sum_{d>D}w_d=2\pi C_2\big(\frac1{C_2}-\sum_{d\le D}\frac{g(d)}{d}\big)=2\pi C_2\sum_{d>D}\frac{g(d)}d`，
+而分部求和（`\sum_{d\le x}g(d)\le C\log x+C`）给 `\sum_{d>D}g(d)/d=O(\log D/D)=O(\xi\log(1/\xi))`。
+合起来 `A(\xi)=2\xi\log(1/\xi)+O(\xi\log(1/\xi))`（`\log D=\log(1/\xi)+O(1)`）。∎
+
+**定理 37.2（条件）** 若 `(L1)` 成立——即 `\sum_{h\ even}a_hE(h)=o(X)`，`a_h=\sin(2\pi\xi h)/h`，`E(h)=\Lambda_2(h;X)-XS(h)`——则
+
+```text
+R(X,\xi)\ =\ 2\xi X\log(X\xi)\,(1+o(1))            (\xi\to0,\ \log(1/\xi)=o(\log X)).
+```
+
+*证明*。由 §5.4.32 的恒等式 `R=2\xi A-X/2+S_{\rm even}(1+o)` 与 §5.4.35 的闭式（用引理 37.1）：
+`S_{\rm even}=X[\frac12+2\xi-\frac1\pi A(\xi)]+o(X)=X[\frac12+2\xi-2\xi\log(1/\xi)]+o(X)`，
+`2\xi A-X/2=2\xi X\log X-4\xi X+o(X)`，两式相加
+`R=2\xi X\log X-2\xi X-2\xi X\log(1/\xi)+o(X)=2\xi X\log(X\xi)-2\xi X+o(X)`. ∎
+
+**这就是 LP 的渐近在 `(L1)` 下的完整证明**（常数 `-2\xi X` 是 `o(X)` 级的修正）；`(L1)` 反过来由 LP 推出（§5.4.36 的等价），
+所以 **`(L1)\iff` LP（在渐近意义下）**，都卡在 §5.4.33 的 `\sum E(h)^2=o(X^2)` 上。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
