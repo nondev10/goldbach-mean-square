@@ -136,3 +136,11 @@ git status --short
 
 10. **2026-12-31 22:38 用户提醒**：**"大部分工作应该在纸上"**——不要靠数值堆；等待运行结果时要做纸面推导，不许空等。
     数值的四种正当用法（写在这里防跑偏）：找恒等式、量松紧（常数）、证伪、定标度。
+
+11. **2026-12-31 22:4x（第十五轮，纸面）**：
+    - 纸面能出东西：除子展开 → 概率权 `w_d=C_2g(d)/d`（`\sum w_d=1`）→ 闭式 `R\approx 2\xi X\log X-2\xi X-\frac X\pi A(\xi)`，
+      `A(\xi)=\sum_d w_d\{4\pi\xi d\}`；`A(\xi)=2\pi\xi\log(1/\xi)+O(\xi\log(1/\xi))` **无条件**（引理 37.1）；
+      `(L1)\Rightarrow R\sim2\xi X\log(X\xi)`（定理 37.2）。
+    - **`\sum_{d\le D}g(d)\sim\frac1{2C_2}\log D` 的常数**由 `\lim_{s\to0}sD(s)` 算（`(1-\frac12)\prod_{p>2}(1+\frac1{p-2})(1-\frac1p)`）。
+    - **线性代数式小坑**：`\{\,\}`（模 `2\pi`）不能当普通取整——`F(M,\varphi)\to(\pi-\{\varphi\})/2` 的 `\{\varphi\}` 是模 `2\pi` 的余数。
+    - `scripts/_lp2000.pdf` 是 Cloudflare 的 HTML 假 PDF，**别看**（读它浪费时间）。
