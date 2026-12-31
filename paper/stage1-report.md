@@ -1691,6 +1691,27 @@ c(h):=4w_{2\xi}(h)-2w_\xi(h).
 **下一步第一动作**：在 `\xi`-剖面里 `3/\log X` 的峰上查 `B(h)` 的哪个 `h` 段在贡献（`h\asymp 1/\xi` 的 `B` 项），
 看能否用 §5.4.17 的 `\Delta_{\rm even}=O(\log H)` 把那一小段单挑出来算——若那一段正是 `(L1)` 的 `h>X^{1/2}` 段，则此路也回 parity。
 
+### 5.4.32 **奇数 `h` 的 sine-和有闭式 `\pi/4`** ⇒ 身份里正好掉出 `-X/2`（把 (L1) 压成偶数部分）
+
+`\sum_{h\ge1}\frac{\sin(h\theta)}h=\frac{\pi-\theta}2`（`0<\theta<2\pi`）⇒ `\sum_{h\ \rm odd}\frac{\sin(h\theta)}h=\frac{\pi-\theta}{2}-\frac{\pi-2\theta}{4}=\frac\pi4`。
+取 `\theta=2\pi\xi`：`\sum_{h\ \rm odd}\frac{\sin(2\pi\xi h)}h=\frac\pi4`（数值 0.78540 ✓）。
+
+而奇数 `h` 上 `B(h)=-X(1+o(1))`（`\Lambda_2(\text{odd})\ll(\log X)^2`，§5.4.26(a)），故 §5.4.16 的 sine-和里奇数那块是
+**闭式**：
+
+```text
+S_{\rm odd}\ :=\ \frac2\pi\sum_{h\ \rm odd}\frac{\sin(2\pi\xi h)}h B(h)\ =\ \frac2\pi\cdot\frac\pi4\cdot(-X)(1+o)\ =\ -\frac X2(1+o).
+```
+
+⇒ **`R(X,\xi)=2\xi A-X/2+S_{\rm even}(1+o(1))`**，`S_{\rm even}=\frac2\pi\sum_{h\ \rm even}\frac{\sin(2\pi\xi h)}h B(h)`。
+**于是 LP 渐近等价于 `S_{\rm even}=o(X)`**（在 `\xi\asymp1/\log X`）——这正是 (L1) 的偶数部分；
+数值：`X=10^6`,`\xi=3/\log X` 时 `R-\xi A` 的核对：`2\xi A=5.1263\cdot10^6`、`S=-3.4797\cdot10^5`（`h\le2000` 截断，
+FFT 的 `R=4.7788\cdot10^6`，与 `2\xi A+S` 差 0.01%）；其中 `h=1` 项 `-6.23\cdot10^5`、奇数部分 `\to-5.0\cdot10^5`
+（`=-X/2`）、偶数部分 `+1.4\cdot10^5`。
+
+**读数**：`-X/2` 是严格的、恒等式给的"常数项"；难点全在 `S_{\rm even}`。**`S_{\rm even}` 的每个 `h` 都要 `\Lambda_2(h;X)` 的平均**
+——与 §5.4.22 的勘误一致：还是要孪生素数那一层。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
