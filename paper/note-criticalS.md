@@ -88,3 +88,27 @@ Perron with `c\in(0,1)`, shift to `\mathrm{Re}\,s=-\sigma_0` (`0<\sigma_0<\frac1
 `\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-\sigma_0})`, hence `\varepsilon(t)=-c/t+O(t^{-1-\sigma_0})` and the power saving.
 
 (Open: the fluctuation. All tools tried in ATTACK-LOG 37–41 fall back to the parity wall.)
+
+
+## 8. Tail clearing: dyadic Mikawa
+
+For `\xi=1/\log X` and any `A>0`,
+
+```
+2\sum_{X^{1/3}\log X\le h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=O_A\big(X(\log X)^{-A}\big).
+```
+
+Proof: dyadic blocks `[D/2,D]`, `X^{1/3}\le D\le X`. Mikawa: for `X^{1/3+\varepsilon}\le H\le X`
+`\Psi(X,h)=X\mathfrak S(h)+O(XL^{-A})` for all but `\ll HL^{-A}` even `h\le H`. Take `H=D`.
+Good `h` in the block: `|E(h)|\ll XL^{-A}`, contribution `\ll XL^{-A}\sum_{h\in[D/2,D]}1/h\ll XL^{-A}`.
+Bad `h`: `|E(h)|\ll X\log X` and their number is `\ll DL^{-A}`, contribution `\ll X\log X\cdot L^{-A}`.
+Per block `O(XL^{-A}\log X)`, `O(\log X)` blocks. Odd `h`: `\mathfrak S(h)=0`, `C(h)\ne0` needs one of `n,n+h` a power of 2, so `C(h)\ll\log X\log\log X`, negligible.
+
+Hence at the critical point
+
+```
+(L1) <=> 2\sum_{h\le X^{1/3}\log X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=o(X).
+```
+
+The remaining range `h\le X^{1/3}` is the twin-prime core: no unconditional information
+(Mikawa-Pintz's `H\ge X^{1/3+\varepsilon}` is the best range known).
