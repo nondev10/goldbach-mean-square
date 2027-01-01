@@ -2444,6 +2444,8 @@ S(X,\xi)=\int_{-\xi}^{\xi}\Big|\sum_{n\le X}\Lambda(n)e(n\alpha)\Big|^2d\alpha
 `\sum_{d\le X}g(d)/|\sin(2\pi\xi d)|\ll(\log X)\sum_{d\le X}g(d)+O(\log X)\ll\log^2X`。
 （`\sum_{d\le X}g(d)\ll\log X`，由 §5.4.35/§5.4.39 的 `\sum_{d\le D}g(d)=\frac{\log D}{2C_2}+O(1)`。）∎
 
+误差核实际有多小：`\sum_dw_d/|\sin(2\pi\xi d)|=1.9,2.4,2.2`（`X=10^5,10^6,10^7`），故 `\frac1X\sum w_d/|\sin|\sim2/X` 远小于上面的粗界。
+
 #### 定理 51.1（临界 `S` 的精确分解）
 
 设 `m>0` 固定，`\xi=m/\log X`。则
