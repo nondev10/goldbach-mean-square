@@ -50,3 +50,22 @@ Nothing on this sum: as the erratum §5.4.22 of the report records, both ranges 
 A bound (or cancellation) for `\sum_{h>c\log X}w(h)E(h)` — the tail is numerically negligible but there is no
 theorem saying it is small. Equivalently an averaged twin-prime theorem on the range `h \gtrsim \log X` with the
 `1/h` weight; the `1/h` weight is exactly what makes the "almost all `h`" theorems insufficient.
+
+## Round 19 addendum: the exact `S(X,\xi)` at the critical point
+
+`S(X,\xi)=\sum_h C(h)\frac{\sin(2\pi\xi h)}{\pi h}` (exact; `C(h)=\sum_{n\le X}\Lambda(n)\Lambda(n+h)`,
+`h=0` term `2\xi C(0)`, `C(0)=\sum_{p^k\le X}(\log p)^2`, cutoff `h\le X`). FFT-`(2/L)\sum_{k\le\xi L}|\hat S(k)|^2`
+is *windowed* and has a padding artefact (`X=10^5`: `L=2X,4X,8X` give `2.589,2.398,2.303` against the true `2.2075`).
+
+With `M` = model (`C(h)\to X S(h)`, `h\ge1`) one has `M-\mathrm{main}=2\xi(C_0/X-\log X)-2\xi\approx-4X/\log X`
+and the fluctuation is small:
+
+* `S/\mathrm{main}=0.857,0.882,0.900,0.899,0.903,0.905,0.911` at `X=10^5,\dots,3\cdot10^7`, i.e. `1-4/\log X`;
+* `(S-M)/X=-0.0049,-0.0047,-0.0032,-0.0017,-0.0032,...` shrinking to `-0.0005` at `6.4\cdot10^7`;
+* the fluctuation is carried by `h\le 12` (`h\le 10` gives `-0.00399` of `-0.0032` at `X=10^6`);
+* `\sum_{h=2}^{12}E(h)/X=-0.084,-0.067,-0.038,-0.0012,-0.0004` at `10^5,3\cdot10^5,10^6,3\cdot10^6,10^7` — shrinking to 0;
+* Cauchy–Schwarz dies: `\sum_{h\le X}E(h)^2=0.77X^3` (ATTACK-LOG §38).
+
+So at the critical point `(L1)` reduces to a finite combination of fixed-`h` `\Lambda\Lambda` correlations
+(`h\le12`), which are Hardy–Littlewood / twin-prime level (only known under Siegel-zero hypotheses,
+IMRN 2023; Mikawa–Perelli–Pintz "all but `HL^{-A}`" does not cover a fixed `h`).
