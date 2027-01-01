@@ -602,3 +602,10 @@ C-S 在这个尺度上完全失效；要有任何希望必须在权重 `1/h` 上
 **死点**：多项式 `P` 的"小系数" `\xi` 让次弧界 `24\xi\int_{\mathfrak m}|S|^2\sim24\xi X\log X\sim24X`——正好是 `O(X)`，不是 `o(X)`。
 要 `o(X)` 就得有 `\int_{\mathfrak m}|S|^2=o(\xi^{-1}X\log X)`，而这就是 "Vinogradov 型次弧估计"（`\int|S|^4` 类），
 目前无条件的 `\int_{\mathfrak m}|S|^4`-型估计只给 `X^4/(\log X)^A` 量级，差得远。
+
+## 40. 筛法为什么也打不了 `h\le12` 的组合（2027-01-01 16:47）
+
+`\sum_{h\le12}c_hE(h)` 是 `\sum_{n\le X}\Lambda(n)\Lambda(n+h)` 的线性组合。Selberg 上界筛给
+`\sum_{n\le X}\Lambda(n)\Lambda(n+h)\le(4+\varepsilon)X\mathfrak S(h)`（§5.4.26 已用），下界只有 `0`；
+`c_h>0`（`\xi` 小时）时组合的上下界都拿不到。parity（Selberg）的「不能区分 `\Lambda` 与其转置」是这里的全部障碍。
+**死点**：筛只能给 `\ge0` 与 `\le(4+\epsilon)X`，中间 `[0,4X]` 里无法区分 `XS(h)`。
