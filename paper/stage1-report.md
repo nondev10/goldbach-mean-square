@@ -2493,6 +2493,14 @@ C(0)=\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X).
 *（因为 `-4\xi X=-4mX/\log X=o(X)`。）* 换言之，**临界点 `(L1)` 的全部内容就是那个"涨落" `2\sum_hE(h)\sin/(\pi h)`；
 确定性部分是 `-4\xi X`（`o(X)`），不是障碍。**
 
+#### 附注（`\Phi` 的随机模型量级）
+
+若把 `E(h)` 看成"典型大小 `\sim\sqrt X`、符号随机"的独立量，则 `\Phi=2\sum_hE(h)K(h)` 的方差
+`\approx4\sum_h\mathrm{Var}(E(h))K(h)^2\sim4X\sum_{h\lesssim1/\xi}(2\xi)^2\sim16X\xi`，
+故典型 `|\Phi|\sim4\sqrt{X/\log X}`。实测 `|\Phi|` 在 `X=10^6` 是 `\sim0.003X\sim3000`，而 `4\sqrt{X/\log X}=1076`——
+同阶但实测约大 3 倍（`E(h)` 的典型大小更像 `\sim0.007X` 而不是 `\sqrt X`）。
+**所以 `E(h)` 并不是 `\sqrt X`-量级的随机量**（至少在 `X\le10^7`）；它的真量级正是 Hardy–Littlewood 猜的 `o(X)` 的核心。
+
 #### 引理 51.5（`\kappa=1` 的 Perron 细节，补 §5.4.44/46 的"标准引理"）
 
 设 `D(s)=\sum_dg(d)d^{-s}=\frac{\zeta(1+s)}{\zeta(2+2s)}\frac1{1+2^{-1-s}}\Pi(s)`（§5.4.46），`\Pi` 在 `\mathrm{Re}\,s>-1` 绝对收敛。
