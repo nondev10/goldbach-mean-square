@@ -2051,6 +2051,11 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 数值上 `t\cdot(\frac1{C_2}-A(t))-c` 在 `t=10^6` 是 `10^{-5}` 量级 ⇒ 二阶项极小，几乎肯定有这个 power saving，但**未证**。
 **（这一条已从"数值候选"升为"条件引理"；把 `o(1/t)` 换成 `O(t^{-1-\delta})` 即可。）**
 
+**那个 power saving 大概率可证**：`D(s)=\zeta(1+s)G(s)` 的乘积 `G(s)=\prod_{p>2}(1+\frac1{(p-2)p^s})(1-p^{-1-s})` 在 `\mathrm{Re}\,s>0` 绝对收敛
+（因子 `1+O(p^{-1-\sigma})`），`D(s)` 在 `\mathrm{Re}\,s>0` 只有 `s=0` 的极点 ⇒ Perron 给
+`\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-1+\varepsilon})`（任意 `\varepsilon>0`），再 Abel 一次即可把 `o(1/t)` 换成 `O(t^{-1-\delta})`。
+**我们把它归为"待补的技术细节"（未写完整 Perron 论证）。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
