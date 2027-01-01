@@ -106,6 +106,15 @@ Let `g(d)=Π_{p|d} 1/(p−2)` (d odd squarefree), `w_d = C₂ g(d)/d`, `Σ w_d =
   A(ξ) = 2πξ [ log(1/ξ) + 1 + o(1) ],    R(X,ξ) = 2ξ X log(Xξ) − 4 ξ X + o(ξ X)   (model).
   ```
 
-The only gap is the power saving `ε(t) = −c/t + O(t^{-1−δ})` (plausible by Perron; numerically the
-error looks like `O(t^{-2})`). Numerics: `κ = 1.005, 0.988, 1.001` at `ξ = 0.001, 0.0005, 0.0002`.
+The power saving is now **proved** (§5.4.46): the Euler factor splits as
+`1 + h(p)p^{-1-s} = (1+p^{-1-s})(1+δ_p(s))`, `δ_p = 2p^{-1-s}/((p-2)(1+p^{-1-s})) = O(p^{-2-σ})`, hence
+
+```
+D(s) = ζ(1+s)/ζ(2+2s) · (1+2^{-1-s})^{-1} · Π(s),   Π absolutely convergent for Re s > −1,
+```
+
+so `D` is meromorphic on `Re s > −1` with a single pole at `s = 0`; Perron gives
+`Σ_{d≤x} g(d) = c log x + c₁ + O(x^{-δ})` (`δ<1`), hence `ε(t) = −c/t + O(t^{-1−δ})` and `κ = 1`
+**unconditionally**. Numerics: `κ = 1.005, 0.988, 1.001` at `ξ = 0.001, 0.0005, 0.0002`;
+`Π(0)=1.86878496`, `2Π(0)/(3ζ(2)) = 0.75739002` vs `c = 0.75739006`.
 
