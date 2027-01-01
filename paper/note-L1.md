@@ -39,7 +39,8 @@ Nothing on this sum: as the erratum §5.4.22 of the report records, both ranges 
 
 ## Numerical shape (X = 10^5 … 3·10^6)
 
-* `\sum wE/X=-0.0090,-0.0047,-0.0043,-0.0039,+0.0028,+0.0014` → `(L1)` holds numerically.
+* `\sum wE/X=-0.0090,-0.0047,-0.0043,-0.0039,+0.0028,+0.0014,+0.0040` (`X=10^5..4\cdot10^6`) → consistent with `(L1)`
+  but no visible decay of the ratio (it sits at `\pm0.004`), so numerics neither prove nor refute `o(X)`.
 * The sum is concentrated on `h\lesssim1/\xi`: block `[1,100]` gives the whole value, every other block is
   `\le4\cdot10^{-5}` (§5.4.49); partial sums saturate by `H\approx 1/\xi`.
 * `\max_M |F(M)|/(XM)` per decade drops from `2\cdot10^{-3}` to `1.6\cdot10^{-6}` at `M=X`.
