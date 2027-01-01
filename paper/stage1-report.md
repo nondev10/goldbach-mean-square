@@ -2591,6 +2591,11 @@ Mikawa（`X^{1/3+\varepsilon}\le H\le X`）：`\Psi(X,h)=X\mathfrak S(h)+O(XL^{-
 dyadic 版在每个块内把例外数压到 `\ll DL^{-A}`，`\sum_{h\in[D/2,D]}1/h\asymp1` 平了因子 `\log X`——**尾巴就清掉了**。
 反过来，`h\le X^{1/3}` 这一段 Mikawa 管不到：那里是孪生素数核心，`\Phi` 的数值主要贡献（`h\le12`）就在这一段里。
 
+**待办（下一轮起）**：
+(a) `h\le X^{1/3}\log X` 这一段（即 `\Phi` 的全部内容）；
+(b) 能否把 `1/3` 推小？——那要先有 `H\ge X^{\theta}`（`\theta<1/3`）的"平均孪生素数"定理，文献里没有（Mikawa / Perelli–Pintz 的 `X^{1/3+\varepsilon}` 是已知最好）；
+(c) 把 `\Phi` 的 `o(X)` 与 LP 的 `(10)` 的 `O(X)` 常数对上（§5.4.52 第 2 条）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
