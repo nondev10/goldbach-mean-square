@@ -563,3 +563,15 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 - `\sum_{d>D}w_d=\xi(1+o(1))`（Abel）；`\mathrm{tail}=2\pi\xi\langle\{2\xi d\}\rangle`，数值 `\langle\{\}\rangle\approx0.4228=1-\gamma`
   ⇒ `\kappa=\gamma+\langle\{\}\rangle\approx1`，`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，模型 `R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`。
 - 修正了此前把 `\kappa` 写成 1.049 的算术错（漏了 tail）。
+
+---
+
+## 29. 2027-01-01 08:59–：**`\langle\{2\xi d\}\rangle\to1-\gamma` 证出（模 power saving）⇒ `\kappa=1`**（§5.4.41–42）
+
+- §5.4.41：`tail` 的 Abel 和归约：`\mathrm{tail}=C_2[\sum_{k\le K}\varepsilon(kD)-2\xi\int_D^{KD}\varepsilon]`，
+  `\varepsilon(t)=A(t)-1/C_2`。
+- §5.4.42：由 `\sum_{d\le x}g(d)=c\log x+c_1+o(1)` 的 Abel 得 `\varepsilon(t)=-c/t+o(1/t)`（数值 `t\cdot\varepsilon(t)=0.75738\pm`）；
+  代入得 `\mathrm{tail}=\xi(1-\gamma)` ⇒ `\langle\{2\xi d\}\rangle\to1-\gamma`，`\kappa=\gamma+1-\gamma=1`，
+  `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，`R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`。
+- 缺口：`\varepsilon(t)=-c/t+O(t^{-1-\delta})` 的 power saving（Perron + `D(s)` 的解析延拓，待补）。CLAIMS Z22。
+- `docs/ROUTES.md` 新加 **§I 暂不使用** 表（T1–T6）。AGENTS §7.12 = 用户 2027-01-01 九条。
