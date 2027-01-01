@@ -174,3 +174,8 @@ git status --short
 16. **2027-01-01（第 19 轮）**：`LP` 的无条件范围 = `\xi\ge F(X)/\log X`（`F\to\infty`）；我们临界的 `1/(c\log X)` 在边界外。
     ratios conjecture（Conrey–Snaith 2007）§4 = 对相关、§5 = mollified second moment ⇒ `(L1)`、对相关、ratios 预测
     在同一条链上（但都是 conjecture）。记在 ATTACK-LOG §36。
+
+17. **2027-01-01（第 20 轮）**：用户："理论，理论，你现在一堆数值验证。" —— **数值不能替代定理**。
+    把"数值观察"定理化的五步模板（§5.4.51）：① 精确恒等式（h-和）；② 模型和（换和/除子展开）；
+    ③ 误差项（锯齿误差 `O(1/(M|\sin|))`，块分解得 `\sum w/|\sin|\ll\log\log X`）；
+    ④ 常数/渐近（`C(0)=X\log X-X+o(X)`、`\kappa=1`）；⑤ 汇总成定理 + 推论（`(L1)` ⇔ 涨落 `o(X)`）。
