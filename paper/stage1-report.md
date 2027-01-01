@@ -2584,6 +2584,9 @@ Mikawa（`X^{1/3+\varepsilon}\le H\le X`）：`\Psi(X,h)=X\mathfrak S(h)+O(XL^{-
 (L1)\ \Big|_{\rm crit}\iff2\sum_{h\le X^{1/3}\log X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=o(X).
 ```
 
+**奇 `h`**：`\mathfrak S(h)=0`（奇），且 `C(h)\ne0` 时 `n,n+h` 一奇一偶，偶的那个须是 `2^k`，
+故 `C(h)\ll\log X\log\log X`；奇 `h` 的贡献 `\ll(\log X)^2=o(X)`，可略。
+
 **为什么这不是 §35**：§35 用的是单个 `H=X` 的"除 `\ll X L^{-A}` 个外"，例外集可能落在最小的 `h` 上，`\sum1/h` 可到 `\log X`；
 dyadic 版在每个块内把例外数压到 `\ll DL^{-A}`，`\sum_{h\in[D/2,D]}1/h\asymp1` 平了因子 `\log X`——**尾巴就清掉了**。
 反过来，`h\le X^{1/3}` 这一段 Mikawa 管不到：那里是孪生素数核心，`\Phi` 的数值主要贡献（`h\le12`）就在这一段里。
