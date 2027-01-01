@@ -43,6 +43,24 @@ d_0=c\Big[\gamma-2\frac{\zeta'(2)}{\zeta(2)}+\frac{\log2}3+\frac{\Pi'(0)}{\Pi(0)
 
 Numbers (`p\le2\cdot10^6`): `\Pi(0)=1.86878496`, `2\Pi(0)/(3\zeta(2))=0.75739002`; `d_0/c=\gamma+0.693139` vs `\gamma+\log2=\gamma+0.693147`.
 
+## 1'. The Perron lemma being invoked
+
+**Lemma.** Let `F(s)=\sum_{n\ge1}a_nn^{-s}` converge for `\mathrm{Re}\,s>0`, extend meromorphically to
+`\mathrm{Re}\,s\ge-\delta` (`\delta>0`) with the only singularity there a simple pole at `s=0` of residue `c` and
+`F(s)=c/s+d_0+O(1)` near `0`, and satisfy `|F(s)|\ll|t|^A` on that half-plane for large `|t|`. Then for every
+`0<\delta'<\delta`
+
+```text
+\sum_{n\le x}a_n=c\log x+d_0+O(x^{-\delta'}).
+```
+
+*Sketch.* Perron's formula `\frac1{2\pi i}\int_{\sigma_0-iT}^{\sigma_0+iT}F(s)x^s\frac{ds}{s}` (`\sigma_0=1`), shift the line
+to `\mathrm{Re}\,s=-\delta'`; the residue at `s=0` is `c\log x+d_0`; the remaining integral is `O(x^{-\delta'}T^{A})` plus the
+standard horizontal/truncation errors `\ll x^{1+\sigma_0}T^{-1}` and `\ll x^{-\delta'}T^{-1}` (since `|a_n|\le...` is not
+needed separately: one takes `T` large, e.g. `T\to\infty` with the usual `O(x^{-\delta'})` bookkeeping). ∎
+
+We apply this with `\delta=\frac12` (indeed `D` is analytic on `\mathrm{Re}\,s>-\frac12` except `s=0`).
+
 ## 2. Consequence (power saving)
 
 With Perron's formula and the vertical line `\mathrm{Re}\,s=-\delta`, `0<\delta<\frac12` (polynomial growth of `\zeta(1+s)`
