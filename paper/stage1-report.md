@@ -2197,6 +2197,7 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 **次阶的猜测**：越过 `-1/2` 后下一个奇点是 `\zeta(2+2s)` 的零点 `s=\rho/2-1`（`=-3/4+i\gamma/2`），
 可以预期 `E(x)\approx-\sum_\rho\frac{x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}`，即 `1-\kappa` 的 `O(\xi^{1/2})` 振荡来自 ζ 零点
 （未证：需把 Perron 线推到 `-3/4+\varepsilon` 并控制 `1/\zeta`）。
+**数值支持**：`E(x)x^{3/4}` 在 `x=10^4..5\cdot10^7` 的 11 个点上落在 `[-1.26,1.63]`（`E` 见上表）——与 `E=O(x^{-3/4})` 的零点振荡幅度 `O(1)` 相符。
 
 **Perron 的线放在哪儿**：`\frac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-\frac12` 没有极点（那里 `\mathrm{Re}(2+2s)>1`，`\zeta` 无零点），
 所以取任意 `\delta\in(0,\frac12)` 的竖线 `\mathrm{Re}\,s=-\delta` 即可（`\zeta(1+s)` 在 `\sigma=1-\delta` 上只有多项式增长；
