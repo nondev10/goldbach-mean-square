@@ -529,3 +529,41 @@ Mikawa–Perelli–Pintz（见 Radziwiłł 的 note）：`X^{1/3+\varepsilon}\le
 ⇒ 这条"几乎处处"定理**不推 (L1)**：`(L1)` 的权重 `1/h` 对例外集只能换到 `\log K`，
 需要一个"`\sum_{\text{bad}}1/h\le L^{-A}\log H`"型的加强（或例外集本身足够小）。
 **这是 (§34 之外) 另一条"看起来差一点、其实够不着"的路——写死在这里免得重走。**
+
+---
+
+## §36 (2027-01-01, 第 19 轮) 尝试：用 Conrey–Snaith 的 ratios conjecture 算 `R(X,\xi)` 的预测
+
+**目标**：`(L1)` 的最后一格是"在 `\xi=1/(c\log X)` 上把 LP 的 `(10)` 的 `O(X)` 降到 `o(X)`"。
+换一条路：用 ratios conjecture（Conrey–Snaith 2007，PLMS；§4 就是从它推出 Montgomery 对相关）
+来**预测** `R(X,\xi)` 的渐近，看它是否 = 我们的无条件模型 `2\xi X\log(X\xi)-4\xi X`。
+
+**已知的接口**（报告 §5.4.13 / Z15，来自 LP 2000 Thm 1）：
+`R(X,\xi)\sim 2X\xi\log(X\xi)`（在 `X^{-1/2+\varepsilon}\le\xi\le1/2` 一致） ⇔ （RH 下）
+`F(X,T)\sim\frac{T}{2\pi}\log\min(X,T)`（Montgomery 对相关）。
+所以 ratios conjecture（预测 `F`）**一定会**复现 LP 的主项（它俩在文献里就是同一条等价链）。
+**因此真正要验的是低阶项**：`-4\xi X` 的那一项和 `\kappa=1` 的常数。
+
+**Conrey–Snaith Thm 4.1**（要代入的公式）：
+
+```text
+\sum_{\gamma,\gamma'\le T} f(\gamma-\gamma') = \frac{1}{(2\pi)^2}\int_0^T\Big[
+ 2\pi f(0)\log\frac t{2\pi} + \int_{-T}^T f(r)\Big(\log^2\frac t{2\pi}
+ + 2\Big( (\zeta'/\zeta)'(1+ir) + (t/2\pi)^{-ir}\zeta(1-ir)\zeta(1+ir)A(ir) - B(ir)\Big)dr\Big]dt
+ + O(T^{1/2+\varepsilon}),
+```
+
+`A(\eta)=\prod_p\frac{(1-p^{-1-\eta})(1-2/p+p^{-1-\eta})}{(1-1/p)^2}`, `B(\eta)=\sum_p(\log p/(p^{1+\eta}-1))^2`。
+
+**要代入的 test function**：把 §5.4.32 的恒等式 `R=2\xi A-X/2+S_{\rm even}` 里的
+`\sin(2\pi\xi h)/h` 认成 `f` 的 Fourier 变换（`h` ↔ `\gamma-\gamma'`）。
+这一步 `\int \sin(2\pi\xi h)\,dh/h` 型的积分在 `h\to\pm` 上的截断跟 `X` 有关；还要处理 `\log(X/h)` 的截断。
+
+**这一轮做到哪**：公式抄下来了、接口也认了；**没做完的是**把这个 `f` 代入、算出 `O(\xi X)` 的常数项
+（`-4\xi X`）。它是（`\log\frac t{2\pi}` 的低阶 + `A,B` 的项）积分出来的东西——一个 2–3 页的渐近计算。
+**这一轮的死点（精确）**：`f` 是 `\sin(2\pi\xi h)/h` 型的，它的 Fourier 变换是**区间**（`1_{|r|\le\xi}` 的
+sawtooth）；在 `h\sim1/\xi` 时 `\sin/h` 不正弦小角，所以不能只截 `f(0)` 与 `\log^2` 两项——
+`A(ir),B(ir)` 的整段都要，写不出闭式。**所以这是一条"能做但要算几页"的路，不是一句话。**
+
+**判定**：打住。——因为即使算出 `-4\xi X`，那也**只是**"ratios conjecture 与我们模型的一致"，
+不是证明。
