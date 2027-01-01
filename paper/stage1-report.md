@@ -2370,7 +2370,7 @@ Mikawa / Perelli–Pintz 的 `\Psi(X,h)=\mathfrak S(h)X+O(XL^{-A})` 对所有但
 
 **确定性部分**：由 §5.4.35 第一恒等式 `\sum_{h\le H,\ even}\frac{S(h)\sin(2\pi\xi h)}{h}=C_2\sum_d\frac{g(d)}{d}F(\lfloor H/2d\rfloor,4\pi\xi d)`
 与 `F(M,\varphi)\to(\pi-\{\varphi\}_{2\pi})/2`，得 `\sum_h\frac{S(h)\sin(2\pi\xi h)}{\pi h}\approx\frac12-\sum_d w_d\{2\xi d\}`（`\{\cdot\}` 模 1）。
-数值核对（`X=10^5`）：直接和 `0.1941`，右端 `\frac12-0.3060=0.1940` ✓（`\sum_d w_d\{2\xi d\}=0.3060`）。
+数值核对：`X=10^5`：直接和 `0.1941`，右端 `\frac12-0.3059=0.1941` ✓；`X=10^6`：直接和 `0.2533`，右端 `\frac12-0.2467=0.2533` ✓（`d\le2\cdot10^6`，`\sum w=1.00000`）。
 代入 §5.4.46 的 `\kappa=1` 形状 `\sum_d w_d\{2\xi d\}=\xi[\log(1/\xi)+1]+o(\xi)` 得 `M-\mathrm{main}=2\xi(C_0/X-\log X)-2\xi`；
 `C_0/X=\log X-1.01` ⇒ **`M-\mathrm{main}\approx-4X/\log X`**。
 数值：理论 `-0.319,-0.295,-0.266,-0.234,-0.229,-0.213` 对实测 `-0.363,-0.302,-0.260,-0.268,-0.260,-0.237`（`10^5..3\cdot10^7`）✓。
