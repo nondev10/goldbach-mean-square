@@ -589,3 +589,9 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 目标：回主线 (L1)（`h^{1/3}` 以上的平均孪生 / block 和）。规则新增第 10 条：**禁止 Waiting**。
 
 第十八轮进行中：写 `E(x)` 的显式公式（次阶），数值测试 `E(x)pprox\sum_ho A(ho/2-1)x^{ho/2-1}/(2\zeta'(ho)(ho/2-1))`。
+
+**第十八轮小结（2027-01-01 10:04–）**：
+- §5.4.47：`E(x)` 的零点展开 `E(x)=\sum_\rho A(\rho/2-1)x^{\rho/2-1}/(2\zeta'(\rho)(\rho/2-1))+O(x^{-3/4})`（启发式）；
+  数值只做到"量级一致"（截断误差本身是 `O(x^{-3/4})`）。
+- ATTACK-LOG §34：`(L1)` 的 Abel 障碍——`\sum_{h\le X}w(h)E(h)` 需要 `\sum_{M\le X}\omega(M)=o(\log X)`，
+  Mikawa 的 range 只给 `\omega\to0`，差得远。
