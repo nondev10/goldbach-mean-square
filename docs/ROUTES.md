@@ -140,3 +140,4 @@
 
 | T7 | 用 Mikawa 的"除 `O(HL^{-A})` 个 `h` 外 `E(h)=O(XL^{-A})`"推 `(L1)` | ATTACK-LOG §35：例外集的 `\sum1/h` 只能给 `\log K`，没有 `L^{-A}`，坏贡献 `O(X\log^2X)` |
 | T8 | 由平均界 `|F(M)|\le\omega(M)XM` 走 Abel 得 `(L1)` | ATTACK-LOG §34：要 `\sum_{M\le X}\omega(M)=o(\log X)`，数值 `\omega\sim10^{-5}` 也不够 |
+| T9 | 用有限  的  相关  的组合证  | 数值上临界点  ⇔ （§5.4.50）；但每个  是固定  的孪生素数级对象（parity 墙），见 ATTACK-LOG §37 |
