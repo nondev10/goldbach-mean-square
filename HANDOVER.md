@@ -626,3 +626,10 @@ ho/2-1))`。
 
 - 用户指示："理论，理论，你现在一堆数值验证。" ⇒ 本轮不做新数值，只写定理。
 - §5.4.51 临界 `S` 的定理组；ATTACK-LOG §41；CLAIMS Z25。
+
+## 33. 2027-01-01 18:15– 第二十二轮（纸面）
+
+- 新定理（§5.4.53，CLAIMS Z26）：dyadic Mikawa 把 `h>X^{1/3}\log X` 的尾巴清成 `O_A(XL^{-A})`；
+  临界 `(L1)` ⇔ `2\sum_{h\le X^{1/3}\log X}E(h)\sin(2\pi\xi h)/(\pi h)=o(X)`。
+- §5.4.51 的误差项块分解证明补完；ATTACK-LOG §42（Vaughan 分解）、§43（dyadic Mikawa 的思路）。
+- 下一步：`h\le X^{1/3}` 是孪生素数核心；已知最好范围就是 Mikawa/Perelli–Pintz 的 `H\ge X^{1/3+\varepsilon}`，没有更强的 `H` 上界。
