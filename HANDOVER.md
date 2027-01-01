@@ -606,3 +606,13 @@ ho/2-1))`。
 ## 31. 2027-01-01 15:26– 第十九轮
 
 条目：① `w_d` 的特征函数（`docs/NOTE-charfun-2027-01-01.md`，已完成）；② 按 AGENTS 要求：实质性证明尝试 → ratios conjecture 预测的推导（ATTACK-LOG §36）。
+
+**第十九轮小结（15:26–17:25）**：
+- `w_d` 特征函数（`docs/NOTE-charfun-2027-01-01.md`）：`1-\mathrm{Re}F(\alpha)\sim\pi^2|\alpha|/2`。
+- ATTACK-LOG §36：ratios conjecture 代入（Conrey–Snaith Thm 4.1）——死点：`f` 是 sawtooth。
+- **§5.4.50 重写（重要）**：`S(X,\xi)` 在 `\xi=1/\log X` 的正确值是精确 h-和（`L=2X` 自相关），
+  `S/\mathrm{main}=0.857\to0.918`（`10^5\to6.4\cdot10^7`）`=1-4/\log X+o(1)`；
+  FFT 加窗版有 padding 假象（`L=4X` 时差 `0.24X`），旧表作废。
+  `S-M=o(X)`（数值 `0.005X\to0.0005X`），且**涨落集中在 `h\le12`**：`(L1)` 临界点 ⇔ 有限个 `\Lambda\Lambda` 相关 `E(h)` 的组合。
+- ATTACK-LOG §37（死点重述）、§38（C-S 死：`\sum E^2=0.77X^3`）。
+- 已 push 到 `origin/main`（`83ce35f` 起）。
