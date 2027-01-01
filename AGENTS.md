@@ -170,3 +170,7 @@ git status --short
 
 15. **2027-01-01（第十八轮）**：FFT 自相关 `ac[k]` 的第 `k` 项是 lag `k`（`ac[0]=Σc²`）。
     算 `(L1)` 时用 `ac[1:H+1]`，否则错位一格会得出"`(L1)` 失败、比值 5.1"的假结论。真值 `/X\to0`（§5.4.48）。
+
+16. **2027-01-01（第 19 轮）**：`LP` 的无条件范围 = `\xi\ge F(X)/\log X`（`F\to\infty`）；我们临界的 `1/(c\log X)` 在边界外。
+    ratios conjecture（Conrey–Snaith 2007）§4 = 对相关、§5 = mollified second moment ⇒ `(L1)`、对相关、ratios 预测
+    在同一条链上（但都是 conjecture）。记在 ATTACK-LOG §36。
