@@ -635,3 +635,26 @@ C-S 在这个尺度上完全失效；要有任何希望必须在权重 `1/h` 上
 
 **结论（本轮死点）**：`\Phi=o(X)` 和 `(L1)` 等价，但没有任何新工具。要它成立必须有"固定 `h` 的 `\Lambda\Lambda` 相关"
 （Hardy–Littlewood）那一级的信息——parity 墙。**本轮没有推进 `\Phi`，只把其余部分全部变成定理。**
+
+## 42. 第二十二轮：Vaughan 分解打 `\Phi`（2027-01-01 18:15）
+
+**目标**：`\Phi=2\sum_{h\le X}E(h)K(h)`，`K(h)=\sin(2\pi\xi h)/(\pi h)`，`\xi=1/\log X`。
+
+**做法**：`\Phi=2\sum_{n\le X}\Lambda(n)\Big(\sum_h K(h)\Lambda(n+h)\Big)-2X\sum_hK(h)\mathfrak S(h)`。
+用 Vaughan：`\Lambda=\Lambda_\flat+\Lambda_\sharp`，
+`\Lambda_\flat(n)=-\sum_{d\le U}\mu(d)\log d\cdot\sum_{m:dm=n}1`（Type I），`\Lambda_\sharp` 是余项（Type II 双线性）。
+把 `\Lambda(n)\Lambda(n+h)` 展开成四项。
+
+- `\flat\times\flat` 项：`\sum_{d_1,d_2\le U}\mu(d_1)\log d_1\,\mu(d_2)\log d_2\sum_{m_1,m_2:\,d_1m_1+d_2m_2\equiv \cdot}\dots`
+  这是可以算的（等差数列中的格点计数）——**这是主项**，给 `X\mathfrak S(h)`；
+- 其余三项要到 `o(X)`：**双线性（Type II）**的估计要求对 `\alpha` 的 `L^2` 控制；
+  等价于"shifted convolution"的上界 `\sum_{n\le X}\Lambda(n)\Lambda(n+h)=X\mathfrak S(h)+O(X^{1-\delta})`——
+  **这正是孪生素数问题的核心**（固定 h）。
+- 可用工具：Cauchy–Schwarz 把 `\flat\times\sharp` 归到
+  `\Big(\sum_{m\le X/U}| \sum_{d\le U}\cdots|\Big)^{1/2}`；分歧项 `\sum_{d\le U}\sum_{e\le U}` 需要用
+  "divisor switching" + 大筛。**我们只能对 `h` 求和才是已知的**（`\sum_{h\le H}` 的 Barban–Davenport–Halberstam 型），
+  固定 `h` 的版本是 open。
+
+**死点**：Vaughan 分解下 `\flat\times\flat` 双和可以算，但 `\sharp\times\sharp` 的 `L^2` 双线性界只对
+"`\sum_h` 平均"成立（BDH），对固定 6 个 `h` 与权重 `K(h)` 根本不适用；
+而且 `K(h)\sim2\xi` 对 `h\lesssim1/\xi` **同号**，不能靠符号抵消把 `\flat\times\sharp` 的误差压下去。
