@@ -633,3 +633,11 @@ ho/2-1))`。
   临界 `(L1)` ⇔ `2\sum_{h\le X^{1/3}\log X}E(h)\sin(2\pi\xi h)/(\pi h)=o(X)`。
 - §5.4.51 的误差项块分解证明补完；ATTACK-LOG §42（Vaughan 分解）、§43（dyadic Mikawa 的思路）。
 - 下一步：`h\le X^{1/3}` 是孪生素数核心；已知最好范围就是 Mikawa/Perelli–Pintz 的 `H\ge X^{1/3+\varepsilon}`，没有更强的 `H` 上界。
+
+## 35. 2027-01-02 00:14–00:35 散想（用户要求 20 分钟）
+
+新文件 `docs/BRAINSTORM-2027-01-02.md`：14 条散想 + 2 张表。
+要点：① FI 的渐近筛条件 (B) 对号入座（下轮最便宜的一步）；
+② `\int_X^{2X}\Phi` 的"almost all X"路线（双平均：`t`-权 + `h`-权）；
+③ 平滑版 `S`（Gauss 权）；④ 数值小注：`X=10^7` 时 `h=48` 一个点给 `0.0589X` 的 `E(h)`。
+另：`docs/IDEAS.md` 里加了一行指针。
