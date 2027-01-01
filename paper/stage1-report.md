@@ -2444,7 +2444,11 @@ S(X,\xi)=\int_{-\xi}^{\xi}\Big|\sum_{n\le X}\Lambda(n)e(n\alpha)\Big|^2d\alpha
 `\sum_{d\le X}g(d)/|\sin(2\pi\xi d)|\ll(\log X)\sum_{d\le X}g(d)+O(\log X)\ll\log^2X`。
 （`\sum_{d\le X}g(d)\ll\log X`，由 §5.4.35/§5.4.39 的 `\sum_{d\le D}g(d)=\frac{\log D}{2C_2}+O(1)`。）∎
 
-误差核实际有多小：`\sum_dw_d/|\sin(2\pi\xi d)|=1.9,2.4,2.2`（`X=10^5,10^6,10^7`），故 `\frac1X\sum w_d/|\sin|\sim2/X` 远小于上面的粗界。
+**误差核的界（块分解）**：把 `d` 按 `m=\lfloor2\xi d\rfloor` 分块（块长 `\asymp1/(2\xi)`）。块内 `\sin(2\pi\xi d)` 的零点在 `d_m=m/(2\xi)`，
+`|\sin(2\pi\xi d)|\asymp2\pi\xi|d-d_m|`，故块内和 `\ll(\log\log X)\cdot\max_{\rm block}w_d`（用 `1/|d-d_m|` 的调和和）。
+又 `w_d\ll1/d` 单调递减（除 `g(d)` 的因子外），`\sum_m\max_{\rm block}w_d\ll\sum_dw_d=1`。
+⇒ `\sum_d w_d/|\sin(2\pi\xi d)|\ll\log\log X`，于是引理 51.4 的误差是 `O(\log\log X/X)`（比上面的粗界还好）。
+数值 `\sum_dw_d/|\sin(2\pi\xi d)|=1.9,2.4,2.2`（`X=10^5,10^6,10^7`）✓。
 
 #### 定理 51.1（临界 `S` 的精确分解）
 
