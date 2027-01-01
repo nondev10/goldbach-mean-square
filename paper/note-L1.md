@@ -37,7 +37,7 @@ Nothing on this sum: as the erratum §5.4.22 of the report records, both ranges 
 * Cauchy–Schwarz: `|\sum w E|\le(\sum E^2)^{1/2}(\sum w^2)^{1/2}`; numerically `\sum_{h\le X}E(h)^2\asymp X^3`
   (`\mathrm{rms}\asymp X`), so this gives `O(X)`, not `o(X)` (§5.4.49).
 
-## Numerical shape (X = 10^5 … 3·10^6)
+## Numerical shape (X = 10^5 … 5·10^6)
 
 * `\sum wE/X=-0.0090,-0.0047,-0.0043,-0.0039,+0.0028,+0.0014,+0.0040` (`X=10^5..4\cdot10^6`) → consistent with `(L1)`
   but no visible decay of the ratio (it sits at `\pm0.004`), so numerics neither prove nor refute `o(X)`.
