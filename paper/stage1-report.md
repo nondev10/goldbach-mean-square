@@ -2607,6 +2607,32 @@ dyadic 版在每个块内把例外数压到 `\ll DL^{-A}`，`\sum_{h\in[D/2,D]}1
 (b) 能否把 `1/3` 推小？——那要先有 `H\ge X^{\theta}`（`\theta<1/3`）的"平均孪生素数"定理，文献里没有（Mikawa / Perelli–Pintz 的 `X^{1/3+\varepsilon}` 是已知最好）；
 (c) 把 `\Phi` 的 `o(X)` 与 LP 的 `(10)` 的 `O(X)` 常数对上（§5.4.52 第 2 条）。
 
+### 5.4.54 第二十三轮：`\Phi=O(X)` 无条件（LP (10) 的一个推论），以及 `J(X,h)` 的关系（纸面）
+
+**(a) 无条件上界。** LP 2000 的 (10)（`\xi\ge\log^{10}X/X`）说 `S(X,\xi)=2X\xi\log(X\xi)+O(X)`。
+与定理 51.1（`S=\text{main}-4\xi X+2\Phi+o(\xi X)`）比较：
+
+```text
+\Phi(X)=O(X)\qquad(\text{无条件，}\xi\in[\log^{10}X/X,\tfrac14]).
+```
+
+这是目前 `\Phi` 的无条件最好界（`O(X)`），而我们要的是 `o(X)`。**缺口就是这整个 `O(X)`。**
+
+**(b) 和 `J(X,h)` 的关系。** 把 `\psi(x+h)-\psi(x)=\sum_{x<n\le x+h}\Lambda(n)` 平方、对 `x` 积分：
+
+```text
+J(X,h)=\int_0^X(\psi(x+h)-\psi(x)-h)^2dx=\sum_{|d|\le h}(h-|d|)\int\Lambda(n)\Lambda(n+d)\,dx\text{-权重} + \dots
+```
+
+展开后含 `\sum_{d\le h}(h-d)C(d)` 的加权（每对 `n,m` 的权重 `(h-|n-m|)(X-\max)`）。
+所以 LP 定理 2(ii)（`J(X,h)\sim hX\log(X/h)`，无条件对 `h\le f(X)\log X`）说的是：
+**`C(d)` 在 `d\le h\approx\log X` 的加权平均**。它和我们的 `\Phi` 差一个权重：
+`\Phi` 的权是 `\sin(2\pi\xi d)/(\pi d)`（`\xi=1/\log X`），`J` 的权是 `h-d`。
+两者都是 `d\lesssim1/\xi=\log X` 的窗口；但 `J` 的定理只到 `h=f(X)\log X`，正好差一个常数倍——
+**`h=c\log X` 的 `J` 渐近（= LP 的 `f\to` 常数）和我们的 `\Phi=o(X)` 是同一道墙的两面。**
+
+**(c) 这一轮没有新工具**：`\Phi=o(X)` 仍开。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
