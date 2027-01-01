@@ -2067,6 +2067,25 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 - **ROUTES §I 暂不使用**（T1–T6）；AGENTS §7.12（用户九条）。
 - 主目标（哥猜）没有动：仍是 `(L1)`/parity；本轮是把它周边最后一个常数钉死。
 
+### 5.4.44 power saving 的 Perron 论证（把 §5.4.42 的缺口写成一条标准引理）
+
+**引理 44.1（Perron）** 若 `D(s)=\sum_d g(d)d^{-s}` 能解析延拓到 `\mathrm{Re}\,s\ge-\delta`（`\delta>0`），
+在 `s=0` 只有一阶极点（留数 `c`）且其余解析、并在竖线上有 `|D(s)|\ll |t|^{A}`（标准），则
+
+```text
+\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-\delta+\varepsilon})\qquad(\forall\ \varepsilon>0).
+```
+
+*证明*：Perron `\frac1{2\pi i}\int_{\sigma_0-iT}^{\sigma_0+iT}D(s)x^s\frac{ds}{s}` 把线移到 `\mathrm{Re}\,s=-\delta`：
+被积函数在 `s=0` 的留数就是 `c\log x+c_1`，剩下的是 `O(x^{-\delta+\varepsilon})`。∎
+
+**我们缺的是**：`D(s)=\zeta(1+s)G(s)`，`G(s)=\prod_{p>2}\big(1+\frac1{(p-2)p^s}\big)(1-p^{-1-s})` 的乘积只在 `\mathrm{Re}\,s>0` 收敛，
+**越过 `\mathrm{Re}\,s=0` 的解析延拓我们没有**（`p-2` 这个局部因子不是 ζ 的乘积能直接表达的：展开
+`1+\frac{p^{-s}}{p-2}=1+\sum_{j\ge0}2^jp^{-1-s-j}`，而系数 `2^j` 增长 ⇒ 不能像 ζ 那样逐项写成 ζ 的乘积）。
+
+**数值旁证**（`\varepsilon(t)=-c/t+O(t^{-2})` 的形状，§5.4.42）：`t^2\varepsilon+c t` 在 `2\cdot10^3..2\cdot10^6` 是 `O(10)`。
+⇒ `\delta=1` 的 power saving 在数值上成立；**引理 44.1 的假设（延拓）是唯一没写的**。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
