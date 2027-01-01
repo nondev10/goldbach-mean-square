@@ -2168,6 +2168,10 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]` 无条件，模型 `R(X,\xi)=2\xi X\log(X\xi)-4\xi X+o(\xi X)` 无条件
 （仍然**只是 `R` 的渐近式**——它并不导致哥猜；哥猜仍卡在 `(L1)`/parity）。
 
+**Perron 的线放在哪儿**：`\frac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-\frac12` 没有极点（那里 `\mathrm{Re}(2+2s)>1`，`\zeta` 无零点），
+所以取任意 `\delta\in(0,\frac12)` 的竖线 `\mathrm{Re}\,s=-\delta` 即可（`\zeta(1+s)` 在 `\sigma=1-\delta` 上只有多项式增长；
+`|\delta_p|\le Cp^{-2+\delta}` 仍可和）。**不需要**越到 `-\frac34` 那条 ζ 零点的线。
+
 前面 §5.4.44 里"`D` 不能化成 ζ-商"的说法要**改**：化不成 ζ 的**商**（因为 `h(p)\ne1`），
 但能化成 `\zeta`-商 **乘以一个 `\mathrm{Re}\,s>-1` 解析的乘积 `\Pi`**——这就够用了。
 
