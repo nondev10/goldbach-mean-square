@@ -2332,6 +2332,8 @@ E(x)=\sum_\rho\frac{A(\rho/2-1)\,x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}\ +\ O(x^
 
 **分解** `\Delta=(M-\mathrm{main})+(\mathrm{emp}-M)`：把 `C(h)`（`h\ge1`）换成模型 `XS(h)`，`S(h)=2C_2\prod_{p|h}\frac{p-1}{p-2}`（偶 `h`，奇 `h` 为 0），
 `C(0)` 用真值，得 `M`。数值 `S-M=(-0.0049,-0.0032)\cdot X`（`X=10^5,10^6`）：**涨落只有 0.3%–0.5% 的 X**。
+十点表 `(S-M)/X`：`-0.0049(10^5),-0.0047(3\cdot10^5),-0.0032(10^6),+0.0020(2\cdot10^6),+0.0019(5\cdot10^6),+0.0012(10^7),-0.0002(1.5\cdot10^7),-0.0002(2\cdot10^7),-0.0004(4\cdot10^7),-0.0005(6.4\cdot10^7)`
+—— 量级 `\le0.005X` 且在往下缩（`0.005\to0.0005`）。
 
 **确定性部分**：由 §5.4.35 第一恒等式 `\sum_{h\le H,\ even}\frac{S(h)\sin(2\pi\xi h)}{h}=C_2\sum_d\frac{g(d)}{d}F(\lfloor H/2d\rfloor,4\pi\xi d)`
 与 `F(M,\varphi)\to(\pi-\{\varphi\}_{2\pi})/2`，得 `\sum_h\frac{S(h)\sin(2\pi\xi h)}{\pi h}\approx\frac12-\sum_d w_d\{2\xi d\}`（`\{\cdot\}` 模 1）。
