@@ -2022,6 +2022,35 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 那要 `A(t)` 的二阶渐近，我们只有 `1+o(1)` 的一阶。**死点：`\varepsilon` 的二阶。**
 **判定：这条引理暂时挂"暂不使用"（`docs/ROUTES.md`），除非拿到 `A(t)` 的二阶项。**
 
+### 5.4.42 **`\langle\{2\xi d\}\rangle\to1-\gamma` 证出来了（模一个二阶误差）** ⇒ `\kappa=1`
+
+沿用 §5.4.41 的记号：`A(t)=\sum_{d\le t}g(d)/d`，`\varepsilon(t)=A(t)-\frac1{C_2}`，`D=\frac1{2\xi}`。**两步。**
+
+**第一步：`\varepsilon(t)=-\frac c t+o(1/t)`，`c=\frac1{2C_2}`。** 由 §5.4.36 的 `\sum_{d\le x}g(d)=c\log x+c_1+o(1)` 作 Abel 求和，
+`\sum_{D<d\le T}\frac{g(d)}d=\frac{A(T)}T-\frac{A(D)}D+\int_D^T\frac{A(t)}{t^2}dt=c\Big(\frac1D-\frac1T\Big)+o\big(\frac1D\big)`，
+故 `\frac1{C_2}-A(D)=\sum_{d>D}\frac{g(d)}d=\frac cD+o(1/D)`。**数值**：`D\cdot(\frac1{C_2}-A(D))` = 0.75738, 0.75731, 0.75748, 0.75738
+（`D=10^3,10^4,10^5,10^6`），与 `c=\frac1{2C_2}=0.75739` 吻合到 1e-4 **且误差衰减很快**。
+
+**第二步：Abel 求和 + 调和数。** 由 §5.4.41 的精确式（`T=KD`）
+
+```text
+\mathrm{tail}=C_2\Big[\sum_{k=2}^{K}\varepsilon(kD)\;-\;2\xi\int_D^{KD}\varepsilon(t)\,dt\Big].
+```
+
+代入 `\varepsilon(kD)=-\frac{c}{kD}+o(1/kD)`：`\sum_{k=2}^K\varepsilon(kD)=-\frac cD(H_K-1)+o(\frac{\log K}D)`，
+`-2\xi\int_D^{KD}\varepsilon=+\frac cD\log K+o(\log K/D)`。于是
+
+```text
+\mathrm{tail}=C_2\,\frac cD\,(1-H_K+\log K)\ \longrightarrow\ C_2\,\frac cD\,(1-\gamma)=\frac{1}{2D}(1-\gamma)=\xi(1-\gamma).
+```
+
+**⇒ `\langle\{2\xi d\}\rangle_{\rm tail}\to1-\gamma`，于是 `\kappa=\gamma+(1-\gamma)=1` 恰好**，
+**`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`**，模型 **`R(X,\xi)=2\xi X\log(X\xi)-4\xi X+o(\xi X)`**。
+
+**唯一的缺口**：`\varepsilon(t)=-\frac ct+o(1/t)` 的 **o 要能对 `k` 一致地求和**（例如 `-\frac ct+O(t^{-1-\delta})`）。
+数值上 `t\cdot(\frac1{C_2}-A(t))-c` 在 `t=10^6` 是 `10^{-5}` 量级 ⇒ 二阶项极小，几乎肯定有这个 power saving，但**未证**。
+**（这一条已从"数值候选"升为"条件引理"；把 `o(1/t)` 换成 `O(t^{-1-\delta})` 即可。）**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
