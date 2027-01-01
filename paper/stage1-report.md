@@ -2049,6 +2049,8 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 
 **唯一的缺口**：`\varepsilon(t)=-\frac ct+o(1/t)` 的 **o 要能对 `k` 一致地求和**（例如 `-\frac ct+O(t^{-1-\delta})`）。
 数值上 `t\cdot(\frac1{C_2}-A(t))-c` 在 `t=10^6` 是 `10^{-5}` 量级 ⇒ 二阶项极小，几乎肯定有这个 power saving，但**未证**。
+**二阶形状**（`t^2(\frac1{C_2}-A(t))-ct`）：`t=2\cdot10^3,2\cdot10^4,2\cdot10^5,2\cdot10^6` 给 `2.96,5.61,10.09,-48.05`
+—— 量级 `O(1)`，即 `\varepsilon(t)=-c/t+O(t^{-2})` 的数值形状（`\delta=1` 的 power saving 看起来成立）。
 **（这一条已从"数值候选"升为"条件引理"；把 `o(1/t)` 换成 `O(t^{-1-\delta})` 即可。）**
 
 **那个 power saving 大概率可证**：`D(s)=\zeta(1+s)G(s)` 的乘积 `G(s)=\prod_{p>2}(1+\frac1{(p-2)p^s})(1-p^{-1-s})` 在 `\mathrm{Re}\,s>0` 绝对收敛
