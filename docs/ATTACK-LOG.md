@@ -486,3 +486,29 @@ C–S 给的上界：`0.375·6.2\cdot10^4=2.3\cdot10^4=0.023X\ll X` ✓。
 但无条件的工具只到 `16X^2H`。**同 parity 墙的变体。**
 
 **下一步**：这条写死后，v2 侧关于单点 DNS 的所有已定义工具到此为止（§5.4.6–33）。下一轮改挑 `docs/ROUTES.md` 里别的 ★。
+
+---
+
+## §34 (2027-01-01, 第十八轮) 把 (L1) 的偏和门槛写准：Mikawa 的 `H\ge X^{1/3+\varepsilon}` 段为什么不够
+
+记 `F(M)=\sum_{h\le M}E(h)`，`w(h)=\sin(2\pi\xi h)/h`，`\xi=1/(c\log X)`。Abel：
+
+```text
+\sum_{h\le X}w(h)E(h)=F(X)w(X)-\sum_{M<X}F(M)\big(w(M+1)-w(M)\big),\qquad
+|w(M+1)-w(M)|\le 2\pi\xi/M+1/M^2.
+```
+
+于是若 `|F(M)|\le \omega(M)\,XM`，则
+
+```text
+\Big|\sum_{h\le X}w(h)E(h)\Big|\ \lesssim\ X\omega(X)+\xi X\sum_{M<X}\omega(M).
+```
+
+- Mikawa 型（`h\ge X^{1/3+\varepsilon}`）给的是 `\omega\to0`（在 `M\ge X^{1/3+\varepsilon}` 段），
+  但上式第二项里 `\omega` 前面**没有衰减因子**：`\xi X\sum_{M=1}^{X}\omega(M)`，段数 `X^{1}`
+  ⇒ 只得到 `O(\xi X^{2}\omega)`，**比 `o(X)` 差 `X/\log X`**。
+  要让 Abel 走通，需要 `\sum_{M\le X}\omega(M)=o(1/\xi)=o(\log X)`，即**平均 `\omega` 约 `o(\log X/X)`**——
+  现有定理差得远（它们只给 `\omega\to0`）。
+- **结论**：`(L1)` 不是"把 Mikawa 的 `H` 推小"就能做的；需要的是 `F(M)` 的**逐段对消**
+  （`\sin` 在尺度 `\log X` 上慢变 ⇒ 需要长约 `\log X` 的 block 和一致地小）。
+  这是与"孪生素数的平均"完全不同的一条更细的要求。**记为死点 A34。**
