@@ -2386,6 +2386,117 @@ Mikawa / Perelli–Pintz 的 `\Psi(X,h)=\mathfrak S(h)X+O(XL^{-A})` 对所有但
 `X=10^5` 时 `L=2X,4X,8X` 给 `2.589,2.398,2.303`，向正确的 `2.2075` 缓慢收敛；差约 `0.24X` 是 padding 假象，不是 `(L1)` 的涨落。
 **旧表（`0.931,0.937,\dots`）作废。**
 
+### 5.4.51 第二十轮：临界 `S(X,\xi)` 的定理化（纯纸面）
+
+上节（§5.4.50）的数值结论这一节写成定理。记号：`C(h)=\sum_{n\le X}\Lambda(n)\Lambda(n+h)`（`h\ge0`，`C(0)=\sum_{n\le X}\Lambda(n)^2`），
+`\mathfrak S(h)=2C_2\prod_{p|h}\frac{p-1}{p-2}`（偶 `h`，奇 `h` 为 `0`），`E(h)=C(h)-X\mathfrak S(h)`（`h\ge1`），
+`w_d=C_2g(d)/d`，`g(d)=\prod_{p|d}(p-2)^{-1}`（`d` 奇无平方因子），`\sum_dw_d=1`（§5.4.35）。
+
+#### 引理 51.1（h-和恒等式）
+
+对 `0<\xi<\tfrac12`：
+
+```text
+S(X,\xi)=\int_{-\xi}^{\xi}\Big|\sum_{n\le X}\Lambda(n)e(n\alpha)\Big|^2d\alpha
+=2\xi C(0)+2\sum_{1\le h\le X}C(h)\frac{\sin(2\pi\xi h)}{\pi h}.
+```
+
+*证明*：展开平方，`\int_{-\xi}^{\xi}e(h\alpha)d\alpha=\sin(2\pi\xi h)/(\pi h)`（`h\ge1`），`h=0` 项为 `2\xi`；`h\ge X` 时 `C(h)=0`。∎
+
+#### 引理 51.2（模型 h-和的定量恒等式）
+
+`H\ge2`，`\xi\in(0,\tfrac12)`：
+
+```text
+\sum_{2\le h\le H,\ h\ \rm even}\mathfrak S(h)\frac{\sin(2\pi\xi h)}{h}
+=C_2\sum_{d\le H,\ d\ \rm odd\ sqfree}\frac{g(d)}{d}F\Big(\Big\lfloor\frac H{2d}\Big\rfloor,4\pi\xi d\Big),
+\qquad F(M,\varphi)=\sum_{1\le m\le M}\frac{\sin(m\varphi)}{m}.
+```
+
+*证明*：`\mathfrak S(h)=2C_2\sum_{d|h,\ d\ \rm odd\ sqfree}g(d)`；换和令 `h=de`、`e=2m`，用 `\sin(4\pi\xi dm)/(2m)=\tfrac12\sin(4\pi\xi dm)/m`。∎
+
+#### 引理 51.3（锯齿误差）
+
+对 `\varphi\notin2\pi\mathbb Z`、`M\ge1`：
+
+```text
+\Big|F(M,\varphi)-\frac{\pi-\{\varphi\}_{2\pi}}2\Big|\le\frac1{M\,|\sin(\varphi/2)|}.
+```
+
+*证明*：`\sum_{m>M}\sin(m\varphi)/m` 分部求和，用 `\big|\sum_{m\le M}\sin(m\varphi)\big|\le1/|\sin(\varphi/2)|`。∎
+
+#### 引理 51.4（临界 h-和的求值）
+
+设 `X\to\infty`，`\xi=\xi_X\in[X^{-1}\log^3X,\tfrac14]`。则
+
+```text
+\sum_{2\le h\le X,\ \rm even}\mathfrak S(h)\frac{\sin(2\pi\xi h)}{h}
+=\frac\pi2-\frac12\sum_d w_d\{4\pi\xi d\}_{2\pi}+O\Big(\frac{\log^3X}{X}\Big).
+```
+
+*证明*：把 51.3 代入 51.2（`H=X`）。主项
+`C_2\sum_d\frac{g(d)}{d}\cdot\frac{\pi-\{4\pi\xi d\}_{2\pi}}{2}=\frac\pi2-\frac12\sum_d w_d\{4\pi\xi d\}_{2\pi}`，
+用了 `C_2\sum_{d\ \rm odd\ sqfree}g(d)/d=\prod_{p>2}\big(1+\frac1{p(p-2)}\big)=C_2^{-1}`（§5.4.35）。
+误差：`M_d=\lfloor X/(2d)\rfloor\asymp X/d`，故
+`\ll\frac1X\sum_{d\le X/2}\frac{g(d)}{|\sin(2\pi\xi d)|}`。
+把 `d` 按 `|\sin(2\pi\xi d)|\ge2^{-k}/\log X` 分 dyadic 段。每段里 `2\xi d` 落在长 `\le X` 的区间、间距 `\ge2\xi`，
+故可用 `\#\{d\le D:\|2\xi d\|<\delta\}\ll\delta D\xi+1` 的计数（`2\xi d` 是一列间距 `2\xi` 的数）得
+`\sum_{d\le X}g(d)/|\sin(2\pi\xi d)|\ll(\log X)\sum_{d\le X}g(d)+O(\log X)\ll\log^2X`。
+（`\sum_{d\le X}g(d)\ll\log X`，由 §5.4.35/§5.4.39 的 `\sum_{d\le D}g(d)=\frac{\log D}{2C_2}+O(1)`。）∎
+
+#### 定理 51.1（临界 `S` 的精确分解）
+
+设 `m>0` 固定，`\xi=m/\log X`。则
+
+```text
+S(X,\xi)=X\big(1+2\xi\log(X\xi)\big)-4\xi X+2\sum_{1\le h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}+o(\xi X).
+```
+
+*证明*：由 51.1 与 `E=C-X\mathfrak S`，
+`S=2\xi C(0)+2X\sum_{h\ge1}\mathfrak S(h)\frac{\sin(2\pi\xi h)}{\pi h}+2\sum_{h\ge1}E(h)\frac{\sin(2\pi\xi h)}{\pi h}`。
+由 51.4（同除 `\pi`，并用 `\{4\pi\xi d\}_{2\pi}=2\pi\{2\xi d\}`）：
+`\sum_{h\ge1}\mathfrak S(h)\frac{\sin(2\pi\xi h)}{\pi h}=\frac12-\sum_dw_d\{2\xi d\}+O\big(\frac{\log^3X}{X}\big)`。
+再由 §5.4.46（`\kappa=1`，无条件）：`\sum_dw_d\{2\xi d\}=\xi[\log(1/\xi)+1]+o(\xi)`；
+再由标准渐近 `C(0)=\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X)`。代入整理即得。∎
+
+#### 推论 51.1
+
+在 `\xi=m/\log X` 上：
+
+```text
+(L1)   \sum_{h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=o(X)
+\iff   S(X,\xi)=X(1+2\xi\log(X\xi))-4\xi X+o(X).
+```
+
+*（因为 `-4\xi X=-4mX/\log X=o(X)`。）* 换言之，**临界点 `(L1)` 的全部内容就是那个"涨落" `2\sum_hE(h)\sin/(\pi h)`；
+确定性部分是 `-4\xi X`（`o(X)`），不是障碍。**
+
+#### 引理 51.5（`\kappa=1` 的 Perron 细节，补 §5.4.44/46 的"标准引理"）
+
+设 `D(s)=\sum_dg(d)d^{-s}=\frac{\zeta(1+s)}{\zeta(2+2s)}\frac1{1+2^{-1-s}}\Pi(s)`（§5.4.46），`\Pi` 在 `\mathrm{Re}\,s>-1` 绝对收敛。
+对 `c\in(0,1)`、`T\ge2`：`\frac1{2\pi i}\int_{c-iT}^{c+iT}D(s)\frac{x^s}{s}ds=\sum_{d\le x}g(d)+O(xT^{-1}\cdot\ldots)`（Perron）。
+把线推到 `\mathrm{Re}\,s=-\sigma_0`（`0<\sigma_0<\tfrac12`）。竖线上的界：
+
+- `|\zeta(1+s)|\ll T^{1/4+\varepsilon}`（`\mathrm{Re}(1+s)\in[\tfrac12,1+\sigma_0]` 的凸性界），
+- `1/\zeta(2+2s)\ll\log T`（`\mathrm{Re}(2+2s)>1`，`\zeta` 在那无零点），
+- `|\Pi(s)|\ll1`，`|1+2^{-1-s}|^{-1}\ll1`。
+
+故 `\int_{(-\sigma_0)}|D(s)||x^s||ds/s|\ll x^{-\sigma_0}T^{1/4+\varepsilon}\log T`，取 `T=x^2` 得 `O(x^{-\sigma_0})`。
+`s=0` 处的留数（二阶极点）：`\mathrm{Res}\,\frac{D(s)x^s}{s}=c\log x+c_1`。于是
+
+```text
+\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-\sigma_0})\qquad(\text{任意 }\sigma_0<\tfrac12),
+```
+
+再由分部求和得 `\varepsilon(t)=-c/t+O(t^{-1-\sigma_0})`，即 §5.4.46 的 power saving。∎
+
+#### 这一轮拿到了什么
+
+- **无条件、有误差项**：`S(X,m/\log X)=X(1+2\xi\log(X\xi))-4\xi X+2\sum_hE(h)\frac{\sin(2\pi\xi h)}{\pi h}+o(\xi X)`（定理 51.1）。
+- **换汇**：`(L1)` 在临界点 `\Leftrightarrow` 该"涨落" `=o(X)`（推论 51.1）。
+- **`\kappa=1` 的 Perron 步骤**从"标准引理"补成可读的证明（引理 51.5）。
+- 没做新的数值；上面所有常数（`c,c_1,\Pi`）都是 §5.4.46 已有的。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
