@@ -61,6 +61,7 @@ python scripts/verify.py sieve --limit 100000000 # 大范围证据（非定理�
 - [`docs/SURVEY.md`](docs/SURVEY.md) —— 现状、文献、形式化生态（含对 `references/` 的核对）
 - [`docs/STATUS.md`](docs/STATUS.md) —— 每条定理的 `#print axioms` 输出
 - [`AGENTS.md`](AGENTS.md) / [`HANDOVER.md`](HANDOVER.md) —— 工作约定与交接
+- [`paper/note-L1.md`](paper/note-L1.md) —— `(L1)` 现状（第 18 轮）
 
 ## 诚实声明
 
