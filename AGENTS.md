@@ -155,3 +155,10 @@ git status --short
     7) 明确数值验证的用途（慎用大规模验证）；
     8) 运行验证时不要停手（否则不计工时）；
     9) 路线图要有"**暂不使用**"一级（见 `docs/ROUTES.md` §I），有否证的也记。
+
+13. **2027-01-01（第十七轮）**：
+    - `\kappa=1`：`\langle\{2\xi d\}\rangle\to1-\gamma` 来自 **Abel 求和 + 调和数 `H_K=\log K+\gamma`**（`\varepsilon(t)=-c/t` 的天生 `\gamma`）。
+      这类"常数由 Euler 常数来"的机制要记住：`\sum_{k\le K}1/k=\log K+\gamma`。
+    - `\sum_{d\le x}g(d)-c\log x-c_1` 的误差小到 `\sim10/x`（数值），`D(s)=\zeta(1+s)G(s)` 的 `G` 只在 `\mathrm{Re}s>0` 由欧拉乘积收敛；
+      **越过 0 的解析延拓没有** ⇒ Perron 的 power saving 未写（引理 44.1 的假设）。
+    - **别用 `wait` 计时**：用户明确说会禁掉 Waiting 功能——真没活就写文档/推导，不要空转。
