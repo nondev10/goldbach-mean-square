@@ -2128,6 +2128,49 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 **结论：`\kappa=1` 的分水岭确实是 `\mathrm{Re}\,s<0` 的解析延拓（引理 44.1），不是任何 log-saving 能替代的。**
 （数值上 `E(t)` 在 `t=10^3..10^6` 只有 `10^{-5}..10^{-3}`，比任何 `(\log)^{-N}` 都小得多，power saving 几乎是确定的。）
 
+### 5.4.46 **延拓做出来了**：`D(s)` 的欧拉因子可以拆出 `(1+p^{-1-s})` ⇒ `\kappa=1` 无条件
+
+**关键观察**：`D(s)=\prod_{p>2}\big(1+\frac{h(p)}{p^{1+s}}\big)`，`h(p)=\frac p{p-2}=1+\frac2{p-2}`。
+把 `1+\frac{h(p)}{p^{1+s}}` 与 `1+p^{-1-s}` 比一比：二者的第一项 `p^{-1-s}` 一模一样，**差是二阶的**：
+
+```text
+1+\frac{h(p)}{p^{1+s}}=\big(1+p^{-1-s}\big)\big(1+\delta_p(s)\big),\qquad
+\delta_p(s)=\frac{p^{-1-s}(h(p)-1)}{1+p^{-1-s}}=\frac{2\,p^{-1-s}}{(p-2)(1+p^{-1-s})}=O\big(p^{-2-\sigma}\big).
+```
+
+于是对 `\mathrm{Re}\,s>0`
+
+```text
+D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
+\qquad \Pi(s)=\prod_{p>2}\big(1+\delta_p(s)\big),
+```
+
+而 `\Pi` 的乘积在 **`\mathrm{Re}\,s>-1`** 绝对收敛（`\sum_p|\delta_p|\le\sum_p 2p^{-2-\sigma}<\infty`，且 `1+p^{-1-s}\ne0`）。
+`\zeta(1+s)/\zeta(2+2s)` 除去 `s=0` 的一阶极点外是亚纯的 ⇒ **`D(s)` 亚纯延拓到 `\mathrm{Re}\,s>-1`，在 `s=0` 只有一阶极点**。
+
+**留数与常数对得上**（数值，`p\le2\cdot10^6`）：
+`\Pi(0)=1.86878496`，`\frac{2\Pi(0)}{3\zeta(2)}=0.75739002` 对 `c=\frac1{2C_2}=0.75739006` ✓（`2/(3\zeta(2))` 来自 `\frac1{\zeta(2)}\cdot\frac1{1+2^{-1}}`）；
+`c_1/c=\gamma-2\frac{\zeta'(2)}{\zeta(2)}+\frac{\log2}3+\frac{\Pi'(0)}{\Pi(0)}=\gamma+0.693139` 对 `\gamma+\log2=\gamma+0.693147` ✓。
+
+**推论（power saving，无条件）**：由标准的 Perron 论证（引理 44.1，延拓到 `\mathrm{Re}\,s\ge-\delta`，`\delta<1` 任意）
+
+```text
+\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-\delta})\qquad(\text{任意 }\delta<1).
+```
+
+```text
+\Rightarrow\quad \sum_{d>D}\frac{g(d)}d=\frac cD+O(D^{-1-\delta})
+\Rightarrow\quad \varepsilon(t)=-\frac ct+O(t^{-1-\delta})
+\Rightarrow\quad \kappa=1\ \text{无条件}.
+```
+
+**所以 §5.4.42 的缺口被填掉了**：`\langle\{2\xi d\}\rangle\to1-\gamma` 无条件，
+`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]` 无条件，模型 `R(X,\xi)=2\xi X\log(X\xi)-4\xi X+o(\xi X)` 无条件
+（仍然**只是 `R` 的渐近式**——它并不导致哥猜；哥猜仍卡在 `(L1)`/parity）。
+
+前面 §5.4.44 里"`D` 不能化成 ζ-商"的说法要**改**：化不成 ζ 的**商**（因为 `h(p)\ne1`），
+但能化成 `\zeta`-商 **乘以一个 `\mathrm{Re}\,s>-1` 解析的乘积 `\Pi`**——这就够用了。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
