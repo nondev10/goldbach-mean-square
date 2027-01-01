@@ -1999,6 +1999,29 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 - 修正：此前 `\kappa=1.049` 是算错+漏 tail 项。
 - 未证：`\langle\{2\xi d\}\rangle\to1-\gamma`（数值 0.4211–0.4255，均值 0.4228）。
 
+### 5.4.41 试证 `\langle\{2\xi d\}\rangle\to1-\gamma`（未成，但归约写完）
+
+记 `A(t)=\sum_{d\le t}\frac{g(d)}d\to\frac1{C_2}`，`\varepsilon(t)=A(t)-\frac1{C_2}`，`D=\frac1{2\xi}`，`h(d)=\{2\xi d\}`。
+对 `T=KD` 做 Abel 求和（`h` 在 `t=kD` 处跳 `-1`，其余处 `dh=2\xi dt`）：
+
+```text
+\sum_{D<d\le T}\frac{g(d)}{d}\,h(d)
+= A(T)h(T)-A(D)h(D)-\int_D^T A(t)\,dh(t)
+= -2\xi\int_D^{T}A(t)\,dt+\sum_{k=2}^{K}A(kD)
+= -2\xi\int_D^{KD}\varepsilon(t)\,dt+\sum_{k=2}^{K}\varepsilon(kD),
+```
+
+（主项 `2\xi(T-D)=K-1` 与 `\sum_{k=2}^K\frac1{C_2}` 的 `K-1` 项**正好相消**）。于是
+
+```text
+\mathrm{tail}=C_2\lim_{K\to\infty}\Big[\sum_{k=2}^{K}\varepsilon(kD)-2\xi\int_D^{KD}\varepsilon(t)\,dt\Big].
+```
+
+`(1/C_2)-A(t)=\sum_{d>t}g(d)/d=\frac c t+o(1/t)`（Abel，`c=\frac1{2C_2}`）⇒ 两项的**主项再次相消**
+（`-2\xi c\log K` vs `+2\xi c\log K`）。所以 `1-\gamma` 只能来自 `\varepsilon` 的**第二阶**（`O(1/t^2)` 那一项）——
+那要 `A(t)` 的二阶渐近，我们只有 `1+o(1)` 的一阶。**死点：`\varepsilon` 的二阶。**
+**判定：这条引理暂时挂"暂不使用"（`docs/ROUTES.md`），除非拿到 `A(t)` 的二阶项。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
