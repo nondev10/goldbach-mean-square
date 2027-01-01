@@ -583,3 +583,7 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
 `\Pi` 在 `\mathrm{Re}\,s>-1` 绝对收敛 ⇒ `D` 在 `\mathrm{Re}\,s>-1` 亚纯（只在 0 有单极点）⇒ Perron 给 power saving
 ⇒ **`\kappa=1` 无条件**（`\langle\{2\xi d\}\rangle\to1-\gamma`，`R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`）。
 数值：`\Pi(0)=1.86878496`，`2\Pi(0)/(3\zeta(2))=0.75739002` 对 `c=0.75739006`；`c_1/c` 也符。
+
+## 30. 2027-01-01 10:04– 第十八轮（起点）
+
+目标：回主线 (L1)（`h^{1/3}` 以上的平均孪生 / block 和）。规则新增第 10 条：**禁止 Waiting**。
