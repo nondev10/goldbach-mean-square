@@ -42,6 +42,18 @@ python scripts/verify.py exact --limit 20000     # 独立镜像验证
 python scripts/verify.py sieve --limit 100000000 # 大范围证据（非定理）
 ```
 
+## 近期结果（单点 DNS 的矩，2026-12-31 – 2027-01-01）
+
+记 `R(X,\xi)=\int_{|\alpha|\le\xi}|S(\alpha)-T(\alpha)|^2d\alpha`（`S=\sum_{n\le X}\Lambda(n)e(n\alpha)`，`T=1/(1-e(-\alpha))`），`0<\xi\le1/4`。
+
+- **无条件**：`\xi X\log X-(1+2\xi)X\le R(X,\xi)\le4\xi X\log X+10X`（报告 §5.4.24、§5.4.26）。
+- **精确恒等式**：`R=2\xi A-X/2+S_{\rm even}`（§5.4.32）。
+- **模型闭式**：`R=2\xi X\log X-2\xi X-\frac X\pi A(\xi)`，`A(\xi)=\sum_dw_d\{4\pi\xi d\}`，`w_d=C_2g(d)/d`，`\sum w_d=1`（§5.4.35）。
+- **无条件常数项**：`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，故 `R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`（§5.4.42、§5.4.46）。
+- 主缺口：`(L1)`（平均孪生素数，`H=\log X`）；等价地 parity 墙。**不推哥猜。**
+
+详见 `paper/stage1-report.md` §5.4 与 `docs/DISTANCE.md`。
+
 ## 文档
 
 - [`ROUTE.md`](ROUTE.md) —— 与邻居 `v1/` 的路线切分（避免重复劳动）
