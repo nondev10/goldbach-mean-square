@@ -602,3 +602,7 @@ ho/2-1))`。
   Mikawa 的 range 只给 `\omega\to0`，差得远。
 
 **第十八轮结束 11:04**（10:04–11:04，55+ commits）：§5.4.47–49、ATTACK-LOG 34/35、ROUTES T7/T8。主目标未动：`(L1)`/parity 仍是墙。
+
+## 31. 2027-01-01 15:26– 第十九轮
+
+条目：① `w_d` 的特征函数（`docs/NOTE-charfun-2027-01-01.md`，已完成）；② 按 AGENTS 要求：实质性证明尝试 → ratios conjecture 预测的推导（ATTACK-LOG §36）。
