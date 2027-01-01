@@ -110,3 +110,33 @@
 （对 `\xi` 的函数）。**两个方向平均恰好互补**——这就是为什么"almost all `X`"有希望而"点态"没有。
 下一步可写：`\int_X^{2X}\Phi(t)dt` 用 `|S|^2` 的 Parseval 展开，看能不能落到 `J` 或 Montgomery–Vaughan
 的均方上（它们的可证性在 §5.4.7 已经试过一遍）。
+
+
+## 八、分部求和 + Selberg 的"几乎处处短区间"（00:28 之后）
+
+记 `F(H)=\sum_{h\le H}E(h)`。
+`F(H)=\sum_{n\le X}\Lambda(n)\big(\psi(n+H)-\psi(n)\big)-X\sum_{h\le H}\mathfrak S(h)`。
+分部求和：`\Phi=2\big[F(H)K(H)-\int_1^H F(x)K'(x)dx\big]`（`H=X^{1/3}\log X`）。
+
+**想法**：Selberg 型的"几乎处处短区间"定理给：对几乎所有 `n`（在 `[X,2X]` 上除外集小）`\psi(n+H)-\psi(n)\sim H`，
+只要 `H\ge\log^{A}X`。如果 `H` 能取 `\sim\log X`，就有 `F(H)=o(HX)`，`\Phi=o(X)`。
+
+**为什么不行**：几乎处处短区间的门槛（Selberg 1940s / 现代版）是 `H\ge(\log X)^{1+\varepsilon}` 或更高，
+而我们的核宽恰是 `1/\xi=\log X` ——**又差一层**。这与 LP 的 `f(X)\log X` 门槛同型：
+凡是"几乎处处"的工具，门槛都是 `\log^{1+\varepsilon}` 而不是 `\log`。
+
+**可试的边角**：
+- 把 `H_0=\log X` 的核 `K` 与 `H_1=\log^{2}X` 的核比较：`S(X,\xi)` 对 `\xi` 的差商可写成
+  `\int_{\xi_1\le|\alpha|\le\xi_2}|S(\alpha)|^2d\alpha`，LZ 型估计或许对这条"环带"有效？
+  （与 §5.4.7′–5.4.8 的"几乎对所有 N"技术的方向相反：那里是平均 `N`，这里是平均 `\xi`。）
+- 若"几乎所有的 `\xi\in[1/\log^2X,1/\log X]$"有 `S(X,\xi)\sim\text{main}`，再要把 `\xi=1/\log X` 单独拿出来——
+  还得靠单调性/连续性。`S\ge0`、单调 ↑，**不能**从 a.e. 推出一点。
+
+## 九、又一条：差分算子的思路（00:30）
+
+`K_\xi(h)=\sin(2\pi\xi h)/(\pi h)`。取两个 `\xi`：
+`K_{\xi_1}-(\xi_1/\xi_2)K_{\xi_2}` 在 `h` 小处相消（`K_\xi(h)=2\xi\cdot\mathrm{sinc}(2\pi\xi h)`，`\mathrm{sinc}` 前两项 `1-O(2\pi\xi h)^2`）。
+若取 `\xi_2=2\xi_1`，差核为 `2\xi_1[\mathrm{sinc}(2\pi\xi_1 h)-2\mathrm{sinc}(4\pi\xi_1 h)]`——在 `h\lesssim1/\xi_1` 上的
+"低频部分"消掉，只剩高频振荡。
+**若这种差分能消掉大 `h` 的"光滑部分"**（而"光滑部分"正是 `E(h)` 的未知部分），
+那么 `(L1)` 可以化成一个"高频"陈述——但高频也没有信息。**空手。**
