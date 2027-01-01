@@ -2168,10 +2168,10 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]` 无条件，模型 `R(X,\xi)=2\xi X\log(X\xi)-4\xi X+o(\xi X)` 无条件
 （仍然**只是 `R` 的渐近式**——它并不导致哥猜；哥猜仍卡在 `(L1)`/parity）。
 
-**还能再多一格**：`rac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-rac12` 解析（`\mathrm{Re}(2+2s)>1`），`1+2^{-1-s}
-eq0` 也在这半边成立 ⇒
-`D` 在 `\mathrm{Re}\,s>-rac12` 只有 `s=0` 一个奇点 ⇒ 取 `\mathrm{Re}\,s=-rac12+arepsilon` 的线得 `E(x)=O(x^{-1/2+arepsilon})`。
-数值上 `E` 比这小得多（`xE` 有界到 `70`，`x=10^7`），说明 `-3/4` 那条 ζ 零点线之前的奇点都"没被踩到"。
+**还能再多一格**：`\frac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-\frac12` 解析（那里 `\mathrm{Re}(2+2s)>1`），
+`1+2^{-1-s}\neq0` 也在这半边成立 ⇒ `D` 在 `\mathrm{Re}\,s>-\frac12` 只有 `s=0` 一个奇点 ⇒
+取 `\mathrm{Re}\,s=-\frac12+\varepsilon` 的线得 `E(x)=O(x^{-1/2+\varepsilon})`。
+数值上 `E` 比这小得多（`xE` 到 `70`，`x=10^7`）。
 
 **Perron 的线放在哪儿**：`\frac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-\frac12` 没有极点（那里 `\mathrm{Re}(2+2s)>1`，`\zeta` 无零点），
 所以取任意 `\delta\in(0,\frac12)` 的竖线 `\mathrm{Re}\,s=-\delta` 即可（`\zeta(1+s)` 在 `\sigma=1-\delta` 上只有多项式增长；
