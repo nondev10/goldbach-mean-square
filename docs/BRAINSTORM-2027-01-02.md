@@ -96,3 +96,17 @@
    `(\sin(4\pi\xi h)-2\sin(2\pi\xi h))/\pi h`——在 `h\lesssim1/\xi` 上它是 `O(\xi^2h^2\cdot\xi)` 小；
    有机会把"小 `h` 大贡献"那两个尖点压掉。**可试**：找一个 `\xi_1,\xi_2` 组合使得 `w(h)` 在 `h=36,48` 处恰为零
    （`\sin(2\pi\xi h)` 的零点 `h=k/(2\xi)`）。
+
+
+## 七、把 14 再推一步（00:18）
+
+`\int_X^{2X}S(t,\xi)\,dt=\int_{|\alpha|\le\xi}\int_X^{2X}\big|\sum_{n\le t}\Lambda(n)e(n\alpha)\big|^2dt\,d\alpha`，
+内层 `=\sum_{n,m\le 2X}\Lambda(n)\Lambda(m)e((n-m)\alpha)\cdot(X-\max(0,\max(n,m)-X))`。
+所以这个平均 = "对 `t` 的三角权" × "对 `h` 的锯齿权" 的双重平均：
+`\sum_h w(h)\sum_n\Lambda(n)\Lambda(n+h)\chi(n)`。
+
+**疑问**：这种"双平均"（`t` 上加权、`h` 上加权）是否比"单平均"更容易？
+从 `J(X,h)`（`t`-平均、`h`-固定）的经验看：`t`-平均可证（LP 2(ii)）。而我们的 `\Phi` 是 `t`-固定、`h`-求和
+（对 `\xi` 的函数）。**两个方向平均恰好互补**——这就是为什么"almost all `X`"有希望而"点态"没有。
+下一步可写：`\int_X^{2X}\Phi(t)dt` 用 `|S|^2` 的 Parseval 展开，看能不能落到 `J` 或 Montgomery–Vaughan
+的均方上（它们的可证性在 §5.4.7 已经试过一遍）。
