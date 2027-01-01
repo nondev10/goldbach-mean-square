@@ -137,3 +137,6 @@
 | T4 | 空域 `B(\delta)` 路线 | 等价孪生素数（§5.4.22 勘误） |
 | T5 | 平均版 DNS 的零点间距 `\Delta` | 需无条件的零点间距下界（数值到 4.5·10^5） |
 | T6 | 函数域类比的移植（G5） | 鸽笼余量 `q/h` vs `1/\log`（DISTANCE §7） |
+
+| T7 | 用 Mikawa 的"除 `O(HL^{-A})` 个 `h` 外 `E(h)=O(XL^{-A})`"推 `(L1)` | ATTACK-LOG §35：例外集的 `\sum1/h` 只能给 `\log K`，没有 `L^{-A}`，坏贡献 `O(X\log^2X)` |
+| T8 | 由平均界 `|F(M)|\le\omega(M)XM` 走 Abel 得 `(L1)` | ATTACK-LOG §34：要 `\sum_{M\le X}\omega(M)=o(\log X)`，数值 `\omega\sim10^{-5}` 也不够 |
