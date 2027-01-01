@@ -601,4 +601,4 @@ ho/2-1))`。
 - ATTACK-LOG §34：`(L1)` 的 Abel 障碍——`\sum_{h\le X}w(h)E(h)` 需要 `\sum_{M\le X}\omega(M)=o(\log X)`，
   Mikawa 的 range 只给 `\omega\to0`，差得远。
 
-**第十八轮结束 10:45**（10:04–10:45，28+ commits）：§5.4.47–49、ATTACK-LOG 34/35、ROUTES T7/T8。主目标未动：`(L1)`/parity 仍是墙。
+**第十八轮结束 10:33**（10:04–10:33，28+ commits）：§5.4.47–49、ATTACK-LOG 34/35、ROUTES T7/T8。主目标未动：`(L1)`/parity 仍是墙。
