@@ -131,7 +131,7 @@
 
 | # | 对象 | 为什么暂不使用 |
 |---|---|---|
-| T1 | `A(\xi)` 的常数 `\langle\{2\xi d\}\rangle\to1-\gamma` | 归约到 `\varepsilon(t)=A(t)-1/C_2` 的二阶项，需 `A(t)` 的二阶渐近；只有一阶（§5.4.41） |
+| T1 | ~~`A(\xi)` 的常数 `\langle\{2\xi d\}\rangle\to1-\gamma`~~ | **已解决（2027-01-01，§5.4.46）**：`D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\frac1{1+2^{-1-s}}\Pi(s)`，`\Pi` 在 `\mathrm{Re}\,s>-1` 收敛 ⇒ 延拓 ⇒ power saving ⇒ `\kappa=1` 无条件 |
 | T2 | 常数 `2`（LP 渐近） | 等价平均孪生素数 `H=\log X`（parity），ATTACK-LOG §32 |
 | T3 | 方差 `\sum_{h\le H}E(h)^2` | 筛只到 `16X^2H`；色散差 `(\log X)^{1/2}`（ATTACK-LOG §33） |
 | T4 | 空域 `B(\delta)` 路线 | 等价孪生素数（§5.4.22 勘误） |
