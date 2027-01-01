@@ -2184,6 +2184,7 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 ```
 
 （数值对得上：`\xi=10^{-3}` 时 `|\kappa-1|=0.005`，而 `\xi^{1/2}=0.032`。）
+直接核 `A`：`\xi=10^{-3}` 实测 `A=0.04972`（`scripts/kappa_check.py`），模型 `2\pi\xi[\log(1/\xi)+1]=0.04969`（差 0.06%）。
 
 **无条件模型对 `X=3.2\cdot10^7` 的直接检验**（`scripts/dns_scan2.py`，FFT）：
 `\xi=1/\log X,\,2/\log X,\,4/\log X` 实测 `R=4.587\cdot10^7,\,9.804\cdot10^7,\,2.129\cdot10^8`，
