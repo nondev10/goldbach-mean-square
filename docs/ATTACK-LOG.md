@@ -587,3 +587,18 @@ C-S：`|\cdot|\le2(\sum_{h\le X}E(h)^2)^{1/2}(\sum_h\sin^2/(\pi h)^2)^{1/2}\asym
 数值：`\sum_{h\le X}E(h)^2=0.766X^3(10^5),\ 0.768X^3(10^6)`（`\max|E|/X\approx5`）。
 ⇒ C-S 给 `X^{3/2}`，比要的 `X` 还大 `\sqrt X`。**死点**：`E(h)` 的二阶矩是 `X^3` 量级（`XS(h)` 的涨落是 O(1) 倍），
 C-S 在这个尺度上完全失效；要有任何希望必须在权重 `1/h` 上做，不能在 `L^2` 上做。
+
+## 39. 圆法试打 `h\le12` 的有限组合（2027-01-01 16:40）
+
+要证 `\sum_{h\in\{2,4,\dots,12\}}c_h\,E(h)=o(X)`（`c_h=\frac{\sin(2\pi\xi h)}{\pi h}`）。
+写成 `\sum_{n\le X}\Lambda(n)\Big(\sum_{h}c_h\Lambda(n+h)\Big)-X\sum_h c_h\mathfrak S(h)`。
+
+圆法：`\int_0^1 S(\alpha)^2\Big(\sum_h c_h e(-\alpha h)\Big)d\alpha`。多项式 `P(\alpha)=\sum_h c_h e(-\alpha h)` 次数 12。
+- 主弧：给 `\sum_h c_h\mathfrak S(h)X`（要的）；
+- 次弧：需要 `\int_{\mathfrak m}|S|^2|P|d\alpha\le`？`|P|\le\sum|c_h|\le12\cdot2\xi=24\xi`，故次弧 `\le24\xi\int_{\mathfrak m}|S|^2`
+  。而 `\int_{\mathfrak m}|S|^2=\int|S|^2-\int_{\mathfrak M}|S|^2`。
+- `\int|S|^2\le`主项 `~X\log X`（大筛），主弧上的部分被显式公式给 `~X\log X`；**差就是次弧**，而次弧的大小就是
+  `\sum_{h\ge1}C(h)\cdot`（非主弧核）——回到出发点了（这是循环论证）。
+**死点**：多项式 `P` 的"小系数" `\xi` 让次弧界 `24\xi\int_{\mathfrak m}|S|^2\sim24\xi X\log X\sim24X`——正好是 `O(X)`，不是 `o(X)`。
+要 `o(X)` 就得有 `\int_{\mathfrak m}|S|^2=o(\xi^{-1}X\log X)`，而这就是 "Vinogradov 型次弧估计"（`\int|S|^4` 类），
+目前无条件的 `\int_{\mathfrak m}|S|^4`-型估计只给 `X^4/(\log X)^A` 量级，差得远。
