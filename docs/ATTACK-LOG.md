@@ -457,6 +457,10 @@ Chebyshev 因此只给 `CX/\lambda^2` 那一项，**推不出** “`h=\omega\log
 ⇒ `(P)` 不是"再努把力"，`H` 差着 `X^{1/3}`（引：Suzuki, *On prime vs. prime power pairs*, arXiv:1610.09084 的 Theorem A 综述；
 以及 *Correlations of almost primes* (Math. Proc. Camb. Phil. Soc. 2022) 的引言）。
 
+**2027-01-01 补记（文献更新）**：MRT 的 `X^{8/33}` 有新预印本声称改到 `X^{2/15}`（Zenodo, 2026-09-20，未审稿；
+"Prime Pairs at the PNT Threshold"）；2026-01 的 *Higher uniformity in short intervals II*（Invent. Math.）在 `\ell` 点 HL 上也是 `X^{1/3+\varepsilon}` 档。
+**无论哪一档，离 `H=\log X` 仍差一个幂。**
+
 
 ## 33. 2026-12-31 21:04 —— 方差路（`\sum_{h\le H}E(h)^2`）：数值对，证明封死
 
