@@ -1,4 +1,4 @@
-# Goldbach Wonder · capy a2 (v2)
+# Goldbach Wonder · Capy A2
 
 > 哥德巴赫猜想（1742）仍未证明。**本仓库不声称证明它，也不包含对它的证明。**
 > 
