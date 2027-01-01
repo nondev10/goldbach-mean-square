@@ -88,3 +88,24 @@ The leading coefficient is proved; the constant `−1` is the content. Numerical
 
 Everything here is unconditional except the LP equivalence (which is a reformulation of an open
 conjecture; see `docs/CLAIMS.md` Z15/Z18). Nothing proves Goldbach.
+
+## 5. The second order: kappa = 1 (2027-01-01, §5.4.39–42)
+
+Let `g(d)=Π_{p|d} 1/(p−2)` (d odd squarefree), `w_d = C₂ g(d)/d`, `Σ w_d = 1`.
+
+* `Σ_{d≤D} g(d) = log D/(2C₂) + (γ + log 2)/(2C₂) + o(1)`. (Dirichlet series `D(s)=ζ(1+s)G(s)` with
+  `G'(0)/G(0) = log 2`: the `p>2` log-derivative terms cancel.)
+* `1/C₂ − Σ_{d≤D} g(d)/d = c/D + o(1/D)`, `c = 1/(2C₂)` (Abel summation).
+* With `D = 1/(2ξ)`, Abel summation of the tail (the sawtooth jumps −1 at `kD`) gives
+  `tail = Σ_{d>D} w_d {2ξd} = C₂ [ Σ_{k≤K} ε(kD) − 2ξ ∫_D^{KD} ε ]`, `ε(t) = A(t) − 1/C₂`.
+  Substituting `ε(t) = −c/t + o(1/t)` and the harmonic number `H_K = log K + γ + o(1)`:
+  `tail = ξ (1 − γ) + o(ξ)`.
+* Hence `⟨{2ξd}⟩ → 1−γ`, `κ = γ + (1−γ) = 1`, and
+
+  ```
+  A(ξ) = 2πξ [ log(1/ξ) + 1 + o(1) ],    R(X,ξ) = 2ξ X log(Xξ) − 4 ξ X + o(ξ X)   (model).
+  ```
+
+The only gap is the power saving `ε(t) = −c/t + O(t^{-1−δ})` (plausible by Perron; numerically the
+error looks like `O(t^{-2})`). Numerics: `κ = 1.005, 0.988, 1.001` at `ξ = 0.001, 0.0005, 0.0002`.
+
