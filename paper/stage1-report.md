@@ -2058,6 +2058,11 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 `\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-1+\varepsilon})`（任意 `\varepsilon>0`），再 Abel 一次即可把 `o(1/t)` 换成 `O(t^{-1-\delta})`。
 **我们把它归为"待补的技术细节"（未写完整 Perron 论证）。**
 
+**`\kappa=1` 模型对两个实测 `R` 的检查**：`R\approx 2\xi X\log(X\xi)-4\xi X`。
+`X=10^7,\ \xi=1/\log X`：模型 `1.407\cdot10^7` 对实测 `1.397\cdot10^7`（比 1.007 ✓）。
+`X=10^6,\ \xi=3/\log X=0.217`：模型 `4.468\cdot10^6` 对实测 `4.779\cdot10^6`（比 0.935）——
+`\xi` 太大，`O(\xi^2 X)` 项还没消失（此式只用在小 `\xi`）。
+
 ### 5.4.43 第十七轮（2027-01-01 08:59–）净结算
 
 - **§5.4.41**：`tail` 的 Abel 归约 `\mathrm{tail}=C_2[\sum_{k\le K}\varepsilon(kD)-2\xi\int_D^{KD}\varepsilon]`，`\varepsilon(t)=A(t)-1/C_2`。
