@@ -17,9 +17,15 @@
 
 ## What is known / proved (unconditional)
 
-* `h\le 1/\xi\asymp\log X`: pointwise circle method gives `E(h)=O(X L^{-C})` ⇒ this part is `o(X)`.
-* `h\le X^{1/2-\varepsilon}`: Bombieri–Vinogradov / Barban–Davenport–Halberstadt give the dyadic sums; this part is `o(X)` (§5.4.17).
-* `X^{1/2}<h\le X`: no unconditional theorem (this is the wall).
+Nothing on this sum: as the erratum §5.4.22 of the report records, both ranges are hard.
+
+* `h \lesssim 1/\xi \asymp \log X`: this range contains `h=2`, i.e. `E(2)=\Lambda_2(2;X)-XS(2)` — the twin-prime
+  sum. Its asymptotic is the "short-gap prime pairs `=X c\log X+o(X)`" statement (average over `h\le c\log X`),
+  weaker than twin primes but far beyond current technology (Maynard gives only lower bounds).
+* `h\le X^{1/2-\varepsilon}`: a "twin-average BDH" of the shape `\sum_{\delta\le H}|E(\delta)|\ll XH L^{-C}`
+  would, with `H=\log^A X`, imply `|E(2)|\le X L^{A-C}` and hence twin primes. So that average must be false
+  (or at least cannot hold in that range) — the erratum §5.4.22.
+* `X^{1/2}<h\le X`: no unconditional theorem (the wall).
 
 ## Why the obvious shortcuts fail (round 18)
 
