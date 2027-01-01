@@ -2452,7 +2452,7 @@ S(X,\xi)=\int_{-\xi}^{\xi}\Big|\sum_{n\le X}\Lambda(n)e(n\alpha)\Big|^2d\alpha
 
 #### 定理 51.1（临界 `S` 的精确分解）
 
-设 `m>0` 固定，`\xi=m/\log X`。则
+设 `m>0` 固定，`\xi=m/\log X`（更一般地，对任意 `\xi\in[X^{-1}\log^3X,\tfrac14]` 也成立）。则
 
 ```text
 S(X,\xi)=X\big(1+2\xi\log(X\xi)\big)-4\xi X+2\sum_{1\le h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}+o(\xi X).
