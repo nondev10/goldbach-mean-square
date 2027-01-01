@@ -2356,6 +2356,11 @@ E(x)=\sum_\rho\frac{A(\rho/2-1)\,x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}\ +\ O(x^
 
 ⇒ 每个 `E(h)/X` 是 `0.005`–`0.03` 的涨落（无固定符号），量级在缩小但很慢——它们就是"固定 `h` 的孪生素数型误差"。
 
+**文献位置**：`E(h)=C(h)-X\mathfrak S(h)=o(X)`（固定 `h`）就是 Holm 的 Hardy–Littlewood 型渐近（孪生素数级），
+只有在 Siegel 零点假设下才无条件（IMRN 2023 "Siegel Zeros, Twin Primes, Goldbach's Conjecture, and Primes in Short Intervals"）；
+Mikawa / Perelli–Pintz 的 `\Psi(X,h)=\mathfrak S(h)X+O(XL^{-A})` 对所有但 `\ll HL^{-A}` 个 `h` 成立，覆盖不到只有 5 个固定 `h` 的情形。
+⇒ 归约到 `h\le12` 后仍撞在 parity / Siegel 零点上。
+
 **`m`-依赖**（`X=10^6`，精确 h-和）：`S/\mathrm{main}=0.9255,0.8996,0.8679,0.8679`（`m=0.5,1,2,4`），
 `(S-M)/X=-0.0039,-0.0032,+0.0007,+0.0001`。`(M-\mathrm{main})/X=-0.127,-0.260,-0.587,-1.094`（与 §5.4.50 的 `-4m/\log X` 一致）。
 
