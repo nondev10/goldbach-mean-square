@@ -2238,6 +2238,11 @@ E(x)=\sum_\rho\frac{A(\rho/2-1)\,x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}\ +\ O(x^
 `3\cdot10^6`: `-3.3\cdot10^{-6}` 对 `-7.2\cdot10^{-6}`；`2\cdot10^7`: `6.8\cdot10^{-7}` 对 `2.1\cdot10^{-7}`——
 **全部与 `E` 差在 `x^{-3/4}` 以内**，所以这是"量级一致"，**不是**精确验证（预测的"对到 5%"落在误差带里，不能当证据）。
 
+**要把这个展开写实还缺什么**（没有做）：(i) 竖线 `\mathrm{Re}\,s=-3/4+\varepsilon` 上（即 `\zeta` 在 `\sigma=1/2+2\varepsilon`）
+`1/\zeta` 的下界——RH 下是经典的；(ii) 零点和的收敛：`\sum_{|\gamma|\le T}|\zeta'(\rho)|^{-1}|\rho|^{-1}` 的控制，
+可用 Landau 公式 `\sum_{|\gamma|\le T}|\zeta'(\rho)|^2\asymp T\log^2T` 加 Cauchy–Schwarz。
+(iii) Perron 的截断误差簿记。**这三条都是"教科书式但长"的活，本轮只做了数值形状。**
+
 **可说的**：`E(x)` 的 `x^{-3/4}` 振荡形状与"`\zeta` 零点 `\rho=1/2+i\gamma` 在 `s=\rho/2-1` 处的留数之和"相容；
 `E` 的量级由 `\sum_\rho|A(s_0)/(2\zeta'(\rho)s_0)|` 的随机行走决定（`\sim x^{-3/4}`）。
 
