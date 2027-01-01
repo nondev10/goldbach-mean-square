@@ -2090,6 +2090,21 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 `-7.2\cdot10^{-3},\ +2.8\cdot10^{-5},\ -9.1\cdot10^{-5},\ +1.2\cdot10^{-5}`
 ⇒ `|E(x)|\lesssim 10/x`，即比 `O(x^{-1/2})` 还小得多。**所以只要延拓成立，`\delta=1` 的 power saving 很可能是对的。**
 
+### 5.4.45 为什么 Selberg–Delange 的 log-saving 不够（把缺口钉成"必须是 power saving"）
+
+把 §5.4.42 的收敛拆开：写 `\varepsilon(t)=-\frac ct+E(t)`，则
+
+```text
+\mathrm{tail}=C_2\Big[\frac cD(1-H_K+\log K)+\sum_{k=2}^{K}E(kD)-2\xi\int_D^{KD}E(t)\,dt\Big].
+```
+
+第一项给 `\xi(1-\gamma)`。**第二项要 `\to0`**：`\sum_{k\le K}E(kD)` 在 `K\to\infty` 时收敛到 `0`，
+等价于 `E(t)=O(t^{-1-\delta})`（`\delta>0`）这种 **power saving**。
+标准的 Selberg–Delange 只给 `E(t)=O((\log t)^{-N})`（任意 `N`，但无幂），此时
+`\sum_{k\le K}E(kD)\asymp K/(\log D)^N` 发散 ⇒ **不足以得 `\kappa=1`**。
+**结论：`\kappa=1` 的分水岭确实是 `\mathrm{Re}\,s<0` 的解析延拓（引理 44.1），不是任何 log-saving 能替代的。**
+（数值上 `E(t)` 在 `t=10^3..10^6` 只有 `10^{-5}..10^{-3}`，比任何 `(\log)^{-N}` 都小得多，power saving 几乎是确定的。）
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |

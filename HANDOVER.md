@@ -575,3 +575,5 @@ LMFDB 有现成的前 10^11 个零点（`https://www.lmfdb.org/zeros/zeta/`，�
   `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，`R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`。
 - 缺口：`\varepsilon(t)=-c/t+O(t^{-1-\delta})` 的 power saving（Perron + `D(s)` 的解析延拓，待补）。CLAIMS Z22。
 - `docs/ROUTES.md` 新加 **§I 暂不使用** 表（T1–T6）。AGENTS §7.12 = 用户 2027-01-01 九条。
+
+**第十七轮结束 09:59**（08:59–09:59）。下一轮起点：§5.4.44/45 的缺口（延拓，本质难题），或回 `(L1)`/parity。
