@@ -2562,6 +2562,17 @@ S(X,m/\log X)=X(1+2m)-{\displaystyle 4mX\over\log X}+2\Phi(X)+o(\xi X),\qquad
 - `2\Phi`：**唯一的未知**；
 - `(L1)` ⇔ `\Phi=o(X)`（推论 51.1）。
 
+**4. LP 的 `(10)` 的 `O(X)` 项被认出来了**。LP 2000 的 (10) 是
+`S(X,\xi)=2X\xi\log(X\xi)+O(X(\xi\log X)^{1/3})+O(X)`（`\xi\ge\log^{10}X/X`）。
+定理 51.1 给（在 `\xi\ge X^{-1}\log^3X` 上）
+
+```text
+S-\text{main}=-4\xi X+2\Phi+o(\xi X),
+```
+
+所以那个 `O(X)` 就是 `-4\xi X+2\Phi`（误差 `o(\xi X)` 比 `O(X)` 小一层 `\log X`）。
+**LP 的 (10) 不能改的原因现在清楚了**：`\Phi` 的界是 `O(X)`，没有 `o(X)`；而 `-4\xi X` 只是 `O(X/\log X)` 的小项。
+
 ### 5.4.53 第二十二轮：Mikawa 的 dyadic 版本把 `h>X^{1/3}` 的尾巴清掉（纸面）
 
 **命题 53.1**（dyadic Mikawa 版）：`\xi=1/\log X`，则对任意 `A>0`
