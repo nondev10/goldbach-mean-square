@@ -658,3 +658,17 @@ C-S 在这个尺度上完全失效；要有任何希望必须在权重 `1/h` 上
 **死点**：Vaughan 分解下 `\flat\times\flat` 双和可以算，但 `\sharp\times\sharp` 的 `L^2` 双线性界只对
 "`\sum_h` 平均"成立（BDH），对固定 6 个 `h` 与权重 `K(h)` 根本不适用；
 而且 `K(h)\sim2\xi` 对 `h\lesssim1/\xi` **同号**，不能靠符号抵消把 `\flat\times\sharp` 的误差压下去。
+
+## 43. 第二十二轮：dyadic Mikawa 能不能救 `\Phi`（2027-01-01 18:17）
+
+写 `\Phi=2\sum_{h\le X}E(h)K(h)`，`|K(h)|\le1/(\pi h)`。按 dyadic 块 `[D,2D]` 拆。
+Mikawa（`X^{1/3+\varepsilon}\le H\le X`）：`\Psi(X,h)=X\mathfrak S(h)+O(XL^{-A})` 对所有但 `\ll HL^{-A}` 个偶 `h\le H`。
+
+于是对 `D\ge X^{1/3}`：坏 `h` 在块内 `\ll DL^{-A}` 个，`\sum_{\rm bad}1/h\ll L^{-A}`；
+故 `2\sum_{h\in[D,2D]}|E(h)|K(h)|\ll X L^{-A}\log D+(\text{坏 }h\text{ 的粗界})\ll X L^{-A}\log X`。
+对 `D` 求和（`\log X` 块）`\ll X(\log X)^2L^{-A}` —— 对 `A` 任意大，这是 `o(X)`。
+
+**但**：`h<X^{1/3}` 的块 Mikawa 管不到（定理要求 `H\ge X^{1/3+\varepsilon}`），
+而那里包含 `h=2,4,6,\dots`——正是 `\Phi` 数值上的主要贡献处（`h\le12` 给出几乎全部）。
+**死点**：`h\le X^{1/3}` 这块恰好是孪生素数困难的核心；dyadic Mikawa 只能清掉大 `h` 的尾巴。
+同样的道理也解释了为什么 `\S 35` 的"例外集"估算失败：那里用的是 `H=X` 单一版本，`\sum_{\rm bad}1/h` 可能是 `\log X`。
