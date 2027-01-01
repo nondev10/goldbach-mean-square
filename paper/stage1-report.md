@@ -2366,6 +2366,7 @@ Mikawa / Perelli–Pintz 的 `\Psi(X,h)=\mathfrak S(h)X+O(XL^{-A})` 对所有但
 
 **`m`-依赖**（`X=10^6`，精确 h-和）：`S/\mathrm{main}=0.9255,0.8996,0.8679,0.8679`（`m=0.5,1,2,4`），
 `(S-M)/X=-0.0039,-0.0032,+0.0007,+0.0001`。`(M-\mathrm{main})/X=-0.127,-0.260,-0.587,-1.094`（与 §5.4.50 的 `-4m/\log X` 一致）。
+`X=10^7` 同样：`S/\mathrm{main}=0.9327,0.9027,0.8905,0.9055`，`(S-M)/X=0.0001,0.0012,0.0028,0.0001`。
 
 **确定性部分**：由 §5.4.35 第一恒等式 `\sum_{h\le H,\ even}\frac{S(h)\sin(2\pi\xi h)}{h}=C_2\sum_d\frac{g(d)}{d}F(\lfloor H/2d\rfloor,4\pi\xi d)`
 与 `F(M,\varphi)\to(\pi-\{\varphi\}_{2\pi})/2`，得 `\sum_h\frac{S(h)\sin(2\pi\xi h)}{\pi h}\approx\frac12-\sum_d w_d\{2\xi d\}`（`\{\cdot\}` 模 1）。
