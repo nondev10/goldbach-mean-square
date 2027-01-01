@@ -2173,6 +2173,18 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 \Rightarrow\quad \kappa=1\ \text{无条件}.
 ```
 
+**顺带得到速率**：`E(t)=O(t^{-1-\delta})`（`\delta<\frac12`，§5.4.46 的 Perron）代进 §5.4.41 的精确式，
+`\sum_{k\le K}E(kD)=O(D^{-1-\delta})`、`2\xi\int_D^{KD}E=O(\xi D^{-1-\delta})`，故
+
+```text
+\mathrm{tail}=\xi(1-\gamma)+O(\xi^{1+\delta}),\qquad
+\sum_{d>D}w_d=\xi+O(\xi^{1+\delta}),
+\Rightarrow\quad \langle\{2\xi d\}\rangle=1-\gamma+O(\xi^{\delta}),\quad
+\kappa=1+O(\xi^{1/2-\varepsilon}).
+```
+
+（数值对得上：`\xi=10^{-3}` 时 `|\kappa-1|=0.005`，而 `\xi^{1/2}=0.032`。）
+
 **所以 §5.4.42 的缺口被填掉了**：`\langle\{2\xi d\}\rangle\to1-\gamma` 无条件，
 `A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]` 无条件，模型 `R(X,\xi)=2\xi X\log(X\xi)-4\xi X+o(\xi X)` 无条件
 （仍然**只是 `R` 的渐近式**——它并不导致哥猜；哥猜仍卡在 `(L1)`/parity）。
