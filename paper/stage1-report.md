@@ -2194,6 +2194,10 @@ D(s)=\frac{\zeta(1+s)}{\zeta(2+2s)}\cdot\frac1{1+2^{-1-s}}\cdot\Pi(s),
 取 `\mathrm{Re}\,s=-\frac12+\varepsilon` 的线得 `E(x)=O(x^{-1/2+\varepsilon})`。
 数值上 `E` 比这小得多（`xE` 到 `70`，`x=10^7`）。
 
+**次阶的猜测**：越过 `-1/2` 后下一个奇点是 `\zeta(2+2s)` 的零点 `s=\rho/2-1`（`=-3/4+i\gamma/2`），
+可以预期 `E(x)\approx-\sum_\rho\frac{x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}`，即 `1-\kappa` 的 `O(\xi^{1/2})` 振荡来自 ζ 零点
+（未证：需把 Perron 线推到 `-3/4+\varepsilon` 并控制 `1/\zeta`）。
+
 **Perron 的线放在哪儿**：`\frac1{\zeta(2+2s)}` 在 `\mathrm{Re}\,s>-\frac12` 没有极点（那里 `\mathrm{Re}(2+2s)>1`，`\zeta` 无零点），
 所以取任意 `\delta\in(0,\frac12)` 的竖线 `\mathrm{Re}\,s=-\delta` 即可（`\zeta(1+s)` 在 `\sigma=1-\delta` 上只有多项式增长；
 `|\delta_p|\le Cp^{-2+\delta}` 仍可和）。**不需要**越到 `-\frac34` 那条 ζ 零点的线。
