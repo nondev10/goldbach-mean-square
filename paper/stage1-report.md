@@ -2459,6 +2459,16 @@ S(X,\xi)=X\big(1+2\xi\log(X\xi)\big)-4\xi X+2\sum_{1\le h\le X}E(h)\frac{\sin(2\
 再由 §5.4.46（`\kappa=1`，无条件）：`\sum_dw_d\{2\xi d\}=\xi[\log(1/\xi)+1]+o(\xi)`；
 再由标准渐近 `C(0)=\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X)`。代入整理即得。∎
 
+#### 引理 51.6（`C(0)` 的渐近）
+
+```text
+C(0)=\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X).
+```
+
+*证明*：`\Lambda(n)^2\ne0` 只在素数幂；`\sum_{p^k\le X,k\ge2}(\log p)^2\ll X^{1/2}\log^2X`，故
+`C(0)=\sum_{p\le X}(\log p)^2+O(X^{1/2}\log^2X)`。由 `\theta(t)=\sum_{p\le t}\log p=t+o(t)` 分部求和：
+`\sum_{p\le X}(\log p)^2=\theta(X)\log X-\int_1^X\frac{\theta(t)}t\,dt=X\log X-X+o(X)`。∎
+
 #### 推论 51.1
 
 在 `\xi=m/\log X` 上：
