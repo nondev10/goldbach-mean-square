@@ -2361,7 +2361,8 @@ E(x)=\sum_\rho\frac{A(\rho/2-1)\,x^{\rho/2-1}}{2\zeta'(\rho)(\rho/2-1)}\ +\ O(x^
 （它与 §5.4.35 的锯齿和是同一个：`\sum_{h\le H,\ even}\frac{S(h)\sin(2\pi\xi h)}h=C_2\sum_d\frac{g(d)}dF\!\left(\lfloor H/2d\rfloor,4\pi\xi d\right)`，
 把 `F` 换成极限 `(\pi-\{4\pi\xi d\}_{2\pi})/2` 得 `\sum_h\frac{S(h)\sin(2\pi\xi h)}{\pi h}\approx\frac12-\sum_d w_d\{2\xi d\}`（`\{\cdot\}` 模 1）。
 数值核对（`X=10^5`）：直接和 `0.1941`，右端 `\frac12-0.3060=0.1940` ✓（本轮实算 `\sum_d w_d\{2\xi d\}=0.3060`）。
-代入 §5.4.46 的 `\kappa=1` 形状，得 `M-\mathrm{main}\approx-2\xi\log(2\pi)\,X`——数值：`-0.319(10^5),-0.295(3\cdot10^5),-0.266(10^6),-0.234(3\cdot10^6),-0.229(10^7),-0.213(3\cdot10^7)`
+代入 §5.4.46 的 `\kappa=1` 形状（`\sum_d w_d\{2\xi d\}=\xi[\log(1/\xi)+1]+o(\xi)`）得
+`M-\mathrm{main}=2\xi(C_0/X-\log X)-2\xi`，而 `C_0/X=\log X-1.01`，故 `M-\mathrm{main}\approx-4X/\log X`——数值：`-0.319(10^5),-0.295(3\cdot10^5),-0.266(10^6),-0.234(3\cdot10^6),-0.229(10^7),-0.213(3\cdot10^7)`
 对实测 `-0.363,-0.302,-0.260,-0.268,-0.260,-0.237`，量级和趋势都对。**所以确定性部分是 `-2X\log(2\pi)/\log X=o(X)`，它不是障碍**），
 （b）再单独拿下涨落部分 `\sum_h E(h)\frac{\sin(2\pi\xi h)}{\pi h}`——后者就是 `(L1)` 本身的 `h`-和形式（已知难）。
 
