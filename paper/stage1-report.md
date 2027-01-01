@@ -2575,7 +2575,7 @@ S-\text{main}=-4\xi X+2\Phi+o(\xi X),
 
 ### 5.4.53 第二十二轮：Mikawa 的 dyadic 版本把 `h>X^{1/3}` 的尾巴清掉（纸面）
 
-**命题 53.1**（dyadic Mikawa 版）：`\xi=1/\log X`，则对任意 `A>0`
+**命题 53.1**（dyadic Mikawa 版）：对任意 `\xi\in[X^{-1}\log^3X,\tfrac14]`（特别地 `\xi=1/\log X`），对任意 `A>0`
 
 ```text
 2\sum_{X^{1/3}\log X\le h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=O_A\big(X(\log X)^{-A}\big).
