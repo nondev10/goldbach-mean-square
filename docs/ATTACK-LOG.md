@@ -609,3 +609,29 @@ C-S 在这个尺度上完全失效；要有任何希望必须在权重 `1/h` 上
 `\sum_{n\le X}\Lambda(n)\Lambda(n+h)\le(4+\varepsilon)X\mathfrak S(h)`（§5.4.26 已用），下界只有 `0`；
 `c_h>0`（`\xi` 小时）时组合的上下界都拿不到。parity（Selberg）的「不能区分 `\Lambda` 与其转置」是这里的全部障碍。
 **死点**：筛只能给 `\ge0` 与 `\le(4+\epsilon)X`，中间 `[0,4X]` 里无法区分 `XS(h)`。
+
+## 41. 第二十轮：以临界 `S` 的定理为起点打涨落（2027-01-01 18:02）
+
+**已有**（报告 §5.4.51，定理 51.1）：
+`S(X,m/\log X)=X(1+2\xi\log(X\xi))-4\xi X+2\Phi(X)+o(\xi X)`，`\Phi(X)=\sum_{h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}`。
+`(L1)` ⇔ `\Phi(X)=o(X)`。**要打的就剩 `\Phi`。**
+
+**尝试 1（核 `K` 的 Fourier 化）**：`K(h)=\frac{\sin(2\pi\xi h)}{\pi h}=\int_{|\alpha|\le\xi}e(h\alpha)d\alpha`。则
+
+```text
+\sum_{h\ge1}E(h)K(h)=\int_{|\alpha|\le\xi}\Big(\sum_{n\le X}\Lambda(n)\sum_{h}\Lambda(n+h)e(h\alpha)-X\sum_h\mathfrak S(h)e(h\alpha)\Big)d\alpha,
+```
+
+里层是 `S(-\alpha)\overline{S(\alpha)}` 减去模型 —— 积分回去就是 `\int_{|\alpha|\le\xi}|S(\alpha)|^2`，**循环**。
+
+**尝试 2（次弧 / 大筛）**：把 `\int_{|\alpha|\le\xi}|S|^2` 拆主弧（`\alpha` 近 `a/q`）+ 次弧。
+要 `\Phi=o(X)` 就要次弧 `o(\xi X\log X)`（`\xi=1/\log X` 时 `o(X)`）。已知的大筛/双线性只能给
+`\int|S|^2\lesssim X\log X`（同阶），次弧无法压。**死点：`\int_{|\alpha|\le\xi}|S|^2` 的无条件上界就是主项同阶，误差 `O(X)` 正来自次弧。**（合 §39。）
+
+**尝试 3（用 `\Lambda\Lambda` 的显式公式）**：固定 `h` 的 `E(h)` 的显式公式含 `\sum_\rho\sum_{\rho'}` 型的二重零点项
+（"shifted convolution"，和 §6.6.4 那一类）。逐项取其绝对值只给 `O(X^{1/2+\varepsilon})` 的假象——
+但真正的显式公式里 `x^{\rho+\rho'}` 里 `\rho+\rho'` 可以到 `1+2i\gamma`，**除非对 `\rho+\rho'` 有排斥（零点不共振）**，
+这和 §6 的 no-go 撞上（只依赖零点位置的论证已被判死）。
+
+**结论（本轮死点）**：`\Phi=o(X)` 和 `(L1)` 等价，但没有任何新工具。要它成立必须有"固定 `h` 的 `\Lambda\Lambda` 相关"
+（Hardy–Littlewood）那一级的信息——parity 墙。**本轮没有推进 `\Phi`，只把其余部分全部变成定理。**
