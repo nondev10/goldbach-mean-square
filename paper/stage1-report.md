@@ -2056,6 +2056,15 @@ LP 的 `\sim2\xi X\log(X\xi)` 在 `\xi` fixed、`X\to\infty` 下与它一致（�
 `\sum_{d\le x}g(d)=c\log x+c_1+O(x^{-1+\varepsilon})`（任意 `\varepsilon>0`），再 Abel 一次即可把 `o(1/t)` 换成 `O(t^{-1-\delta})`。
 **我们把它归为"待补的技术细节"（未写完整 Perron 论证）。**
 
+### 5.4.43 第十七轮（2027-01-01 08:59–）净结算
+
+- **§5.4.41**：`tail` 的 Abel 归约 `\mathrm{tail}=C_2[\sum_{k\le K}\varepsilon(kD)-2\xi\int_D^{KD}\varepsilon]`，`\varepsilon(t)=A(t)-1/C_2`。
+- **§5.4.42（新）**：`\varepsilon(t)=-c/t+o(1/t)` ⇒ `\mathrm{tail}=\xi(1-\gamma)` ⇒ `\langle\{2\xi d\}\rangle\to1-\gamma`，
+  **`\kappa=\gamma+(1-\gamma)=1`**，`A(\xi)=2\pi\xi[\log(1/\xi)+1+o(1)]`，模型 `R=2\xi X\log(X\xi)-4\xi X+o(\xi X)`。
+  缺口：power saving（Perron + `D(s)` 延拓）。
+- **ROUTES §I 暂不使用**（T1–T6）；AGENTS §7.12（用户九条）。
+- 主目标（哥猜）没有动：仍是 `(L1)`/parity；本轮是把它周边最后一个常数钉死。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
