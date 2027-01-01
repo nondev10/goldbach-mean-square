@@ -2513,6 +2513,41 @@ C(0)=\sum_{n\le X}\Lambda(n)^2=X\log X-X+o(X).
 - **`\kappa=1` 的 Perron 步骤**从"标准引理"补成可读的证明（引理 51.5）。
 - 没做新的数值；上面所有常数（`c,c_1,\Pi`）都是 §5.4.46 已有的。
 
+### 5.4.52 第二十一轮：定理 51.1 与 LP 的那两个区间（纸面）
+
+**1. 和 LP 2000 (1) 的阶一致**。LP 的 (1) 只说阶：`S(X,\xi)\asymp X`（`1/X\le\xi\le1/\log X`）。
+定理 51.1 在 `\xi=m/\log X` 上给的是**常数**：
+`S=X(1+2m)+O(X/\log X)+2\Phi`，即 `S/X\to1+2m`。这正好落在 `\asymp X` 的那一段里，且把系数写死成 `1+2m`。
+
+**2. LP 定理 2(i)+RH 也够不出 `o(X)`**。RH 下 LP 2000 给 `R(X,\xi)\sim2X\xi\log(X\xi)` 一致地对
+`X^{-1/2+\varepsilon}\le\xi\le1/2`（§5.4.10 (i)），`\xi=1/\log X` 在其中。但 `R` 和 `S` 之间隔着 (10)：
+
+```text
+R(X,\xi)=S(X,\xi)+O(T(X,\xi))+O\big(\sqrt{S(X,\xi)T(X,\xi)}\big),\qquad T(X,\xi)=\int_{|\alpha|\le\xi}|T(\alpha)|^2d\alpha\ll X.
+```
+
+把定理 51.1 的 `S=\text{main}-4\xi X+2\Phi` 代进右边，得
+
+```text
+R=\text{main}+2\Phi+O(X)+O(\sqrt{ST}),
+```
+
+所以 RH+LP 只给 `\Phi=O(X)+O(\sqrt{ST})=O(\sqrt{X\cdot X\log X})=O(X\sqrt{\log X})`——比 `O(X)` 还松。
+**要 `\Phi=o(X)` 必须补上 (10) 里那个 `O(X)` 的常数**，也就是 LP 的 `F(X)` 能不能取常数的问题（§5.4.12–§5.4.13）。
+⇒ 临界点即使在 RH 下也不由文献里的东西解决；我们的 `(L1)` 就是挡在这里。
+
+**3. 我们的定理的干净形状**（把 (1)–(2) 收进来）：
+
+```text
+S(X,m/\log X)=X(1+2m)-{\displaystyle 4mX\over\log X}+2\Phi(X)+o(\xi X),\qquad
+\Phi(X)=\sum_{h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}.
+```
+
+- `X(1+2m)`：主项（和 LP 的 `\asymp X` 段一致）；
+- `-4mX/\log X`：确定性偏移（引理 51.4 + `\kappa=1` + `C(0)`）；
+- `2\Phi`：**唯一的未知**；
+- `(L1)` ⇔ `\Phi=o(X)`（推论 51.1）。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
