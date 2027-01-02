@@ -175,3 +175,20 @@
 2. `\int_X^{2X}\Phi` 的展开（能不能落到 Montgomery–Vaughan 的均方）。
 3. 平滑版 `S`（Gauss 权）。
 4. 尖点 `h=36,48` 的权零点试验（`\xi` 取 `1/(2h)` 型）。
+
+## 十三、第二十七轮续（2027-01-02 17:26–）Mikawa 的指数是从哪来的
+
+Mikawa 1991（Tsukuba J. Math. 15, 19–29）原文的一句：
+「Wolke 证了 `2x\le y\le x^{8/5-\varepsilon}` 时 `(*)\ \Psi(y,2k)\sim\mathfrak S(2k)(y-2k)` 对几乎所有 `k\le x`；
+在 L-函数密度假设下 `8/5` 可换成 `2`」。
+Mikawa 自己把指数改到 `y\le x^{3-\varepsilon}`（定理），即 `k\le y^{1/3}`。
+
+他的工具（原文）：「Montgomery–Vaughan 的圆法 + Gallagher 引理 + Hooley 的
+'short intervals 里素数和均方' 装置」。
+
+**指出来历**：`y\le x^3` ⟺ `k\le y^{1/3}`；密度假设会把指数改成 `2` ⟹ `k\le y^{1/2}`。
+**RH 下**（本世界 RH 已证）：LP 2000 (i) 已给 `\xi\ge X^{-1/2+\varepsilon}` ⟺ `h\le X^{1/2-\varepsilon}` 的 **`R`** 渐近
+（= `J` 渐近，LP Thm 1 的等价）——所以 RH 的"平均孪生"范围到 `X^{1/2}`，**到不了 `\log X`**。
+
+**要 `(L1)` 需要 `H` 到 `\log X`**：那是 Maier 说"几乎处处短区间"在 `h=(\log x)^\lambda` 失败的地方（§5.4.58）。
+所以 RH / 密度假设都填不上这个 1/3 → 1/log 的洞。
