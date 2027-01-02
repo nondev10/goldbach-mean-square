@@ -2669,6 +2669,36 @@ J(X,h)=\int_0^X(\psi(x+h)-\psi(x)-h)^2dx=\sum_{|d|\le h}(h-|d|)\int\Lambda(n)\La
   `=\int(\cdots)`，能不能写成 `\int|\psi(x+h)-\psi(x)|^2` 的组合（`J(X,h)` 那类）？
   这是"almost all `X`"能不能成立的关键。（**未做**。）
 
+### 5.4.57 第二十七轮：`\int\Phi` 与 `J(X,h)` 是不是一路？（把"almost all `X`"的路走死）
+
+§5.4.56 给 `\int_X^{2X}\Phi(t)dt` 是"`\lambda_X`-权的孪生素数对计数"。问：能不能用 `J(X,h)` 的已知定理（LP 2000 Thm 2(ii)）把它算出来？
+
+**`J` 给的是什么。** `J(X,h)=\int_0^X(\psi(x+h)-\psi(x)-h)^2dx`，展开：
+
+```text
+J(X,h)=\sum_{d<h}(h-d)\Big(\sum_n\Lambda(n)\Lambda(n+d)\Big)+\text{边界项}-2h\int_0^X(\psi(x+h)-\psi(x))dx+h^2X.
+```
+
+即 **"以 `d` 为变量、`(h-d)` 为权"** 的二重对计数（对 `h` 的一个"滑动平均"，`h\le f(X)\log X` 无条件）。
+
+**`\Phi` 要的是什么。** `\Phi=\sum_d K(d)\cdot(\text{位置 }n \text{ 上的 }\lambda_X\text{ 权})`：
+**以 `n` 为变量、`\lambda_X(n)` 为权**。
+
+**两者的差**：把 `\sum_{n,d}\Lambda(n)\Lambda(n+d)\cdot w(n,d)` 看成二维数组。
+- `J` 的权：`w(n,d)=(h-d)\mathbf 1_{d<h}`（**只依赖 `d`**）；
+- `\Phi` 的权：`w(n,d)=\lambda_X(n)K(d)`（**乘性分离**，但 `n`-因数 `\lambda_X` 是"位置"的三角形）。
+
+**给不出互相推**的理由（试了一下）：
+1. `J` 的定理（LP）是**对 `d` 求和**之后才有的渐近；我们的 `K(d)` 与 `(h-d)` 是两套完全不同的 `d`-权，
+   两者之间没有一条"换权"的恒等式（差一个一般的、非特殊的权函数）。
+2. `\lambda_X(n)` 对 `n` 的依赖与 `\Lambda(n)\Lambda(n+d)` 的 `n`-分布无关——`\lambda_X` 是一个"位置三角形"，
+   它在 `n\le X` 是常数、在 `X<n\le2X` 线性下降；这**不改变对 `n` 的平均**（它只是个积分权）。
+3. 就算把 `J` 的定理用到每个 `h\le H` 上，`\sum_hK(h)\sum_d(h-d)C(d)` 会把 `d`-取成 `\le H`，
+   而 `\Phi` 的 `d`-求和就是 `\le H`——**共同的区域**是 `d\le H`，但权的差别（`h-d` vs `K(d)`）是本质的。
+
+**结论**：`\int_X^{2X}\Phi` 也不由 `J` 已知定理救。`\int\Phi=o(X^2)` 仍是一个 `\Lambda\Lambda` 加权计数。
+这一轮没往前推。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
