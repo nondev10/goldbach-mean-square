@@ -2647,6 +2647,28 @@ J(X,h)=\int_0^X(\psi(x+h)-\psi(x)-h)^2dx=\sum_{|d|\le h}(h-|d|)\int\Lambda(n)\La
 
 **清单的意义**：`(L1)` 是这套装置里剩下**唯一**的硬点；它上面的东西（1–4）全部已证或有条件地就位。
 
+### 5.4.56 第二十六轮：把 `\int_X^{2X}\Phi` 展开（"almost all `X`" 的第一步）
+
+设 `\xi=1/\log X`（在 `t\in[X,2X]` 上把 `\log t` 换成 `\log X`，误差 `O(1/\log X)` 的相对量）。
+把 `h`-截断统一取 `H=X^{1/3}\log X`（可靠 §5.4.53：`[X^{1/3},(2X)^{1/3}]` 段是 `O_A(XL^{-A})`）。则
+
+```text
+\int_X^{2X}\Phi(t)\,dt
+=2\sum_{h\le H}K(h)\Big[\sum_{n\le 2X}\Lambda(n)\Lambda(n+h)\,\lambda_X(n)\;-\;\frac32X^2\,\mathfrak S(h)\Big]+o(X^2),
+\qquad
+\lambda_X(n)=\begin{cases}X,& n\le X\\ 2X-n,&X<n\le 2X\end{cases}
+```
+
+（`\int_X^{2X}t\,dt=\frac32X^2`；`\int_X^{2X}C_t(h)dt=\sum_n\Lambda(n)\Lambda(n+h)\lambda_X(n)`。）
+
+左端是 `\Phi` 的 `t`-平均；右端是"三角权 `\lambda_X`"的孪生素数对计数。
+**这条路要证的是 `\int_X^{2X}\Phi=o(X^2)`**——比 `\Phi=o(X)` 弱（平均掉了），但仍然是"`\Lambda\Lambda` 的加权计数"：
+
+- 若能对 `\sum_n\Lambda(n)\Lambda(n+h)\lambda_X(n)` 逐 `h` 有渐近（`h\le H`），就好了——这是孪生素数级（对 `h=2` 就是孪生）。
+- 也许可用"对 `n` 的均方"（`\psi` 的均值定理）：`\lambda_X` 是三角权，`\sum_n\Lambda(n)\Lambda(n+h)\lambda_X(n)`
+  `=\int(\cdots)`，能不能写成 `\int|\psi(x+h)-\psi(x)|^2` 的组合（`J(X,h)` 那类）？
+  这是"almost all `X`"能不能成立的关键。（**未做**。）
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
