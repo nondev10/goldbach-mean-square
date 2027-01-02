@@ -2777,6 +2777,23 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 但**门槛以下 `h\le(\log X)^{2+\varepsilon}` 就是 (L1) 的整个内容**（`w(h)\approx 2\xi` 在这段是常数），
 也就是 §5.4.50 / ATTACK-LOG §37 的"有限 `h` 组合"那面 parity 墙。换句话说：TS 一旦给出来，剩下的工作量与原来 `h\le12` 的组合一样硬。
 
+### 5.4.61 第二十八轮：把 §5.4.53 的 `X^{1/3}` 换成 MRT 的 `X^{8/33}`
+
+§5.4.53 的 dyadic 论证只用到两件事：(i) "除 `\ll HL^{-A}` 个 `|h|\le H` 外 `E(h)=O(XL^{-A})`"；
+(ii) 块内一致平凡界 `|E(h)|\le X\log X`。MRT（Matomäki–Radziwiłł–Tao, arXiv:1707.01315, Thm 1.1）把 (i) 的 `H` 门槛
+从 Mikawa 的 `X^{1/3+\varepsilon}` 改进到 `X^{\sigma+\varepsilon}`，`\sigma=8/33=0.2424\ldots`（`H\le X^{1-\varepsilon}`）。代入同一论证：
+
+**命题 61.1** 对任意 `\varepsilon>0`、`A>0`，`\xi\in[X^{-1}\log^3X,\tfrac14]`，
+`2\sum_{X^{8/33+\varepsilon}\le h\le X}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=O_{A,\varepsilon}(X(\log X)^{2-A})`。
+
+*证明*：同 §5.4.53 逐块 `[D/2,D]`，`D\ge X^{8/33+\varepsilon}`；好 `h` 给 `\ll XL^{-A}\sum_{h\in[D/2,D]}1/h\ll XL^{-A}`，
+坏 `h`（`\ll DL^{-A}` 个）给 `\ll X\log X\cdot DL^{-A}\cdot\frac2D\ll X(\log X)L^{-A}`；块数 `O(\log X)`。∎
+
+**推论 61.1** 临界 `(L1)` ⇔ `2\sum_{h\le X^{8/33+\varepsilon}}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=o(X)`（取代推论 53.1 的 `X^{1/3}\log X`）。
+
+**注**：(a) 可用文献里还有未审稿的 `X^{2/15}` 声称（ATTACK-LOG §32 补记），若成立则再换数字，论证不变。
+(b) `\sigma` 再小也还是 `X^{\theta}`，`\theta>0`：离 `h\sim\log X` 仍差一个幂。**这一格没有变。**
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
