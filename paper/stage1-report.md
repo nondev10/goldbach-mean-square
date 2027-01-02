@@ -2714,6 +2714,32 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 
 这一轮没有推进；只把门槛的对照记下来。
 
+### 5.4.59 第二十七轮（续）：在 Selberg 型短区间输入下，任意 `(\log X)`-带的和是 `o(X)`
+
+把 §5.4.58 的门槛真正用一次。设 `\xi=1/\log X`，`w(h)=\sin(2\pi\xi h)/(\pi h)`，`L=\log X`。
+
+**输入（Selberg 型，标准）**：对每个 `A,\varepsilon>0`，一致地对 `L^{2+\varepsilon}\le u\le X^{1/3}`，
+`A(u):=\sum_{h\le u}E(h)=O_{A,\varepsilon}\bigl(Xu\,L^{-A}\bigr)`。
+（来源：Selberg 1943 的"几乎处处短区间"`\psi(n+u)-\psi(n)\sim u` 的 `\Lambda`-加权版本
+`\sum_{h\le u}C(h)=\sum_{n\le X}\Lambda(n)(\psi(n+u)-\psi(n))`；例外集 `|E|\ll X L^{-A}` 连同 `\sum_{n\in E}\Lambda(n)` 估计。）
+
+**引理 59.1（核的全变差）** `|w(u)-w(u+1)|\le 2\xi/u+u^{-2}`；故对任意 `C`，`\sum_{u\le L^C}|w(u)-w(u+1)|=O(C)`。
+
+**命题 59.1** 对每个固定的 `C>0` 与每个 `A>C+1`，
+`2\sum_{L^{2+\varepsilon}\le h\le L^C}E(h)\,w(h)=O_A\bigl(X\,L^{C-A-1}\bigr)=o(X)`。
+
+*证明*。分部求和：`\sum_{h=H_1}^{H_2}E(h)w(h)=A(H_2)w(H_2)-A(H_1-1)w(H_1)+\sum_{u=H_1}^{H_2-1}A(u)\bigl(w(u)-w(u+1)\bigr)`，
+`H_1=L^{2+\varepsilon},H_2=L^C`。首项 `\ll XH_2L^{-A}\cdot H_2^{-1}=XL^{-A}`；主和
+`\le X L^{-A}\sum_{u\le H_2}u\,(2\xi/u+u^{-2})\le XL^{-A}\bigl(2\xi H_2+\log H_2\bigr)=O\bigl(XL^{C-A-1}\bigr)`。∎
+
+**一句话**：`(\log X)^{2+\varepsilon}\le h\le(\log X)^C` 这整条 `\log`-带对 `\Phi` 是**免费**的
+（`o(X)`），可以随 `C` 任意切；剩下的仍是 `h\le(\log X)^{2+\varepsilon}`（以及 `[(\log X)^C,\,X^{1/3}]` 这条差段）。
+这是 §5.4.58 的门槛唯一能"换来"的东西；**`h\sim c\log X` 的窗口本身没有推进**（Maier 反例挡在那里）。
+`\blacksquare`
+
+**旁注（一致性检查）**：`X\le 10^{10}` 时 `(\log X)^2>X^{1/3}`
+（`X=10^9`：`L^2=430<10^3`；`X=10^6`：`L^2=190>10^2`），所以命题 59.1 只在渐近意义下非空。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
