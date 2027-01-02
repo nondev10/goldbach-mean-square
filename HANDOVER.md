@@ -641,3 +641,15 @@ ho/2-1))`。
 ② `\int_X^{2X}\Phi` 的"almost all X"路线（双平均：`t`-权 + `h`-权）；
 ③ 平滑版 `S`（Gauss 权）；④ 数值小注：`X=10^7` 时 `h=48` 一个点给 `0.0589X` 的 `E(h)`。
 另：`docs/IDEAS.md` 里加了一行指针。
+
+
+## 36. 2027-01-02 17:26– 第二十七轮（纸面为主）
+
+- §5.4.57：`\int_X^{2X}\Phi`（`n`-位三角权 `\lambda_X`）≠ `J(X,h)`（`d`-权 `h-d`）——"almost all `X`" 换不过去。
+- §5.4.58：Selberg 的"几乎处处短区间"门槛 `h\ge(\log x)^2` vs 我们 `h\sim\log X`；Maier 反例挡在 `h=(\log x)^\lambda`。
+- §5.4.59（新，小）：在 Selberg 型输入 `\sum_{h\le u}E(h)=O(XuL^{-A})`（`L^{2+\varepsilon}\le u\le X^{1/3}`）下，
+  任意 `\log`-带 `[L^{2+\varepsilon},L^C]` 对 `\Phi` 贡献 `o(X)`（分部求和 + `|w'|\le2\xi/t+t^{-2}`）。
+  剩余窗口：`h\le(\log X)^{2+\varepsilon}`；差段 `[(\log X)^C,X^{1/3}]` 未清（那里 `A(u)` 的绝对界不够，`H_2\xi` 因子）。
+- `docs/BRAINSTORM-2027-01-02.md` §13（Mikawa 指数 1/3 出处）、§14（假线索：`J` 差分 ⇒ 孪生素数 ⇒ LP 是等价而非 RH⇒J）。
+- 教训：`J` 的等价性不能当"RH 推出 J 渐近"用。
+- 下一步：`h\le(\log X)^{2+\varepsilon}` 的窗口正撞 Maier/parity；可试"twisted Selberg"（把 `\sum_{h\le u}E(h)e(\beta h)` 也算）。
