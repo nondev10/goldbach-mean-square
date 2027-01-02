@@ -2699,6 +2699,21 @@ J(X,h)=\sum_{d<h}(h-d)\Big(\sum_n\Lambda(n)\Lambda(n+d)\Big)+\text{边界项}-2h
 **结论**：`\int_X^{2X}\Phi` 也不由 `J` 已知定理救。`\int\Phi=o(X^2)` 仍是一个 `\Lambda\Lambda` 加权计数。
 这一轮没往前推。
 
+### 5.4.58 第二十七轮：Selberg 的"几乎处处短区间"门槛 `h\ge(\log x)^2` vs 我们的 `h\sim\log x`
+
+Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\psi(x+h)-\psi(x)\sim h`（≈`\pi(x+h)-\pi(x)\sim h/\log x`）。
+（见 arXiv:2403.11814 引言；Maier 的反例说明 `h=(\log x)^\lambda`（`\lambda>1`）时（1）不真。）
+
+**这和我们的边界**：`\Phi` 的 `h`-窗口是 `1/\xi=\log X`（`\xi=1/\log X`）。Selberg 的门槛是 `(\log x)^2`。
+差一层 `\log`——**和 LP 的 `f(X)\log X` 门槛同型**。（§5.4.13。）
+
+如果真能证"对几乎所有 `x`，`\psi(x+h)-\psi(x)\sim h` 对 `h=c\log x`"（即 Selberg 的门槛降到常数倍 `\log`），
+那么对 `n\le X` 的均方求和就给 `\Phi=o(X)`（分部求和那一条，见 brainstorming §八）。
+**这一步恰好是 Maier 说"不真"的边界附近**（`h=(\log x)^\lambda`：`\lambda>1` 时不好），
+所以连"几乎处处"那条也拿不到。
+
+这一轮没有推进；只把门槛的对照记下来。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
