@@ -684,3 +684,26 @@ Mikawa（`X^{1/3+\varepsilon}\le H\le X`）：`\Psi(X,h)=X\mathfrak S(h)+O(XL^{-
 
 **为什么**：`E(h)` 的"逐点"大小本身就是 `O(X)`（LP (10) 给 `\Phi=O(X)`，没有 `o(X)`）；任何只用 `L^2`、不用
 `1/h` 权的估计都停在 `X` 这一档。**要 `o(X)` 必须有逐点/短和的对消**，这正是 `(L1)` 的内容。
+
+## 45. 第二十六轮：FI 渐近筛的条件 (B) 对号入座（2027-01-02 11:32）
+
+Friedlander–Iwaniec（Ann. of Math. 148 (1998), *Asymptotic sieve for primes*）：
+对序列 `a_n`，若有一个双线性条件（(B)，`\gamma(n)=\sum_{d|n,d\le C}\mu(d)`）：
+
+```text
+\sum_m\Big|\sum_{\substack{N<n\le 2N\\ mn\le x}}\gamma(n)\mu(mn)a_{mn}\Big|\le A(x)(\log x)^{-2^{22}}
+```
+
+则 `\sum_{n\le x}a_n\Lambda(n)` 有渐近式。
+
+**我们的 `a_n`**：`a_n=\Lambda(n+h)`（固定 `h`）或 `a_n=\sum_{h\le H}c_h\Lambda(n+h)`。
+则 `a_{mn}=\Lambda(mn+h)`（或 `\sum c_h\Lambda(mn+h)`）。
+
+**(B) 的左边** = `\sum_m|\sum_{N<n\le 2N, mn\le x}\gamma(n)\mu(mn)\Lambda(mn+h)|`。
+
+- **平凡界**：`|\mu\gamma|\le1`，`\Lambda\le\log x`，项数 `\le N`，`m\le x/N` ⇒ `\le x\log x`。离 `A(x)(\log x)^{-2^{22}}` 无限远。
+- **要证 (B)** 需要的是"`\mu` 加权下 `\Lambda(mn+h)` 的双线性型"的小性 —— 即对 `\mu` 进到 `\Lambda` 的内部。
+  这是 Chowla/Mertens 型的困难（`\sum_{n\le N}\mu(n)\Lambda(n+h)` 本身就是 open 的、且比对相关还难）。
+- FI 自己在同一篇文章的引论里就写："对孪生素数（`a_n=\Lambda(n)\Lambda(n+2)`）我们不知道怎么证 (B)"。
+
+**结论**：(B) 对号入座之后就是"`\mu` 与 `\Lambda` 的二元相关"——比我们的目标还硬。**这条路封死。**
