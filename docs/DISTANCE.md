@@ -134,3 +134,26 @@
 ⇒ 这就是"parity barrier"的另一个面：**不是技术问题，是计数余量的符号**。
 （来源：Hayes, *A polynomial analog of the Goldbach conjecture*, Bull. AMS 1963 的 Theorem 1 与其证明；
 *Representing an element in F_q[t] as the sum of two irreducibles*, arXiv:0809.4381 引言的综述。）
+
+
+---
+
+## 8. 可行度估计（**主观**，2027-01-02，v2；不是定理）
+
+口径：「1–2 年内出现一份可过审的完整证明」的主观概率。
+
+| 路线 | 还差的一步 | 估计 |
+|---|---|---|
+| 经典圆法次弧（A1） | `|I_{\mathfrak m}|=o(N/\log^2N)` | `<1\%` |
+| 我们这条 `(L1)` / `\Phi=o(X)` | `h\sim\log X` 的 `\Lambda\Lambda` 平均孪生（parity） | `\sim1\%` |
+| 平均孪生素数的一般突破（新 sieve 工具） | LWW 型 determinant / switching 能在 `H=\log X` 上给渐近 | `5\text{–}10\%` |
+| 零点逐点和的控制（B2） | 条件收敛级数 `\sum_\rho n^\rho/\rho` 的符号 | `<1\%` |
+| 补齐 LWW 的 Quasi-RH 细节（v1） | 大模数特征和 | `10\text{–}20\%`（若接受 Quasi-RH 为假设则近 100%） |
+| **无条件证出 GC** | — | `\sim3\text{–}5\%` |
+| **在某个强假设下证出 GC** | — | `\sim30\text{–}50\%`（已有大量条件性结果） |
+
+理由（每条都对应本报告的一处墙）：
+- `(L1)` 与平均孪生素数是**等价**的（§5.4.25 / §5.4.53 的窗口 + parity），不是"待做的一步"而是"待造的一种工具"。
+- `RH` 已证只把短区间推到 `C\log^2x`（Pintz 2026，2.8% 密度），离逐点 `N=p_1+p_2` 仍是 `\log` 级 + parity。
+- 本轮的 `X\le2.5\cdot10^8` 数据支持 `(L1)` 为真（`(S-M)/X\in[-2.5\cdot10^{-4},-2\cdot10^{-5}]`），
+  但"数值上为真"对可行度的意义只是：**路线自洽，不是工具已到**。
