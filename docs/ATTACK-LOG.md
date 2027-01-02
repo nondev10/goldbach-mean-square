@@ -707,3 +707,20 @@ Friedlander–Iwaniec（Ann. of Math. 148 (1998), *Asymptotic sieve for primes*�
 - FI 自己在同一篇文章的引论里就写："对孪生素数（`a_n=\Lambda(n)\Lambda(n+2)`）我们不知道怎么证 (B)"。
 
 **结论**：(B) 对号入座之后就是"`\mu` 与 `\Lambda` 的二元相关"——比我们的目标还硬。**这条路封死。**
+
+
+---
+
+## §46（第二十七轮）"Selberg 型输入"是勒贝格平均，不是 `\Lambda`-权平均——假归约
+
+**想做的一步**：若 `A(u)=\sum_{h\le u}E(h)=O_A(XuL^{-A})` 对 `u\in[L^{2+\varepsilon},X^{1/3}]`，则分部求和给出
+`\sum_{L^{2+\varepsilon}\le h\le L^C}E(h)w(h)=o(X)`，甚至（加上 twist）整段 `h\ge L^{2+\varepsilon}` 都 `o(X)`，
+于是临界 `(L1)` 只剩 `h\le(\log X)^{2+\varepsilon}` 窗口（§5.4.59–60 的推导本身是对的）。
+
+**为什么不能用**：`\sum_{h\le u}C(h)=\sum_{n\le X}\Lambda(n)(\psi(n+u)-\psi(n))`。
+Selberg 1943 的"几乎处处短区间"是对 `x` 的**勒贝格**平均，不给 `\Lambda`-权平均。
+`\Lambda`-权版 `\sim Xu`（`u\to\infty` 慢）就是"平均孪生素数"——parity 那级；无条件已知的只有
+`u\ge X^{1/6+\varepsilon}`（Hoheisel 型：全 `x` 的 PNT 短区间）与 `u\sim X`（平凡）。
+数值：`X=10^6`、`u=100,1000,5000` 时 `A(u)/(Xu)=-9.6\cdot10^{-5},-1.3\cdot10^{-3},-3.3\cdot10^{-3}`，与 `L^{-A}` 差得远。
+
+**结论**：不是归约，是假设。**动机是"两种平均的混淆"** —— 后来者注意：Selberg/Maier 那一套只在勒贝格平均里。
