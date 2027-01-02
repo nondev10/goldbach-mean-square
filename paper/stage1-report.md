@@ -2740,6 +2740,32 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 **旁注（一致性检查）**：`X\le 10^{10}` 时 `(\log X)^2>X^{1/3}`
 （`X=10^9`：`L^2=430<10^3`；`X=10^6`：`L^2=190>10^2`），所以命题 59.1 只在渐近意义下非空。
 
+### 5.4.60 第二十七轮（续）：带 twist 的 Selberg（条件命题）把窗口压到 `h\le(\log X)^{2+\varepsilon}`
+
+§5.4.59 只切掉"log 带"，是因为用了 `A(u)` 的绝对界再过分部求和，被 `H_2\xi` 因子卡住。
+把核改写成指数和（`w(h)=\sin(2\pi\xi h)/(\pi h)=[e(\xi h)-e(-\xi h)]/(2\pi i h)`）就不再损失——代价是要求一个 twist 版本。
+
+**假设 TS（Twisted Selberg）** 对 `\beta=\pm\xi=\pm1/\log X` 与每个 `A>0, \varepsilon>0`，一致地对 `L^{2+\varepsilon}\le u\le X^{1/3}`，
+`B_\beta(u):=\sum_{h\le u}E(h)e(\beta h)=O_{A,\varepsilon}(Xu\,L^{-A})`。
+（Selberg 筛法对 `|\!e(\beta m)\!|=1` 的复系数逐字适用：`\psi_\beta(y):=\sum_{m\le y}\Lambda(m)e(\beta m)`、`
+\psi_\beta(n+u)-\psi_\beta(n)="\int_n^{n+u}e(\beta t)dt"+o(u)` 对几乎所有 `n`；此处只是把它写下来。）
+
+**命题 60.1** 设 TS 成立。则
+`2\sum_{L^{2+\varepsilon}\le h\le X^{1/3}}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=O_A(X\,L^{-A})=o(X)`。
+
+*证明*。设 `u\in[L^{2+\varepsilon},X^{1/3}]`，`S_+(u):=\sum_{u\le h<2u}E(h)e(\xi h)/h`。Abel 求和：
+`S_+(u)=B(2u)/(2u)-B(u-1)/u+\sum_{v=u}^{2u-1}B(v)\bigl(\tfrac1v-\tfrac1{v+1}\bigr)`，
+故 `|S_+(u)|\le \sup_{u\le v\le2u}|B(v)|\cdot\bigl(\tfrac1{2u}+\tfrac1u+\sum_{v\ge u}\tfrac1{v(v+1)}\bigr)\ll XL^{-A}`。
+注意这里没有 `u` 因子：`B(v)\asymp XvL^{-A}` 与 `1/v` 恰好抵消。对负号同理。
+按 `u` 取 dyadic 块（`\asymp\log X` 块）求和得 `O(XL^{-A}\log X)=o(X)`。
+`w` 的虚部 `\pm` 线性组合即得。∎
+
+**推论 60.1（条件命题）** TS 成立时，临界 `(L1)` ⇔ `2\sum_{h\le(\log X)^{2+\varepsilon}}E(h)\frac{\sin(2\pi\xi h)}{\pi h}=o(X)`。
+
+**评价（不夸大）**：这比 §5.4.53（`h\le X^{1/3}\log X`）与 §5.4.59（切 log 带）都强，把 `\xi`-窗口精确压到 Selberg 的门槛 `(\log X)^{2+\varepsilon}`。
+但**门槛以下 `h\le(\log X)^{2+\varepsilon}` 就是 (L1) 的整个内容**（`w(h)\approx 2\xi` 在这段是常数），
+也就是 §5.4.50 / ATTACK-LOG §37 的"有限 `h` 组合"那面 parity 墙。换句话说：TS 一旦给出来，剩下的工作量与原来 `h\le12` 的组合一样硬。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
