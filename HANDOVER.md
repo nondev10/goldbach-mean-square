@@ -653,3 +653,5 @@ ho/2-1))`。
 - `docs/BRAINSTORM-2027-01-02.md` §13（Mikawa 指数 1/3 出处）、§14（假线索：`J` 差分 ⇒ 孪生素数 ⇒ LP 是等价而非 RH⇒J）。
 - 教训：`J` 的等价性不能当"RH 推出 J 渐近"用。
 - 下一步：`h\le(\log X)^{2+\varepsilon}` 的窗口正撞 Maier/parity；可试"twisted Selberg"（把 `\sum_{h\le u}E(h)e(\beta h)` 也算）。
+
+- **勘误（同轮）**：§5.4.59/60 的输入（`\Lambda`-权 Selberg）不可得，是平均孪生素数级；两条降级为条件命题，不作归约。教训：Selberg 1943 是 Lebesgue 平均，不是 Λ-权。

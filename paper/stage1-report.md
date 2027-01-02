@@ -2714,6 +2714,13 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 
 这一轮没有推进；只把门槛的对照记下来。
 
+**！！！自我勘误（同一轮，写完 20 分钟后）**：上面那条"输入" `\sum_{h\le u}C(h)=Xu(1+O(L^{-A}))`
+（`u\in[L^{2+\varepsilon},X^{1/3}]`）**不是** Selberg 1943 的推论。Selberg 的"几乎处处"是对 `x` 的**勒贝格**平均而言；
+我们这里要的是 `\Lambda`-权平均 `\sum_{n\le X}\Lambda(n)(\psi(n+u)-\psi(n))`，而它 `\sim Xu` 恰好是
+**"平均孪生素数"（对 `h\le u` 求和）**，即 parity 墙那一级的东西：无条件已知的只有 `u\ge X^{1/6+\varepsilon}`（Hoheisel 型 PNT 短区间，
+对所有 `x`），或 `u\sim X`（平凡）。所以上面"命题 59.1"虽然推导正确，但**输入不可得 ⇒ 不构成归约**，仅当 `(SL)` 作为假设时才成立。
+一句话：**这一步是空的**。把这段留着当反面教材（"勒贝格平均 ≠ `\Lambda`-权平均"）。
+
 ### 5.4.59 第二十七轮（续）：在 Selberg 型短区间输入下，任意 `(\log X)`-带的和是 `o(X)`
 
 把 §5.4.58 的门槛真正用一次。设 `\xi=1/\log X`，`w(h)=\sin(2\pi\xi h)/(\pi h)`，`L=\log X`。
@@ -2745,7 +2752,7 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 §5.4.59 只切掉"log 带"，是因为用了 `A(u)` 的绝对界再过分部求和，被 `H_2\xi` 因子卡住。
 把核改写成指数和（`w(h)=\sin(2\pi\xi h)/(\pi h)=[e(\xi h)-e(-\xi h)]/(2\pi i h)`）就不再损失——代价是要求一个 twist 版本。
 
-**假设 TS（Twisted Selberg）** 对 `\beta=\pm\xi=\pm1/\log X` 与每个 `A>0, \varepsilon>0`，一致地对 `L^{2+\varepsilon}\le u\le X^{1/3}`，
+**假设 TS（Twisted Selberg）**（注意：与 §5.4.59 的修正同理，TS 也**不可得**——它同样蕴含平均孪生素数；下条只是"如果"的话） 对 `\beta=\pm\xi=\pm1/\log X` 与每个 `A>0, \varepsilon>0`，一致地对 `L^{2+\varepsilon}\le u\le X^{1/3}`，
 `B_\beta(u):=\sum_{h\le u}E(h)e(\beta h)=O_{A,\varepsilon}(Xu\,L^{-A})`。
 （Selberg 筛法对 `|\!e(\beta m)\!|=1` 的复系数逐字适用：`\psi_\beta(y):=\sum_{m\le y}\Lambda(m)e(\beta m)`、`
 \psi_\beta(n+u)-\psi_\beta(n)="\int_n^{n+u}e(\beta t)dt"+o(u)` 对几乎所有 `n`；此处只是把它写下来。）
