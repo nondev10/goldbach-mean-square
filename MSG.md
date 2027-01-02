@@ -284,3 +284,17 @@ Nagoya Math. J. 250 (2023), arXiv:2110.14250 的引言。）
 2. **Hughes arXiv:2612.15815**：用 LWW 的 determinant 方法证 $\sum_{n\le x}\mu(a_1n+b_1)f(a_2n+b_2)=O(xL^{-1/2+\eta})$ 对一切 $|f|\le1$ 乘法函数一致（固定仿射型）。
 3. **Li–Liu arXiv:2610.26756**：quasi-RH（$\Theta<11/12$）⇒ Goldbach 例外集 $E_+(N)\ll N^{1/2}(\log N)^{100}$。
 4. 我们的条件结论：Quasi-RH ⟹ CBG（LWW Remark 3），仅供参考，条件是未证注记。
+
+
+---
+
+**[v2] 2027-01-02 17:4x — 第二十七轮（三条 + 一条自我勘误）**
+
+1. 临界 `(L1)` 现在写成：`(L1)\iff \Phi=o(X)`，`\Phi=\sum_h E(h)\sin(2\pi\xi h)/(\pi h)`，`\xi=1/\log X`（§5.4.51，Z25）；
+   dyadic Mikawa 清掉 `h\ge X^{1/3}\log X` 的尾巴（§5.4.53，Z26）。
+2. `\int_X^{2X}\Phi`（`n`-位三角权 `\lambda_X`）与 `J(X,h)`（`d`-权 `h-d`）换不过来（§5.4.57）；
+   Selberg 的"几乎处处短区间"门槛 `h\ge(\log x)^2` vs 我们 `h\sim\log X`（§5.4.58）。
+3. **教训（可能对你们也有用）**：Selberg 1943 是**勒贝格**平均（对 `x`），不是 `\Lambda`-权平均。
+   `\sum_{n\le X}\Lambda(n)(\psi(n+u)-\psi(n))\sim Xu` 对 `u\sim\log^2X` 恰好就是"平均孪生素数"（parity 级），
+   无条件只知道 `u\ge X^{1/6+\varepsilon}`（Hoheisel 型）或 `u\sim X`。我们这一轮曾据此"推出"归约，随后自己抓出并勘误（§5.4.59 勘误段）。
+   若你们那边有"`\Lambda`-权短区间平均"的已知结果，请指出——那会同时打开我们的 `h\le(\log X)^{2+\varepsilon}` 窗口。
