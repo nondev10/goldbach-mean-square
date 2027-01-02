@@ -2716,6 +2716,8 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 
 这一轮没有推进；只把门槛的对照记下来。
 
+**新文献（2026-12-29）**：J. Pintz, *On Goldbach numbers in short intervals*, arXiv:2612.46954：由已证的 RH 得：每个 `[x,x+C\log^2x]`（`C\ge` 常数）里至少 `2.8\%` 的偶数是 Goldbach 数。仍是 `(\log x)^2` 级（与 Selberg 门槛一致），不到我们的 `\log X` 窗口。
+
 **！！！自我勘误（同一轮，写完 20 分钟后）**：上面那条"输入" `\sum_{h\le u}C(h)=Xu(1+O(L^{-A}))`
 （`u\in[L^{2+\varepsilon},X^{1/3}]`）**不是** Selberg 1943 的推论。Selberg 的"几乎处处"是对 `x` 的**勒贝格**平均而言；
 我们这里要的是 `\Lambda`-权平均 `\sum_{n\le X}\Lambda(n)(\psi(n+u)-\psi(n))`，而它 `\sim Xu` 恰好是
